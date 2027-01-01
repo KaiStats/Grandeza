@@ -4,7 +4,7 @@ For Claude Code, working in this folder on the branch `grandeza-redesign`. Kai a
 
 **Goal:** a local business owner lands on any page, understands what Maya does for them, and talks to her or buys her at $99.99 a month.
 
-This branch already contains the Maya rebrand (new homepage, pricing and chat). That is the content to start from. The look is open: keep it, push it or replace it. Maya's face and her working chat stay on the first screen of the homepage.
+This branch already contains the Maya rebrand (new homepage, pricing and chat), which went live on January 1, 2027. That is the content to start from. The look is open: keep it, push it or replace it. Maya's face and her working chat stay on the first screen of the homepage.
 
 ## Step 0: check the tools, then stop if one is missing
 
@@ -20,7 +20,7 @@ Run `claude mcp list` and `claude plugin list`, and check your skills. Report wh
 
 **When they disagree:** the hard rules in `CLAUDE.md` win, then `design.md`, then Hallmark, then the rest. Unslop proposes its own direction; ignore that part and take only its findings.
 
-**Stay in plain HTML.** 21st and Astryx hand back React. Use them as references and rebuild the idea in HTML and CSS. Do not add React, Tailwind or a build step. Only Kai can change this.
+**Stay in plain HTML.** Kai confirmed this. 21st and Astryx hand back React. Use them as references and rebuild the idea in HTML and CSS. Do not add React, Tailwind or a build step. Only Kai can change this.
 
 **Hairline:** the full file is about 214 KB. Bundle only the drawings you use into one file in `public/assets/`, keep its MIT licence beside it, set its six colour properties from our tokens, and load it after the page. Never put one next to Maya's portrait.
 
@@ -47,7 +47,7 @@ Answers to Hallmark's questions:
 5. The seven guides, `/security`, `/privacy`, `/terms`: new look only. Do not reword legal text or legal claims. Privacy and terms still contain template placeholders; list them for Kai
 6. `/demo/law-intake` and `/demo/one-pager`: keep the law firm's own look and the "made-up firm" label
 
-**`/landing` is on hold.** It has five-star quotes from "Marcus R.", "Dana L." and "Tomás W.", a "Trusted by" line and "Q3 2026 — limited to 8 new shops". Nobody has confirmed any of it. This overrides Hallmark's rule about carrying quotes over: copy none of it to another page, and ask Kai whether to fix or retire the page.
+**`/landing` is on hold.** It has five-star quotes from "Marcus R.", "Dana L." and "Tomás W.", a "Trusted by" line and "Q3 2026 — limited to 8 new shops". Kai said on January 1, 2027 that the reviews are real, but this repo's own notes call them "illustrative placeholders" (`docs/website-copy.md`, `docs/cro-landing.md`, `docs/golive-runbook.md`). Until Kai settles that, copy none of it to another page. This overrides Hallmark's rule about carrying quotes over.
 
 ## What must survive
 
