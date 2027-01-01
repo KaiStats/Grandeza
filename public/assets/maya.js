@@ -487,7 +487,8 @@
   var KEYS = {
     "matter": "matter", "urgency": "urgency", "name": "name", "contact": "contact",
     "preferred time": "preferredTime", "other parties": "otherParties",
-    "summary": "summary", "language": "language"
+    "summary": "summary", "language": "language",
+    "needs owner": "needsOwner", "customer words": "customerWords"
   };
   var lastIntake = "";
 
@@ -518,7 +519,10 @@
       body: JSON.stringify({ intake: intake })
     })
       .then(function (res) { return res.json(); })
-      .then(function (j) { detail.status = j && j.forwarded ? "forwarded" : j && j.ok ? "saved" : "failed"; })
+      .then(function (j) {
+        detail.status = j && j.forwarded ? "forwarded" : j && j.ok ? "saved" : "failed";
+        if (j && j.route) { detail.route = j.route; detail.ownerReasons = j.ownerReasons || []; }
+      })
       .catch(function () { detail.status = "failed"; })
       .then(function () {
         try { dispatchEvent(new CustomEvent("maya:intake-status", { detail: detail })); } catch (e) {}

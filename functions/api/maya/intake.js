@@ -5,11 +5,17 @@
  * Forwards a completed law-demo intake to an automation webhook (Zapier "Catch
  * Hook", Make, n8n) that writes the CRM/Sheet row and alerts staff on urgent leads.
  *
+ * Each intake is routed (see policy.js) so the automation knows who needs it:
+ *   route: "owner-now" | "owner-review" | "digest", plus ownerTopics and ownerReasons.
+ * customerWords is scrubbed of names, emails and phone numbers before it leaves.
+ *
  * Optional secret (Pages → Settings → Variables → Secret):
  *   INTAKE_WEBHOOK_URL — omit and the intake is accepted but not forwarded.
  */
 
-const FIELDS = ["matter", "urgency", "name", "contact", "preferredTime", "otherParties", "summary", "language"];
+import { route, scrubCustomerWords } from "./policy.js";
+
+const FIELDS = ["matter", "urgency", "name", "contact", "preferredTime", "otherParties", "summary", "language", "needsOwner", "customerWords"];
 const MAX_FIELD = 300;
 
 const json = (obj, status = 200) =>
@@ -46,10 +52,16 @@ export async function onRequestPost({ request, env }) {
     }
     if (!intake.name || !intake.contact) return json({ error: "Missing name or contact." }, 400);
     intake.urgency = /urgent/i.test(intake.urgency) ? "Urgent" : "Standard";
+    intake.customerWords = scrubCustomerWords(intake.customerWords, intake.name);
+    const decision = route(intake, env);
+    intake.route = decision.route;
+    intake.ownerTopics = decision.topics.join(", ");
+    intake.ownerReasons = decision.reasons.join("; ");
     intake.receivedAt = new Date().toISOString();
     intake.source = "Website chat (Maya)";
 
-    if (!env.INTAKE_WEBHOOK_URL) return json({ ok: true, forwarded: false });
+    const routed = { route: intake.route, ownerTopics: decision.topics, ownerReasons: decision.reasons };
+    if (!env.INTAKE_WEBHOOK_URL) return json({ ok: true, forwarded: false, ...routed });
 
     const res = await fetch(env.INTAKE_WEBHOOK_URL, {
       method: "POST",
@@ -58,9 +70,9 @@ export async function onRequestPost({ request, env }) {
     });
     if (!res.ok) {
       console.error("maya/intake webhook", res.status);
-      return json({ ok: true, forwarded: false }, 200);
+      return json({ ok: true, forwarded: false, ...routed }, 200);
     }
-    return json({ ok: true, forwarded: true });
+    return json({ ok: true, forwarded: true, ...routed });
   } catch (err) {
     console.error("maya/intake:", err && err.stack ? err.stack : err);
     return json({ error: "Unexpected error." }, 500);

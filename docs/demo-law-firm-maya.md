@@ -43,12 +43,40 @@ parses it and:
 2. Cloudflare Pages → Settings → Variables → add secret `INTAKE_WEBHOOK_URL` = that URL → redeploy.
 3. Run one chat on `/demo/law-intake` so Zapier receives a sample.
 4. Action: **Google Sheets → Create Spreadsheet Row** (columns: receivedAt, urgency,
-   name, contact, matter, preferredTime, otherParties, summary, language, source).
+   name, contact, matter, preferredTime, otherParties, summary, language, source,
+   route, ownerReasons, customerWords).
 5. Add **Filter: urgency = Urgent** → **Gmail → Send Email** to yourself with the subject
    "URGENT intake: {{name}} — {{matter}}".
 6. Publish. During the demo, keep the Sheet and your inbox open in other tabs. The row
    and the alert email arrive while they watch.
 
 Without the webhook the inbox still works and shows "Captured (webhook not connected)".
+
+### Decisions, not noise (owner routing)
+Every intake now arrives with a `route`, so the owner is only interrupted when it matters.
+Rules live in `functions/api/maya/policy.js`.
+
+| route | When | Suggested Zap action |
+| --- | --- | --- |
+| `owner-now` | Money, reputation, safety or urgent. Always, no setting turns it off. | Text the owner now (SMS by Zapier or Twilio) with `ownerReasons` |
+| `owner-review` | Routine intake while training wheels are on | Text or email the owner to review |
+| `digest` | Routine, and the owner stopped reviewing that matter type | Sheet row only; weekly summary |
+
+New webhook fields: `route`, `ownerTopics`, `ownerReasons`, `needsOwner`, `customerWords`.
+In the Zap, replace the "urgency = Urgent" filter with Paths on `route`.
+
+Training wheels (Pages → Settings → Variables):
+- `MAYA_TRAINING_WHEELS` = `off` stops review of routine intakes. Default is on.
+- `MAYA_AUTOPILOT_MATTERS` = comma list of matter types the owner trusts Maya with,
+  e.g. `estate planning, family law`. Add one at a time as trust grows.
+- Check current settings at `/api/maya/health` (with the health token).
+
+### Customer words
+Each intake carries `customerWords`: the visitor's own words for the problem, with names,
+emails and phone numbers removed on the server. Add a `customerWords` column to the Sheet.
+Once a month, sort it and lift the best lines into website and ad copy.
+
+### Tests
+`node --test tests/maya-policy.test.mjs`
 
 Handout: `/demo/one-pager` (print to PDF, bring copies).

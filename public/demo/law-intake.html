@@ -94,9 +94,14 @@
       : d.status === "sending" ? "<span>Sending to CRM…</span>"
       : d.status === "saved" ? "<span>✓ Captured (webhook not connected)</span>"
       : '<span class="alert">CRM hand-off failed</span>';
+    var owner = d.route === "owner-now"
+      ? '<span class="alert">⚑ Sent to the owner now' + (d.ownerReasons && d.ownerReasons.length ? ": " + esc(d.ownerReasons.join("; ")) : "") + "</span>"
+      : d.route === "owner-review" ? "<span>Owner reviews it (training wheels on)</span>"
+      : d.route === "digest" ? '<span class="ok">✓ Weekly summary only, no interruption</span>'
+      : "";
     return '<span class="ok">✓ Practice area sorted</span>' + crm +
       '<span class="ok">✓ Queued for conflict check</span>' +
-      (u ? '<span class="alert">⚑ Urgent alert to on-call attorney</span>' : "<span>Callback within 1 business day</span>");
+      (u ? '<span class="alert">⚑ Urgent alert to on-call attorney</span>' : "<span>Callback within 1 business day</span>") + owner;
   }
   addEventListener("maya:intake", function (e) {
     var d = e.detail, i = d.intake, u = /urgent/i.test(i.urgency);
@@ -111,7 +116,7 @@
       '<div class="lead-top"><strong>' + esc(i.name) + '</strong><span class="pill' + (u ? " urgent" : "") + '">' + (u ? "URGENT" : "Standard") + "</span></div>" +
       "<dl><dt>Matter</dt><dd>" + esc(i.matter) + "</dd><dt>Contact</dt><dd>" + esc(i.contact) +
       "</dd><dt>Best time</dt><dd>" + esc(i.preferredTime) + "</dd><dt>Conflict check</dt><dd>" + esc(i.otherParties) +
-      "</dd><dt>Summary</dt><dd>" + esc(i.summary) + "</dd>" + (i.language ? "<dt>Language</dt><dd>" + esc(i.language) + "</dd>" : "") + "</dl>" +
+      "</dd><dt>Summary</dt><dd>" + esc(i.summary) + "</dd>" + (i.customerWords && !/^not given$/i.test(i.customerWords) ? "<dt>In their words</dt><dd>" + esc(i.customerWords) + "</dd>" : "") + (i.language ? "<dt>Language</dt><dd>" + esc(i.language) + "</dd>" : "") + "</dl>" +
       '<div class="flow">' + flow(d) + "</div>";
     leads.insertBefore(el, leads.firstChild);
     cards[JSON.stringify(i)] = el;
