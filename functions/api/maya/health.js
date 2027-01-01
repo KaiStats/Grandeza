@@ -13,6 +13,7 @@
  */
 
 import { MODEL, apiKey, anthropicHeaders } from "./chat.js";
+import { settings } from "./policy.js";
 
 const memBucket = new Map();
 function rateLimited(ip) {
@@ -51,7 +52,7 @@ export async function onRequestGet({ request, env }) {
   const reply = (obj, status = 200) => json(full ? obj : { ok: obj.ok }, status);
 
   const key = apiKey(env);
-  const out = { model: MODEL, apiKeySet: !!key, keyHadStrayCharacters: !!env.ANTHROPIC_API_KEY && key !== env.ANTHROPIC_API_KEY, workspaceIdSet: !!env.ANTHROPIC_WORKSPACE_ID, kvBound: !!env.MAYA_KV, webhookSet: !!env.INTAKE_WEBHOOK_URL };
+  const out = { model: MODEL, apiKeySet: !!key, keyHadStrayCharacters: !!env.ANTHROPIC_API_KEY && key !== env.ANTHROPIC_API_KEY, workspaceIdSet: !!env.ANTHROPIC_WORKSPACE_ID, kvBound: !!env.MAYA_KV, webhookSet: !!env.INTAKE_WEBHOOK_URL, routing: settings(env) };
   if (!out.apiKeySet) return reply({ ...out, ok: false, problem: "ANTHROPIC_API_KEY secret is missing in Cloudflare Pages settings." });
   if (rateLimited(request.headers.get("cf-connecting-ip") || "anon")) return reply({ ...out, ok: false, problem: "Health check rate limit — try again later." }, 429);
 

@@ -1,0 +1,29 @@
+# Grandeza
+
+> Grandeza does compliance engineering for the AI, SMS and voice intake that HVAC and plumbing contractors already run. Grandeza is not a law firm and gives no legal advice.
+
+## Start here
+- [Free Grandeza Scan](https://grandeza.io/scan): about three minutes, 18 controls, a 0–100 Grandeza Score, the top three exposures ranked by cost, and a fixed-scope quote. Free, no card.
+
+## What Grandeza sells
+- [Hardening](https://grandeza.io/product/hardening): the shop keeps its current bot, CRM and workflow. A 4-week engagement closes gaps across all 18 controls: signed consent capture, an immutable audit trail, DNC screening and rate limits, and an 18-control binder for the shop's E&O carrier. Fixed scope, quoted in writing after the scan.
+- [Protected Intake](https://grandeza.io/product/protected-intake): turnkey. Maya, Grandeza's intake agent, answers web forms and SMS with consent and DNC enforced before anything sends. Live in 2–4 weeks. Includes every Hardening deliverable. Fixed scope, quoted in writing after the scan.
+- [Guardian](https://grandeza.io/product/guardian): ongoing monitoring after hardening, from $149/month. Consent, DNC and rate-limit checks on every send, alerts when a control slips, and a monthly posture report.
+- Clean-Score Guarantee: if a Hardening engagement doesn't move every control to PASS, Grandeza keeps working at no extra cost until it does.
+
+## Scope
+- Maya handles web and SMS intake today. Voice and phone answering are not available yet.
+- Grandeza does scan, score and harden the voice intake a shop already runs.
+- Pricing other than Guardian is fixed-scope and quoted after the free scan. There is no hourly billing.
+
+## Learn more
+- [Pricing](https://grandeza.io/pricing)
+- [Security](https://grandeza.io/security)
+- [TCPA compliance for HVAC and plumbing](https://grandeza.io/tcpa-compliance-hvac-plumbing)
+- [TCPA penalties](https://grandeza.io/tcpa-penalties)
+- [SMS consent](https://grandeza.io/tcpa-sms-consent)
+- [DNC compliance for contractors](https://grandeza.io/dnc-compliance-contractors)
+- [A2P 10DLC registration](https://grandeza.io/a2p-10dlc-registration)
+- [Appointment reminder compliance](https://grandeza.io/appointment-reminder-compliance)
+- [About](https://grandeza.io/about)
+- [Privacy](https://grandeza.io/privacy)
