@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { route, parseNeedsOwner, scrubCustomerWords, settings } from "../functions/api/maya/policy.js";
 import { onRequestPost } from "../functions/api/maya/intake.js";
+import { apiKey } from "../functions/api/maya/chat.js";
 
 const base = { matter: "Estate planning — will", urgency: "Standard", name: "Dana Ruiz", contact: "dana@example.com", summary: "Wants a simple will.", needsOwner: "No", customerWords: "" };
 
@@ -110,4 +111,10 @@ test("intake endpoint returns the route and forwards it to the webhook", async (
   } finally {
     globalThis.fetch = realFetch;
   }
+});
+
+test("the API key falls back to ANTHROPIC_API_KEY_2, and the main name wins", () => {
+  assert.equal(apiKey({ ANTHROPIC_API_KEY_2: "sk-ant-b\n" }), "sk-ant-b");
+  assert.equal(apiKey({ ANTHROPIC_API_KEY: "sk-ant-a", ANTHROPIC_API_KEY_2: "sk-ant-b" }), "sk-ant-a");
+  assert.equal(apiKey({}), "");
 });
