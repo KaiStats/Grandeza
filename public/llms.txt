@@ -1,21 +1,27 @@
 # Grandeza
 
-> Grandeza does compliance engineering for the AI, SMS and voice intake that HVAC and plumbing contractors already run. Grandeza is not a law firm and gives no legal advice.
+> Grandeza makes Maya, an AI front desk for local businesses. She answers customers on a business's website day and night, books appointments, and brings the owner only what needs a decision. $99.99 a month.
 
-## Start here
-- [Free Grandeza Scan](https://grandeza.io/scan): about three minutes, 18 controls, a 0–100 Grandeza Score, the top three exposures ranked by cost, and a fixed-scope quote. Free, no card.
+## Maya, ready now
+- Website chat day and night, in English and Spanish, using only what the owner has approved
+- Books open times; customers can move or cancel their own visits
+- Recognizes emergencies and sends people to 911 first
+- Owner dashboard: what needs a decision, upcoming bookings, activity log
+- Leaves refunds, discounts, complaints and unknown prices to the owner
+- Passes customers to a CRM through Zapier
 
-## What Grandeza sells
-- [Hardening](https://grandeza.io/product/hardening): the shop keeps its current bot, CRM and workflow. A 4-week engagement closes gaps across all 18 controls: signed consent capture, an immutable audit trail, DNC screening and rate limits, and an 18-control binder for the shop's E&O carrier. Fixed scope, quoted in writing after the scan.
-- [Protected Intake](https://grandeza.io/product/protected-intake): turnkey. Maya, Grandeza's intake agent, answers web forms and SMS with consent and DNC enforced before anything sends. Live in 2–4 weeks. Includes every Hardening deliverable. Fixed scope, quoted in writing after the scan.
-- [Maya](https://grandeza.io/pricing#monthly): the AI front desk on her own, $99.99/month. Website chat, booking, reminders and missed-call text-back (100 a month included). Texting starts once the carriers approve the business. Hardening and Guardian are not included.
-- [Guardian](https://grandeza.io/product/guardian): ongoing monitoring after hardening, from $149/month. Consent, DNC and rate-limit checks on every send, alerts when a control slips, and a monthly posture report.
-- Clean-Score Guarantee: if a Hardening engagement doesn't move every control to PASS, Grandeza keeps working at no extra cost until it does.
+## Maya, coming next
+- By text, once the phone carriers approve each business: missed-call text-back, reminders, waitlist, quote follow-ups, review requests, a morning brief, and orders by text from the owner
+- Deposits, invoices with a pay link, overdue follow-ups and receipts, through the owner's own Stripe and QuickBooks
+- Google and Outlook calendars, and drafted replies to Google reviews
+- Answering phone calls is not available
 
-## Scope
-- Maya handles web and SMS intake today. Voice and phone answering are not available yet.
-- Grandeza does scan, score and harden the voice intake a shop already runs.
-- Hardening and Protected Intake pricing is fixed-scope and quoted after the free scan. There is no hourly billing.
+## Compliance services
+- [Free Grandeza Scan](https://grandeza.io/scan): about three minutes, 18 controls, a 0–100 score
+- [Hardening](https://grandeza.io/product/hardening): fixes an existing bot or texting setup. Quoted after the scan
+- [Guardian](https://grandeza.io/product/guardian): monitoring, from $149/month
+- [Protected Intake](https://grandeza.io/product/protected-intake): Maya, Hardening and Guardian together. Quoted after the scan
+- Grandeza is not a law firm and gives no legal advice
 
 ## Learn more
 - [Pricing](https://grandeza.io/pricing)
