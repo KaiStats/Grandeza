@@ -1,6 +1,6 @@
 # Grandeza
 
-> Grandeza makes Maya, an AI front desk for local businesses. She answers customers on a business's website day and night, books appointments, and brings the owner only what needs a decision. $99.99 a month. Founding customers pay $49.99 a month for their first 12 months, then $99.99; the offer is limited to the first 10 businesses.
+> Grandeza makes Maya, an AI front desk for local businesses. She answers customers on a business's website day and night, books appointments, and brings the owner only what needs a decision. $49.99 a month.
 
 ## Maya, ready now
 - Website chat day and night, in English and Spanish, using only what the owner has approved

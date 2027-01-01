@@ -2,7 +2,7 @@
 
 For Claude Code, working in this folder on the branch `grandeza-redesign`. Kai asked for this on January 1, 2027.
 
-**Goal:** a local business owner lands on any page, understands what Maya does for them, and talks to her or buys her at $99.99 a month.
+**Goal:** a local business owner lands on any page, understands what Maya does for them, and talks to her or buys her at $49.99 a month.
 
 This branch already contains the Maya rebrand (new homepage, pricing and chat), which went live on January 1, 2027. That is the content to start from. The look is open: keep it, push it or replace it. Maya's face and her working chat stay on the first screen of the homepage.
 

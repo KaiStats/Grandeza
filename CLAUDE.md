@@ -10,7 +10,7 @@ grandeza.io sells **Maya**, an AI front desk for local businesses. Compliance is
 
 - Never invent a customer, quote, star rating, number, logo or date.
 - Keep "Ready now" and "Coming next" apart. The lists in `public/index.html` (`#can`) and `functions/api/maya/chat.js` must match. Move an item only when Kai says it works.
-- Maya's list price is $99.99 a month. One special exists: founding customers pay $49.99 a month for their first 12 months, then $99.99. It is limited to the first 10 businesses. Those are the only two prices for her. Never publish a third, a deadline, or a count of places taken or left — there is no counter, and a number nobody maintains is a false scarcity claim. The price and the special must read the same in `public/index.html`, `public/pricing.html`, `public/llms.txt`, `public/assets/schema/service.jsonld` and `functions/api/maya/chat.js`.
+- Maya is $49.99 a month, one price for everyone. Do not publish any other price for her: no second tier, no discount, no "was $99.99", no deadline, no count of places left. Kai raises it to $99.99 himself once the first 10 businesses are signed — until he says so, $49.99 is the only number. It must read the same in `public/index.html`, `public/pricing.html`, `public/llms.txt` and `functions/api/maya/chat.js`. (`public/assets/schema/service.jsonld` is an unpublished drop-in template — nothing loads it, and the structured data that ships is inline in each page.)
 - Maya does not answer phone calls. She says she is an AI.
 - Never print, paste or commit a key.
 - `/assets/*` and `/img/*` are cached for a year. When one changes, bump its `?v=` on every page that loads it.

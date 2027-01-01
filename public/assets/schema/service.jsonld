@@ -46,21 +46,9 @@
       {
         "@type": "Offer",
         "name": "Maya",
-        "price": "99.99",
-        "priceCurrency": "USD",
-        "description": "per month"
-      },
-      {
-        "@type": "Offer",
-        "name": "Maya — founding customer",
         "price": "49.99",
         "priceCurrency": "USD",
-        "description": "per month for the first 12 months, then $99.99 a month. Limited to the first 10 businesses.",
-        "eligibleQuantity": {
-          "@type": "QuantitativeValue",
-          "maxValue": 10,
-          "unitText": "businesses"
-        }
+        "description": "per month"
       }
     ]
   }
