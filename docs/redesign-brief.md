@@ -47,7 +47,7 @@ Answers to Hallmark's questions:
 5. The seven guides, `/security`, `/privacy`, `/terms`: new look only. Do not reword legal text or legal claims. Privacy and terms still contain template placeholders; list them for Kai
 6. `/demo/law-intake` and `/demo/one-pager`: keep the law firm's own look and the "made-up firm" label
 
-**`/landing`:** redesign it after the guides. Kai had its customer reviews, star ratings, "Trusted by" line and limited-slots claims removed on January 1, 2027. They were placeholders. Do not bring them back, and do not copy them from `docs/` or `design/`, where the old text still exists. Leave no empty space for reviews.
+**`/landing`:** redesign it after the guides. Kai had its customer reviews, star ratings, "Trusted by" line, limited-slots claims and "16× ROI" figure removed on January 1, 2027. The reviews were placeholders and nothing backed the figure. Do not bring them back, and do not copy them from `docs/` or `design/`, where the old text still exists. Leave no empty space for reviews.
 
 ## What must survive
 
