@@ -8,13 +8,14 @@
 ## What Grandeza sells
 - [Hardening](https://grandeza.io/product/hardening): the shop keeps its current bot, CRM and workflow. A 4-week engagement closes gaps across all 18 controls: signed consent capture, an immutable audit trail, DNC screening and rate limits, and an 18-control binder for the shop's E&O carrier. Fixed scope, quoted in writing after the scan.
 - [Protected Intake](https://grandeza.io/product/protected-intake): turnkey. Maya, Grandeza's intake agent, answers web forms and SMS with consent and DNC enforced before anything sends. Live in 2–4 weeks. Includes every Hardening deliverable. Fixed scope, quoted in writing after the scan.
+- [Maya](https://grandeza.io/pricing#monthly): the AI front desk on her own, $99.99/month. Website chat, booking, reminders and missed-call text-back (100 a month included). Texting starts once the carriers approve the business. Hardening and Guardian are not included.
 - [Guardian](https://grandeza.io/product/guardian): ongoing monitoring after hardening, from $149/month. Consent, DNC and rate-limit checks on every send, alerts when a control slips, and a monthly posture report.
 - Clean-Score Guarantee: if a Hardening engagement doesn't move every control to PASS, Grandeza keeps working at no extra cost until it does.
 
 ## Scope
 - Maya handles web and SMS intake today. Voice and phone answering are not available yet.
 - Grandeza does scan, score and harden the voice intake a shop already runs.
-- Pricing other than Guardian is fixed-scope and quoted after the free scan. There is no hourly billing.
+- Hardening and Protected Intake pricing is fixed-scope and quoted after the free scan. There is no hourly billing.
 
 ## Learn more
 - [Pricing](https://grandeza.io/pricing)
