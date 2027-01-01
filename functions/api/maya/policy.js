@@ -27,7 +27,9 @@ export const ALWAYS_OWNER = ["money", "reputation", "safety", "urgent"];
    the model and the Urgency line, which read the context. */
 const BACKSTOP = {
   money: /\b(refund|chargeback|charge ?back|discount|overcharg\w*|dispute\w* (?:a |the )?(?:bill|charge|invoice))\b/i,
-  reputation: /\b(complain\w*|bad review|(?:1|one)[- ]star|yelp|bbb|better business bureau|report (?:you|your firm|your company))\b/i,
+  // "Complaint" alone is everyday legal vocabulary (served with a complaint, a complaint
+  // against a landlord), so it only counts when it is aimed at the firm itself.
+  reputation: /\b(complain\w*\b[^.;!?]{0,20}\b(?:about|against|regarding|with|to|on) (?:one of |how |the way )?(?:you|your|(?:the|this|our|your) (?:law )?(?:firm|office|staff))|bad review|(?:1|one)[- ]star|yelp|bbb|better business bureau|report (?:you|your firm|your company))\b/i,
 };
 
 const TOPIC_WORDS = {

@@ -43,6 +43,31 @@ test("backstop catches a refund or complaint the model missed", () => {
   assert.deepEqual(route({ ...base, customerWords: "I will leave a bad review" }, off).topics, ["reputation"]);
 });
 
+test("a legal complaint is routine, not a complaint about the firm", () => {
+  const off = { MAYA_TRAINING_WHEELS: "off" };
+  for (const summary of [
+    "Was served with a complaint and summons.",
+    "Wants to file a complaint against her landlord.",
+    "Needs help answering a complaint filed by a former business partner.",
+    "Filed a complaint with the EEOC about her employer.",
+  ]) assert.equal(route({ ...base, summary }, off).route, "digest", summary);
+});
+
+test("a complaint about the firm still goes to the owner now", () => {
+  const off = { MAYA_TRAINING_WHEELS: "off" };
+  for (const customerWords of [
+    "I want to file a complaint about your firm",
+    "I'm going to complain about you",
+    "I have a complaint against the firm",
+    "I already complained twice to your office",
+    "This is a complaint about one of your lawyers",
+  ]) {
+    const r = route({ ...base, customerWords }, off);
+    assert.equal(r.route, "owner-now", customerWords);
+    assert.deepEqual(r.topics, ["reputation"], customerWords);
+  }
+});
+
 test("routine personal injury is not flagged as safety by keyword", () => {
   const r = route({ ...base, matter: "Personal injury — car accident", summary: "Injured in a rear-end crash." }, { MAYA_TRAINING_WHEELS: "off" });
   assert.equal(r.route, "digest");
