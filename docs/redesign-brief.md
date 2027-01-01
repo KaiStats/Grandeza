@@ -47,7 +47,7 @@ Answers to Hallmark's questions:
 5. The seven guides, `/security`, `/privacy`, `/terms`: new look only. Do not reword legal text or legal claims. Privacy and terms still contain template placeholders; list them for Kai
 6. `/demo/law-intake` and `/demo/one-pager`: keep the law firm's own look and the "made-up firm" label
 
-**`/landing` is on hold.** It has five-star quotes from "Marcus R.", "Dana L." and "Tomás W.", a "Trusted by" line and "Q3 2026 — limited to 8 new shops". Kai said on January 1, 2027 that the reviews are real, but this repo's own notes call them "illustrative placeholders" (`docs/website-copy.md`, `docs/cro-landing.md`, `docs/golive-runbook.md`). Until Kai settles that, copy none of it to another page. This overrides Hallmark's rule about carrying quotes over.
+**`/landing`:** redesign it after the guides. Kai had its customer reviews, star ratings, "Trusted by" line and limited-slots claims removed on January 1, 2027. They were placeholders. Do not bring them back, and do not copy them from `docs/` or `design/`, where the old text still exists. Leave no empty space for reviews.
 
 ## What must survive
 
