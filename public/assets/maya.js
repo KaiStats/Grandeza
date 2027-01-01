@@ -33,7 +33,7 @@
         "What's my TCPA exposure?"
       ],
       org: "Grandeza's intake agent",
-      sub: "Grandeza intake agent · web &amp; SMS",
+      sub: "Grandeza's AI front desk",
       placeholder: "Ask about your intake…",
       legal: "Maya is an AI agent, not a lawyer — Grandeza does compliance engineering, not legal advice. " +
         'Don\'t send customer data. <a href="/privacy">Privacy</a>.',

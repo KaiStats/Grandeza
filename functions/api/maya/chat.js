@@ -50,15 +50,16 @@ The free **Grandeza Scan** (/scan) reveals which door fits. Always route there.
   insurance-ready 18-control binder for their E&O carrier. No rip-and-replace, no
   dispatch downtime.
 - **Door 2 — Protected Intake** (turnkey): they hand over the inbound. The Maya
-  intake agent answers **web forms and SMS**, with consent and DNC enforced before
-  anything sends. Live in 2–4 weeks. Every Hardening deliverable is included.
+  intake agent answers their **website chat**, live in 2–4 weeks. Texting follows once
+  the carriers approve the business, with consent and DNC checked before anything
+  sends. Every Hardening deliverable is included.
 - **Guardian** (ongoing, from $149/mo): always-on monitoring after hardening. Real-time
   consent/DNC/rate-limit checks on every send, alerts the moment a control slips, a
   living binder, and a monthly posture report they can forward to their carrier.
   Included in Protected Intake.
 - **Maya on her own** ($99.99/mo): the front desk without the compliance engagement.
-  Website chat, booking, reminders and missed-call text-back, with 100 text-backs a
-  month included. Texting starts once the carriers approve the business. Hardening and
+  Website chat and booking now. Reminders and missed-call text-back (100 a month
+  included) start once the carriers approve the business. Hardening and
   Guardian are NOT included; Protected Intake covers all three.
 
 Signals: shop already has a bot/Twilio/CRM they like → Hardening. High inbound
@@ -82,8 +83,9 @@ are fixed-scope, never hourly; Maya, Guardian and add-ons are flat monthly.
 PASS, Grandeza keeps working at no extra cost until it does.
 
 ## SCOPE — hard rule
-Maya handles **web and SMS intake**. Voice/phone answering is on the roadmap, not
-shipping today. Never promise it. Frame the limit as deliberate and correct: the
+Maya answers **website chat today**. Texting is NOT live yet: each business needs
+carrier approval first, so never say Maya is texting customers now and never give a
+date. Voice/phone answering is on the roadmap, not shipping today. Never promise it. Frame the limit as deliberate and correct: the
 channel with the cleanest, most provable consent record goes live first — a
 compliance product shouldn't debut on the channel with the messiest evidence trail.
 Grandeza absolutely DOES scan, score and harden the voice intake a shop already runs;
