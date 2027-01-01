@@ -5,6 +5,7 @@
    Talks only to /api/maya/chat on this origin. No third-party requests, no
    cookies, no tracking. Transcript lives in sessionStorage and dies with the tab.
    Suppress on any page with:  <body data-maya="off">
+   Build it into the page with: <div data-maya-inline></div>
    Switch persona with:        <body data-maya-persona="law">  (demo law-firm intake)
    ============================================================================ */
 (function () {
@@ -23,18 +24,17 @@
     grandeza: {
       store: "gz-maya-log",
       greeting:
-        "I'm Maya — Grandeza's intake agent. I can tell you what the free scan checks, " +
-        "which door fits your shop, or what the TCPA actually requires of contractors. " +
-        "What answers your phone and web form right now?",
+        "Hi, I'm Maya. I'm an AI front desk: I answer customers, book them in, and bring " +
+        "you what needs you. What kind of business do you run?",
       chips: [
-        "What does the free scan check?",
-        "What would this cost?",
-        "We already use a bot — what changes?",
-        "What's my TCPA exposure?"
+        "What can you do?",
+        "What do you cost?",
+        "Do you answer the phone?",
+        "Show me a demo"
       ],
-      org: "Grandeza's intake agent",
-      sub: "Grandeza's AI front desk",
-      placeholder: "Ask about your intake…",
+      org: "Grandeza's AI front desk",
+      sub: "AI front desk, by Grandeza",
+      placeholder: "Type your message",
       legal: "Maya is an AI agent, not a lawyer — Grandeza does compliance engineering, not legal advice. " +
         'Don\'t send customer data. <a href="/privacy">Privacy</a>.',
       fallback: "Maya couldn't answer just then. Your message is back in the box — try again, or start the free scan at /scan."
@@ -73,6 +73,7 @@
   var open = false;
   var busy = false;
   var els = {};
+  var host = null;    // set when the chat is built into the page instead of floating
 
   try { log = JSON.parse(sessionStorage.getItem(STORE) || "[]") || []; } catch (e) { log = []; }
   if (!Array.isArray(log)) log = [];
@@ -92,8 +93,10 @@
     ".gz-maya-fab:focus-visible{outline:2px solid #c6a15b;outline-offset:3px}",
     ".gz-maya-fab[hidden]{display:none}",
     ".gz-maya-av{width:30px;height:30px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;",
-      "background:linear-gradient(180deg,#e0c079,#b78f3f);color:#20180a;font-weight:700;font-size:.82rem;",
-      "font-family:var(--font-display,Georgia,serif);letter-spacing:.01em}",
+      "background:#22305a url(/img/maya-face-128.webp) center/cover}",
+    ".gz-maya-head .gz-maya-av{width:40px;height:40px}",
+    ".gz-maya-panel.gz-maya-inline{position:static;width:100%;height:100%;border-radius:inherit;animation:none}",
+    ".gz-maya-sent{align-self:flex-start;font-size:.82rem;line-height:1.45;color:var(--ink-soft,#42544f);padding:0 .2rem}",
     ".gz-maya-dot{position:absolute;top:.55rem;right:.55rem;width:9px;height:9px;border-radius:50%;background:#c6a15b;border:2px solid #0b1517}",
 
     ".gz-maya-panel{position:fixed;right:1.25rem;bottom:1.25rem;z-index:9991;width:min(400px,calc(100vw - 2.5rem));",
@@ -169,7 +172,7 @@
     fab.setAttribute("aria-haspopup", "dialog");
     fab.setAttribute("aria-expanded", "false");
     fab.setAttribute("aria-label", "Ask Maya, " + P.org);
-    fab.innerHTML = '<span class="gz-maya-av" aria-hidden="true">M</span><span>Ask Maya</span>';
+    fab.innerHTML = '<span class="gz-maya-av" aria-hidden="true"></span><span>Ask Maya</span>';
     var seen = false;
     try { seen = sessionStorage.getItem(SEEN) === "1"; } catch (e) {}
     if (!seen && !log.length) {
@@ -188,7 +191,7 @@
     panel.hidden = true;
     panel.innerHTML =
       '<div class="gz-maya-head">' +
-        '<span class="gz-maya-av" aria-hidden="true">M</span>' +
+        '<span class="gz-maya-av" aria-hidden="true"></span>' +
         '<div><h2>Maya</h2><p>' + P.sub + '</p></div>' +
         '<button type="button" class="gz-maya-x" aria-label="Close chat">' + icon('<path d="M18 6L6 18M6 6l12 12"/>', 17) + "</button>" +
       "</div>" +
@@ -201,7 +204,8 @@
         "</div>" +
         '<p class="gz-maya-legal">' + P.legal + '</p>' +
       "</div>";
-    document.body.appendChild(panel);
+    host = document.querySelector("[data-maya-inline]");
+    (host || document.body).appendChild(panel);
 
     els = {
       fab: fab,
@@ -214,6 +218,20 @@
     };
 
     fab.addEventListener("click", toggle);
+    if (host) {
+      panel.classList.add("gz-maya-inline");
+      panel.setAttribute("role", "region");
+      panel.removeAttribute("aria-modal");
+      panel.hidden = false;
+      els.close.remove();
+      fab.removeAttribute("aria-haspopup");
+      fab.removeAttribute("aria-expanded");
+      fab.hidden = true;
+      // The floating button is only the way back to the chat once it has scrolled away.
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) { var h = es[es.length - 1]; fab.hidden = h.isIntersecting || h.boundingClientRect.top > 0; }).observe(host);
+      }
+    }
     els.close.addEventListener("click", toggle);
     els.send.addEventListener("click", submit);
 
@@ -246,7 +264,7 @@
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && open) toggle();
+      if (e.key === "Escape" && open && !host) toggle();
     });
 
     // Any [data-maya-open] element opens Maya, optionally with a seeded question.
@@ -255,7 +273,7 @@
       if (!t) return;
       e.preventDefault();
       var q = t.getAttribute("data-maya-open");
-      if (!open) toggle();
+      if (host || !open) toggle();
       if (q && !busy) ask(q);
     });
 
@@ -278,10 +296,15 @@
     return s;
   }
 
+  /** On grandeza.io the summary block is for the alert, not the visitor. The law demo shows it on purpose. */
+  function shown(text) {
+    return PERSONA === "law" ? text : text.replace(/(^|\n)[*_#\s]*intake summary[*_:\s]*(\n[\s\S]*)?$/i, "").trim();
+  }
+
   function bubble(role, text) {
     var d = document.createElement("div");
     d.className = "gz-maya-msg " + (role === "user" ? "u" : role === "error" ? "e" : "a");
-    d.innerHTML = fmt(text);
+    d.innerHTML = fmt(role === "assistant" ? shown(text) : text);
     els.body.appendChild(d);
     return d;
   }
@@ -339,6 +362,11 @@
 
   /* ── open/close ────────────────────────────────────────────────────────── */
   function toggle() {
+    if (host) {
+      host.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+      els.ta.focus({ preventScroll: true });
+      return;
+    }
     open = !open;
     els.panel.hidden = !open;
     els.fab.hidden = open;
@@ -456,7 +484,7 @@
               if (ev.t) {
                 acc += ev.t;
                 if (first) { wrap.innerHTML = ""; first = false; }
-                wrap.innerHTML = fmt(acc);
+                wrap.innerHTML = fmt(shown(acc));
                 scroll();
               }
             }
@@ -469,7 +497,7 @@
         if (!acc.trim()) return fail(P.fallback + " (empty reply)");
         log.push({ role: "assistant", content: acc });
         persist();
-        if (PERSONA === "law") handoff(acc);
+        handoff(acc);
         busy = false;
         els.send.disabled = false;
         chips();
@@ -480,7 +508,7 @@
       });
   }
 
-  /* ── intake hand-off (law persona) ─────────────────────────────────────────
+  /* ── intake hand-off ─────────────────────────────────────────
      Maya ends a finished intake with a fixed "Intake summary" block. Parse it,
      announce it to the page (window "maya:intake" event) and send it to the
      server, which forwards it to the firm's automation webhook. */
@@ -516,7 +544,7 @@
     fetch("/api/maya/intake", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ intake: intake })
+      body: JSON.stringify({ intake: intake, persona: PERSONA })
     })
       .then(function (res) { return res.json(); })
       .then(function (j) {
@@ -525,6 +553,15 @@
       })
       .catch(function () { detail.status = "failed"; })
       .then(function () {
+        if (PERSONA !== "law") {
+          var d = document.createElement("p");
+          d.className = "gz-maya-sent";
+          d.innerHTML = detail.status === "forwarded"
+            ? "Sent to Grandeza. A person will get back to you."
+            : 'I couldn\'t send your details. Please email <a href="mailto:Kai@grandeza.io">Kai@grandeza.io</a>.';
+          els.body.appendChild(d);
+          scroll(true);
+        }
         try { dispatchEvent(new CustomEvent("maya:intake-status", { detail: detail })); } catch (e) {}
       });
   }

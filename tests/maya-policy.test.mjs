@@ -118,3 +118,18 @@ test("the API key falls back to ANTHROPIC_API_KEY_2, and the main name wins", ()
   assert.equal(apiKey({ ANTHROPIC_API_KEY: "sk-ant-a", ANTHROPIC_API_KEY_2: "sk-ant-b" }), "sk-ant-a");
   assert.equal(apiKey({}), "");
 });
+
+test("a lead from grandeza.io always alerts the owner; the law demo still follows the rules", async () => {
+  const sent = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (_url, init) => { sent.push(JSON.parse(init.body)); return new Response("ok"); };
+  const post = (persona) => onRequestPost({
+    request: new Request("https://grandeza.io/api/maya/intake", { method: "POST", body: JSON.stringify({ intake: base, persona }) }),
+    env: { INTAKE_WEBHOOK_URL: "https://hooks.example.com/x", MAYA_TRAINING_WHEELS: "off" },
+  });
+  try { await post("grandeza"); await post("law"); await post(undefined); } finally { globalThis.fetch = realFetch; }
+  assert.deepEqual(sent.map((s) => s.route), ["owner-now", "digest", "digest"]);
+  assert.equal(sent[0].ownerTopics, "sales");
+  assert.match(sent[0].source, /grandeza\.io lead/);
+  assert.match(sent[1].source, /demo/);
+});

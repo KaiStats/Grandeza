@@ -2,7 +2,7 @@
  * GRANDEZA — Maya intake hand-off (Cloudflare Pages Function)
  * Route: POST /api/maya/intake      Body: { intake: { matter, urgency, ... } }
  *
- * Forwards a completed law-demo intake to an automation webhook (Zapier "Catch
+ * Forwards a completed intake (a shop owner on grandeza.io, or the law demo) to an automation webhook (Zapier "Catch
  * Hook", Make, n8n) that writes the CRM/Sheet row and alerts staff on urgent leads.
  *
  * Each intake is routed (see policy.js) so the automation knows who needs it:
@@ -53,12 +53,19 @@ export async function onRequestPost({ request, env }) {
     if (!intake.name || !intake.contact) return json({ error: "Missing name or contact." }, 400);
     intake.urgency = /urgent/i.test(intake.urgency) ? "Urgent" : "Standard";
     intake.customerWords = scrubCustomerWords(intake.customerWords, intake.name);
+    // Older cached copies of maya.js send no persona; only the law demo handed off back then.
+    const lead = body.persona === "grandeza";
     const decision = route(intake, env);
+    if (lead) {
+      decision.route = "owner-now";
+      decision.topics.unshift("sales");
+      decision.reasons = ["New lead from grandeza.io", ...decision.reasons.filter((r) => !/^Training wheels/.test(r))];
+    }
     intake.route = decision.route;
     intake.ownerTopics = decision.topics.join(", ");
     intake.ownerReasons = decision.reasons.join("; ");
     intake.receivedAt = new Date().toISOString();
-    intake.source = "Website chat (Maya)";
+    intake.source = lead ? "grandeza.io lead (Maya)" : "Law firm demo (Maya)";
 
     const routed = { route: intake.route, ownerTopics: decision.topics, ownerReasons: decision.reasons };
     if (!env.INTAKE_WEBHOOK_URL) return json({ ok: true, forwarded: false, ...routed });
