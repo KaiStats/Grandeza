@@ -9,7 +9,6 @@
      event calls never throw while analytics is off. -->
 <script src="/assets/consent.js?v=20270103" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50.00%205.00%20L57.22%2013.71%20L67.22%208.43%20L70.56%2019.24%20L81.82%2018.18%20L80.76%2029.44%20L91.57%2032.78%20L86.29%2042.78%20L95.00%2050.00%20L86.29%2057.22%20L91.57%2067.22%20L80.76%2070.56%20L81.82%2081.82%20L70.56%2080.76%20L67.22%2091.57%20L57.22%2086.29%20L50.00%2095.00%20L42.78%2086.29%20L32.78%2091.57%20L29.44%2080.76%20L18.18%2081.82%20L19.24%2070.56%20L8.43%2067.22%20L13.71%2057.22%20L5.00%2050.00%20L13.71%2042.78%20L8.43%2032.78%20L19.24%2029.44%20L18.18%2018.18%20L29.44%2019.24%20L32.78%208.43%20L42.78%2013.71%20Z%27%20fill%3D%27none%27%20stroke%3D%27%23c6a15b%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27%23c6a15b%27%20stroke-width%3D%277.5%27%20stroke-linecap%3D%27round%27%20stroke-dasharray%3D%27103%2035%27%20transform%3D%27rotate%2824%2050%2050%29%27%2F%3E%3Cpath%20d%3D%27M40%2051%20L47.5%2059%20L63%2040%27%20fill%3D%27none%27%20stroke%3D%27%235aa9a2%27%20stroke-width%3D%277.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E">
 <title>Free TCPA Compliance Check for HVAC &amp; Plumbing | Grandeza</title>
 <meta name="description" content="Free TCPA compliance check for contractors. A 3-minute scan grades your AI phone, SMS &amp; voice intake against 18 controls. Get your 0-100 risk score now.">
 <link rel="canonical" href="https://grandeza.io/scan">
@@ -139,6 +138,7 @@
  * paper: oklch(17.8% 0.030 238) · accent: oklch(78.1% 0.121 69) · display: Archivo · body: Archivo · hero: Counter · nav: masthead · footer: letter close · job: run the free scan · signature: the scorecard the scan hands back, standing on the counter
  * axes: dark/grotesk-heavy/warm · posture: Counter · contrast: pass · fold: pass · draw: b859df · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H4 E4 S4 R4 V3 · weakest: V, /scan takes the masthead, the night-to-dawn arc and the letter close from the locked system, so it cannot differ there; it differs in shape, because the counter here is the scorecard and the body of the page is a ledger of eighteen controls, not a portrait */
+/* Hallmark · dropped https://www.googletagmanager.com/gtag/js · Google Analytics is gone for good by Kai's decision; analytics is consent-gated through /assets/consent.js, which is waiting on a Cloudflare Web Analytics token. */
 /* waive 84 · the scorecard is marked a sample: capturing a real one would mean inventing a contractor's answers to the eighteen questions, and the page carries no product chrome around it */
 /* waive 44c · the scorecard is the counter and stands on the text block's own baseline, so it reads as one instrument with the headline rather than a picture parked beside it */
 /* answered 76 · kai.jpg loads over the server (see the --url tier); the file tier reads /scan/kai.jpg off disk, where an absolute path has no web root */
@@ -353,6 +353,7 @@ footer p{margin-top:16px;max-width:54ch}
 @keyframes draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.rline{opacity:1;transform:none;animation:none}}
 </style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -485,8 +486,8 @@ footer p{margin-top:16px;max-width:54ch}
       <div>
         <h2>Built by compliance people. Written for contractors.</h2>
         <p class="lead">No legalese, no scare-quotes, no 40-page PDF you’ll never read. Just your score and what to do about it.</p>
-        <p class="avg reveal">43<span>/100</span></p>
-        <p class="fine">The average first-time score. Most contractors have never audited their intake, which is exactly why plaintiffs’ firms target the trades.</p>
+        <p class="avg reveal">18<span> controls</span></p>
+        <p class="fine">Every one is weighted and scored. You get a number, the controls that failed, and a plain-English punch list.</p>
       </div>
       <dl>
         <div class="reveal"><dt>Attorney-reviewed methodology</dt><dd>All 18 controls are drawn from the TCPA statute, current FCC rules, and active litigation patterns, and the methodology is reviewed by TCPA counsel.</dd></div>
