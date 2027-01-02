@@ -13,8 +13,9 @@
  * on it, so the skin stays the firm's: navy masthead, brass rule, a serif over the headings.
  * The Grandeza floor (tokens, focus, spacing, states) is underneath it. */
 /* Hallmark · pre-emit critique: P4 H4 E5 S5 R5 V4 · weakest: S, an intake demo can read like any
- * firm's template; the first screen is now the headline at full size, one sentence and the two
- * actions, and the four practice areas stand below it on the firm's own ledger, each a way into Maya */
+ * firm's template; the first screen is the headline at full size, one sentence and the two
+ * actions on the left, and on the right the four practice areas named on the firm's own ledger,
+ * each its own way into Maya. Their descriptions wait in the band below, so the fold stays light */
 /* Hallmark · dismissed 77 · counted them: hero, practice areas, intake inbox, footer. A fictional firm demonstrating one thing, intake, has four things to say, and the sections a landing strip would add would be padding around Maya's chat */
 /* Hallmark · answered F23 · the description, the canonical and the title are fixed for this demo route and may not be touched; the page is noindex, nofollow, so no link preview reads it */
 /* the @import below resolves over the server; the file tier reads /assets off disk, where an
@@ -86,15 +87,23 @@ a{color:var(--accent)}
 .tel{color:var(--on-navy-2);text-decoration:none;font-weight:600;white-space:nowrap}
 .tel:hover{color:var(--on-navy);text-decoration:underline}
 
-/* hero: one headline at full size, one sentence, the two actions. Nothing else stands on the
-   first screen: it is filled by the display, not by copy (58 · layout.md § 6). */
+/* hero: the headline, one sentence and the two actions on the left; the four practice areas
+   named on the right, so the column carries structure rather than more copy. The descriptions
+   live in the band below (58 · layout.md § 6). */
 .hero{background:var(--navy);color:var(--on-navy)}
-.hero .wrap{display:grid;align-content:center;min-height:calc(100svh - 124px);
-  padding-block:clamp(40px,5vw,64px)}
-.hero h1{font-size:clamp(2.6rem,1.2rem + 4.4vw,4.6rem);line-height:1.06;max-width:14ch}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center;
+  gap:var(--col-gap);min-height:calc(100svh - 124px);padding-block:clamp(40px,5vw,64px)}
+.hero h1{font-size:clamp(2.6rem,1.2rem + 3.1vw,3.9rem);line-height:1.06;max-width:14ch}
 .hero .say{margin-top:32px;font-size:clamp(1.2rem,1rem + .5vw,1.5rem);line-height:1.45;
   color:var(--on-navy-2);max-width:40ch}
 .acts{display:flex;flex-wrap:wrap;gap:var(--space-sm,12px);margin-top:40px}
+
+/* the four ways into Maya, on the same brass-topped ledger the firm uses below the fold */
+.ways{border-top:2px solid var(--brass)}
+.ways li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--space-md,16px);padding:32px 0;
+  border-bottom:1px solid color-mix(in oklab,var(--on-navy) 26%,transparent)}
+.ways span{font-family:var(--font-display);font-size:1.35rem;color:var(--on-navy)}
 
 /* practice areas: the four ways into Maya, on the firm's own ledger */
 .areas{background:var(--well);padding-block:clamp(80px,9vw,128px)}
@@ -155,7 +164,7 @@ footer .ai{color:var(--on-navy-2)}
 footer a{color:var(--on-navy-2)}
 
 @media (max-width:62rem){
-  .hero .wrap{min-height:0}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}
   .stats{grid-template-columns:minmax(0,1fr);gap:var(--space-lg,24px)}
   .stats>div{border-top:1px solid var(--line);padding-top:var(--space-sm,12px)}
   .stats>div:first-child{border-top:0}
@@ -167,6 +176,7 @@ footer a{color:var(--on-navy-2)}
   .areas button{grid-column:1;grid-row:auto;justify-self:start;margin-top:var(--space-xs,8px)}
 }
 </style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body data-maya-persona="law">
 <p class="notice">Demo site. Silver Mesa Law Group is a fictional firm, built to show the Maya AI intake assistant at work on a law firm’s own website.</p>
@@ -179,12 +189,20 @@ footer a{color:var(--on-navy-2)}
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1>Las Vegas attorneys who answer when you need them.</h1>
-      <p class="say">Free 30-minute consultations, in English or Spanish, in person or by video.</p>
-      <div class="acts">
-        <button class="btn btn-brass" data-maya-open>Start a free case review</button>
-        <a class="btn btn-line" href="tel:+17025550142">Call the office</a>
+      <div class="col">
+        <h1>Las Vegas attorneys who answer when you need them.</h1>
+        <p class="say">Free 30-minute consultations, in English or Spanish, in person or by video.</p>
+        <div class="acts">
+          <button class="btn btn-brass" data-maya-open>Start a free case review</button>
+          <a class="btn btn-line" href="tel:+17025550142">Call the office</a>
+        </div>
       </div>
+      <ul class="ways">
+        <li><span>Personal injury</span><button class="btn btn-line" data-maya-open="I was hurt in an accident and want to know my options.">Tell Maya about it</button></li>
+        <li><span>Family law</span><button class="btn btn-line" data-maya-open="I need help with a divorce and custody.">Tell Maya about it</button></li>
+        <li><span>Criminal defense</span><button class="btn btn-line" data-maya-open="My brother was just arrested last night.">Tell Maya about it</button></li>
+        <li><span>Estate planning</span><button class="btn btn-line" data-maya-open="I want to set up a will and a trust.">Tell Maya about it</button></li>
+      </ul>
     </div>
   </section>
   <section class="areas">
