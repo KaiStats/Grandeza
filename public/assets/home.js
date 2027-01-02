@@ -3,7 +3,7 @@
    together, so she can stand in front of the page's own type in every browser. */
 (function () {
   "use strict";
-  var V = "?v=20270101", DIR = "/assets/maya/";
+  var V = "?v=20270102", DIR = "/assets/maya/";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var room = $(".room"), pin = $(".pin"), top = $(".top"), body = document.body;
   var live = document.documentElement.classList.contains("live");
@@ -95,7 +95,7 @@
   var films = {
     walk: { el: pin, v: reel("walk" + small + ".mp4"), idle: reel("idle" + small + ".mp4"), line: "Hi, I’m Maya, your AI front desk.", w: small ? 768 : 1280, cv: pin.querySelectorAll("canvas") },
     desk: { el: $(".desk"), v: reel("desk.mp4", $(".desk video")), line: "I book the job into your calendar, only when you’re really free." },
-    decide: { el: $(".decide .who-stand"), line: "You stay in charge. I only quote prices you’ve approved, and invoices and refunds wait for your yes.", v: reel("decide.mp4"), w: 640 },
+    decide: { el: $(".decide .who-stand"), line: "You stay in charge. I only quote prices you’ve approved.", v: reel("decide.mp4"), w: 640 },
     hire: { el: $(".price .who-stand"), line: "I’m Maya. Let’s put me to work for you.", v: reel("hire.mp4"), w: 480 }
   };
   films.walk.idle.loop = true;

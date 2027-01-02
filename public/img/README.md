@@ -12,7 +12,9 @@ social previews and Google's article images silently.
 | `og-maya.jpg` | 1200×630 | `og:image` on `/` |
 | `og-scan.jpg` | 1200×630 | `og:image` and `twitter:image` on `/scan` |
 | `logo-publisher.jpg` | 1200×630 | `publisher.logo.url` in the `Article` schema on `/tcpa-compliance-hvac-plumbing` |
-| `maya-1200.webp`, `maya-760.webp`, `maya-face-128.webp` | — | Maya's portrait, on `/` and in her chat |
+| `maya-1200.webp`, `maya-760.webp` | — | Maya's portrait, on `/pricing` |
+| `maya-landing-760.webp` | 760×760 | Maya's portrait, on `/landing` |
+| `maya-face-128.webp` | 128×128 | Maya's face, in her chat and on the homepage tour |
 
 `/img/*` is cached a year, so **replacing a file means bumping `?v=` on every page that
 loads it**, or the change will not reach anyone who has already visited.
