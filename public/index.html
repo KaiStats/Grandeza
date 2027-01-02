@@ -190,7 +190,7 @@ footer a{color:var(--on-night-3);text-decoration:none}footer a:hover{text-decora
 
 @media (max-width:1300px){.hero .wrap{grid-template-columns:minmax(0,1fr) 360px}.hero .face{left:calc(50% - 370px)}h1{font-size:clamp(2.4rem,1.2rem + 3vw,3.3rem)}.hero .copy{max-width:25rem}}
 @media (max-width:1120px){
-  .hero .wrap{display:block;min-height:0;padding-block:0 48px}
+  .hero .wrap{display:block;min-height:0;padding-block:clamp(28px,5vw,48px) 48px}
   .hero .face{position:relative;left:50%;transform:translateX(-50%);height:auto;width:min(560px,112vw);margin-bottom:-132px;
     -webkit-mask-image:linear-gradient(transparent 0,var(--mask-ink) 14%,var(--mask-ink) 58%,transparent 92%);-webkit-mask-composite:source-over;mask-image:linear-gradient(transparent 0,var(--mask-ink) 14%,var(--mask-ink) 58%,transparent 92%);mask-composite:add}
   .hero .copy{max-width:36rem;margin-inline:auto}
