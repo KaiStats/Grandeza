@@ -137,535 +137,398 @@
 }
 </script>
 <style>
-  /* ============================================================
-     GRANDEZA — /scan  ·  "The Audit Console"
-     Committed dark world (deliberate): entering the scan should
-     feel like stepping into the instrument. Built on Grandeza's
-     real tokens — ink ground, certified-brass accent of proof,
-     verdigris "live" glow, serif x mono = legal doc x terminal.
-     Self-contained. No external fonts/images. Reduced-motion safe.
-     ============================================================ */
-  :root{
-    --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
-    --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    --font-mono:"SF Mono","JetBrains Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+/* Hallmark · shape: Marquee Hero · genre: atmospheric · theme: brand · redesign: full
+ * paper: oklch(17.8% 0.030 238) · accent: oklch(78.1% 0.121 69) · display: Archivo · body: Archivo · hero: Counter · nav: masthead · footer: letter close · job: run the free scan · signature: the scorecard the scan hands back, standing on the counter
+ * axes: dark/grotesk-heavy/warm · posture: Counter · contrast: pass · fold: pass · draw: b859df · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S4 R4 V3 · weakest: V, /scan takes the masthead, the night-to-dawn arc and the letter close from the locked system, so it cannot differ there; it differs in shape, because the counter here is the scorecard and the body of the page is a ledger of eighteen controls, not a portrait */
+/* waive 84 · the scorecard is marked a sample: capturing a real one would mean inventing a contractor's answers to the eighteen questions, and the page carries no product chrome around it */
+/* waive 44c · the scorecard is the counter and stands on the text block's own baseline, so it reads as one instrument with the headline rather than a picture parked beside it */
+/* answered 76 · kai.jpg loads over the server (see the --url tier); the file tier reads /scan/kai.jpg off disk, where an absolute path has no web root */
+/* dismissed render · the file tier shots show the fallback face because tokens.css, base.css and archivo-latin.woff2 are absolute paths with no web root off disk; the --url tier loads all three */
+/* waive at:light-sections · the night-to-dawn arc is this page's argument too: the intake runs unattended at night, the score is read in daylight, and the close returns to night */
+@import url("/assets/tokens.css");
+@import url("/assets/base.css");
+/* The same night, blazer and brass the homepage takes from Maya's portrait. /scan is the
+   instrument room: the score is the one bright object, and every other colour retreats. */
+@font-face{font-family:"Archivo";src:url("/assets/fonts/archivo-latin.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  /* The brand's own names, now aliases of the Hallmark tokens in /assets/tokens.css (Floor 1). */
+  --night:#04131d;--blazer:#22305a;--gold:#eaa95c;--gold-lit:#f6bd78;--dawn:#e8eff6;--paper:#fbfcfe;--ink:#0d1c2b;--soft:#46586a;
+  --rule:#c3d0dc;--link:#22305a;
+  /* Ink that sits on the night and on the blazer. These never swap with the light
+     scheme: the dark sections stay dark in both. The single easiest mistake on this
+     site is reaching for --color-ink here and watching the headline go out. */
+  --on-night:#eef4f9;--on-night-2:#d5dfe9;--on-night-3:#cfdae5;--on-night-4:#a9bac9;
+  --on-blazer-2:#d3dbec;--on-blazer-3:#c2cce2;--on-gold:#1c1003;--on-gold-2:#3b2408;
+  /* the scorecard's three verdicts, read on the night */
+  --verdict-pass:#7fd1a4;--verdict-part:#f0b46a;--verdict-fail:#f49083;
+  --panel:#0a1f2d;--panel-line:rgba(238,244,249,.14);
+  --veil:rgba(238,244,249,.22);--veil-soft:rgba(238,244,249,.14);
+  --screen:#fcfdff;--shadow-night:rgba(4,19,29,.6);
+  /* one column gap for every multi-column section on the page (F15) */
+  --col-gap:clamp(36px,5vw,72px);
+  /* read by the cookie notice and by the inline script's animation shorthand */
+  --font-body:"Archivo",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-display:var(--font-body);
+  --bg:var(--dawn);--surface:#f4f8fb;--surface-2:#fff;--ink-soft:var(--soft);--ink-faint:#566778;
+  --line:#d5dfe8;--line-strong:#7d8d9a;--accent:#8a5212;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+html,body{overflow-x:clip}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--dawn);color:var(--ink);font:400 1.0625rem/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+img,svg{display:block;max-width:100%}img{height:auto}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.top :focus-visible,.hero :focus-visible,.night :focus-visible,.safe :focus-visible,.close :focus-visible,footer :focus-visible{outline-color:var(--on-night)}
+.wrap{width:min(1240px,100% - 2*clamp(20px,4vw,48px));margin-inline:auto}
+h1,h2{font-weight:800;font-stretch:112%;letter-spacing:-.022em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.55rem,1.55rem + 3.3vw,4.15rem)}
+h2{font-size:clamp(1.95rem,1.4rem + 2vw,3.05rem)}
+h3{font-size:1.25rem;font-weight:600;line-height:1.25}
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{width:auto;height:auto;clip-path:none;left:16px;top:12px;z-index:99;background:var(--night);color:var(--on-night);padding:12px 16px;border-radius:8px}
 
-    --ink:#0a1315;          /* deep slate-teal ground */
-    --ink-2:#0d191b;
-    --panel:#10201f;
-    --panel-2:#152826;
-    --line:rgba(198,161,91,.16);
-    --line-2:rgba(198,161,91,.30);
-    --grid:rgba(198,161,91,.045);
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:8px;border:2px solid transparent;
+  font:600 1.02rem/1.2 var(--font-body);text-decoration:none;cursor:pointer;text-align:center;white-space:nowrap}
+.btn-gold{background:var(--gold);color:var(--on-gold)}.btn-gold:hover{background:var(--gold-lit)}
+.btn-line{background:none;color:var(--on-night);border-color:color-mix(in oklab,var(--on-night) 42%,transparent)}.btn-line:hover{border-color:var(--on-night)}
+.btn-ink{background:var(--ink);color:var(--paper)}.btn-ink:hover{background:var(--blazer)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 
-    --paper:#e9efec;
-    --soft:#a7bcb6;
-    --faint:#7d938d;
+/* masthead */
+.top{position:sticky;top:0;z-index:50;background:var(--night);color:var(--on-night);border-bottom:1px solid color-mix(in oklab,var(--on-night) 10%,transparent)}
+.top .wrap{display:flex;align-items:center;gap:32px;height:68px}
+.brand{display:flex;align-items:center;gap:8px;color:var(--on-night);text-decoration:none;font-weight:800;font-stretch:112%;font-size:1.28rem;letter-spacing:-.01em}
+.brand i{font-style:normal;color:var(--gold)}
+.seal{width:32px;height:32px;flex:none}
+.top .btn{min-height:44px;padding:0 16px;font-size:.96rem;margin-left:auto}
 
-    --brass:#c6a15b;
-    --brass-bright:#e0c079;
-    --brass-deep:#b78f3f;
-    --verd:#5aa9a2;         /* live / verified glow */
-    --pass:#3aa76a;
-    --warn:#d68a2e;
-    --fail:#c4463a;
+/* Hero · Counter (layout.md § 6): the scan's own output is the counter. Six columns of
+   argument, six of instrument, both standing on the same baseline under the masthead. */
+.hero{position:relative;background:var(--night);color:var(--on-night);overflow:clip;isolation:isolate}
+/* the one bloom atmospheric allows: fixed, 26% of the canvas, never animated (29 at) */
+.hero::before{content:"";position:absolute;z-index:0;top:-8%;right:4%;width:26%;aspect-ratio:1;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in oklab,var(--gold) 26%,transparent),transparent 70%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);
+  gap:var(--col-gap);align-items:center;min-height:min(820px,calc(100svh - 68px));padding-block:clamp(40px,5vw,64px)}
+.hero .copy{position:relative;z-index:2}
+.hero h1{max-width:14ch}
+.hero .lede{margin-top:24px;font-size:var(--text-lead,1.25rem);line-height:1.5;color:var(--on-night-2);max-width:38ch}
+.hero .ai{margin-top:20px;font-size:.95rem;color:var(--on-night-4);max-width:46ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 
-    --maxw:1120px;
-    --radius:16px;
-    --radius-sm:10px;
-    --ease:cubic-bezier(.22,.61,.36,1);
-    color-scheme:dark;
-  }
+/* the scorecard: the thing the scan hands back, set as the counter */
+.card{position:relative;z-index:2;border-radius:14px;background:var(--panel);color:var(--on-night);
+  box-shadow:0 30px 70px -20px var(--shadow-night);padding:clamp(20px,2.4vw,32px);
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,2.4vw,36px);align-items:center}
+.instrument{position:relative;width:180px;height:180px;flex:none}
+.instrument svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gauge-track{fill:none;stroke:color-mix(in oklab,var(--on-night) 14%,transparent);stroke-width:5}
+.gauge-val{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
+/* The seal host sat on top of the score and made both unreadable. The seal still marks
+   the masthead, the close and the footer; the instrument shows the number alone. */
+#sealHost{display:none}
+.seal-star{fill:var(--gold);stroke:var(--gold);stroke-width:2.4;stroke-linejoin:round}
+.seal-guide{fill:none;stroke:var(--on-gold-2);stroke-width:1}
+.seal-gring{fill:none;stroke:var(--on-gold-2);stroke-width:5;stroke-linecap:round;stroke-dasharray:103 35}
+.seal-check{fill:none;stroke:var(--night);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.score-num{font-family:var(--font-body);font-weight:800;fill:var(--on-night);font-size:52px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.score-den{font-family:var(--font-body);font-weight:600;fill:var(--on-night-4);font-size:15px;font-variant-numeric:tabular-nums}
+.readout{min-width:0;font-size:.875rem}
+.readout .rhead{display:flex;justify-content:space-between;color:var(--on-night-4);padding-bottom:8px;border-bottom:1px solid var(--panel-line)}
+.rline{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid color-mix(in oklab,var(--on-night) 7%,transparent);
+  opacity:0;transform:translateY(4px);animation:rin .4s var(--ease) forwards}
+.rline .code{color:var(--on-night-4);width:24px;flex:none;font-variant-numeric:tabular-nums}
+.rline .name{color:var(--on-night-2);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rline .st{flex:none;font-weight:600}
+.st.pass{color:var(--verdict-pass)}
+.st.warn{color:var(--verdict-part)}
+.st.fail{color:var(--verdict-fail)}
+.rfoot{display:flex;justify-content:space-between;gap:16px;margin-top:12px;color:var(--on-night-4)}
+.rfoot .verdict{color:var(--verdict-fail);font-weight:600}
+.card-note{margin-top:16px;font-size:.95rem;color:var(--on-night-4);max-width:46ch}
 
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{
-    font-family:var(--font-body);
-    color:var(--paper);
-    background:var(--ink);
-    line-height:1.62;
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-    overflow-x:hidden;
-  }
-  /* Ambient ground: hairline brass grid + soft radial glows */
-  body::before{
-    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:
-      radial-gradient(60% 50% at 78% 6%, rgba(90,169,162,.10), transparent 60%),
-      radial-gradient(55% 45% at 8% 92%, rgba(198,161,91,.08), transparent 60%),
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size:auto,auto,44px 44px,44px 44px;
-  }
-  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px;position:relative;z-index:1}
-  section{padding:clamp(56px,8vw,104px) 0;position:relative;z-index:1}
+section{padding-block:clamp(72px,9vw,124px)}
+.lead{margin-top:20px;max-width:38rem;font-size:1.15rem;color:var(--soft)}
+.fine{margin-top:24px;max-width:46rem;font-size:1rem;color:var(--ink-faint)}
 
-  a{color:inherit}
-  h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-.012em;text-wrap:balance;line-height:1.08}
+/* three minutes, start to score */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--col-gap);margin-top:clamp(32px,4vw,56px)}
+.steps li{border-top:2px solid var(--ink);padding-top:20px}
+.steps h3{font-size:1.5rem;font-weight:800;font-stretch:112%;letter-spacing:-.012em}
+.steps h3 .n{font-variant-numeric:tabular-nums}
+.steps p{margin-top:12px;color:var(--soft)}
 
-  /* ---- Eyebrow / mono label ---- */
-  .eyebrow{
-    font-family:var(--font-mono);font-size:.72rem;font-weight:600;
-    text-transform:uppercase;letter-spacing:.22em;color:var(--brass);
-    display:inline-flex;align-items:center;gap:.6em;
-  }
-  .eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--brass),transparent)}
+/* the eighteen controls, as a ledger */
+.checks{background:var(--paper)}
+.ledger{margin-top:clamp(32px,4vw,56px);border-top:2px solid var(--ink)}
+.ledger>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:8px var(--col-gap);padding:28px 0;border-bottom:1px solid var(--rule)}
+.ledger dt{font-size:1.5rem;font-weight:800;font-stretch:112%;letter-spacing:-.012em;line-height:1.15}
+.ledger dt .ctrl{display:block;margin-top:8px;font-size:1rem;font-weight:400;font-stretch:100%;letter-spacing:0;color:var(--soft);font-variant-numeric:tabular-nums}
+.ledger dd{color:var(--soft)}
 
-  /* ---- Buttons ---- */
-  .btn{
-    display:inline-flex;align-items:center;gap:.6em;
-    font-family:var(--font-body);font-weight:700;font-size:1.02rem;
-    color:#1a1206;text-decoration:none;
-    background:linear-gradient(180deg,var(--brass-bright),var(--brass-deep));
-    padding:15px 28px;border-radius:11px;
-    box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 14px 30px -12px rgba(198,161,91,.55);
-    transition:transform .16s var(--ease),box-shadow .16s var(--ease),filter .16s var(--ease);
-    position:relative;isolation:isolate;
-  }
-  .btn .arw{transition:transform .18s var(--ease)}
-  .btn:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 20px 40px -12px rgba(198,161,91,.7)}
-  .btn:hover .arw{transform:translateX(4px)}
-  .btn:focus-visible{outline:2px solid var(--verd);outline-offset:3px}
-  .btn-ghost{
-    display:inline-flex;align-items:center;gap:.5em;
-    font-family:var(--font-mono);font-size:.82rem;letter-spacing:.04em;font-weight:600;
-    color:var(--paper);text-decoration:none;
-    padding:12px 20px;border:1px solid var(--line-2);border-radius:10px;background:rgba(255,255,255,.02);
-    transition:border-color .16s,background .16s,color .16s;
-  }
-  .btn-ghost:hover{border-color:var(--brass);color:var(--brass-bright);background:rgba(198,161,91,.06)}
-  .btn-ghost:focus-visible{outline:2px solid var(--verd);outline-offset:2px}
-  .cta-micro{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.06em;color:var(--faint);margin-top:14px}
-  .cta-micro b{color:var(--verd);font-weight:600}
+/* the exposure */
+.night{background:var(--blazer);color:var(--on-night)}
+.night h2{max-width:20ch}
+.night .bigfig{margin-top:24px;font-size:clamp(1.9rem,1.1rem + 2.6vw,3.05rem);font-weight:800;font-stretch:112%;
+  letter-spacing:-.022em;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums;max-width:18ch}
+.night .lead{color:var(--on-blazer-2);max-width:62ch}
+.stakelist{margin-top:clamp(32px,4vw,56px);border-top:2px solid var(--on-night)}
+.stakelist li{padding:24px 0;border-bottom:1px solid var(--veil);color:var(--on-blazer-2);max-width:72ch}
+.stakelist b{display:block;font-size:1.32rem;font-weight:600;color:var(--on-night);margin-bottom:4px}
+.night .fine{color:var(--on-blazer-3)}
+.night .acts{margin-top:36px}
 
-  /* ============ HEADER ============ */
-  header.site{
-    position:sticky;top:0;z-index:40;
-    background:linear-gradient(180deg,rgba(10,19,21,.94),rgba(10,19,21,.72));
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
-  }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brandlock{display:flex;align-items:center;gap:11px;text-decoration:none}
-  .brandlock .mark{width:30px;height:30px;flex:0 0 auto}
-  .brandlock .word{font-family:var(--font-display);font-weight:600;font-size:1.22rem;letter-spacing:.01em;color:var(--paper)}
-  .brandlock .word i{font-style:normal;color:var(--brass)}
-  .nav-right{display:flex;align-items:center;gap:14px}
-  .nav .btn{padding:10px 18px;font-size:.9rem;border-radius:9px}
-  @media(max-width:560px){.nav .btn{display:none}}
+/* who is behind the score */
+.founder .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px var(--col-gap);align-items:start}
+.portrait{margin:0}
+.portrait img{width:100%;border-radius:14px;background:var(--surface);aspect-ratio:4/5;object-fit:cover;object-position:center}
+.portrait figcaption{margin-top:12px;font-size:1rem;color:var(--soft)}
+.founder p+p{margin-top:16px}
+.founder p{color:var(--soft);max-width:58ch}
+.founder p b{color:var(--ink);font-weight:600}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.creds li{font-size:1rem;color:var(--ink);background:var(--paper);border:1.5px solid var(--rule);border-radius:8px;padding:12px 16px;white-space:nowrap}
 
-  /* ============ HERO ============ */
-  .hero{padding-top:clamp(40px,6vw,74px)}
-  .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(30px,4vw,60px);align-items:center}
-  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:38px}}
-  .hero h1{font-size:clamp(2.35rem,1.5rem+3.4vw,4.15rem);margin:20px 0 0}
-  .hero h1 .hl{
-    color:var(--brass-bright);
-    background:linear-gradient(180deg,var(--brass-bright),var(--brass-deep));
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  }
-  .hero .sub{margin-top:22px;font-size:clamp(1.05rem,.98rem+.4vw,1.24rem);color:var(--soft);max-width:52ch}
-  .hero .sub b{color:var(--paper);font-weight:600}
-  .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:30px}
-  .hero-stats{
-    display:grid;grid-template-columns:repeat(3,auto);gap:26px;margin-top:38px;
-    padding-top:26px;border-top:1px solid var(--line);width:fit-content;max-width:100%;
-  }
-  @media(max-width:520px){.hero-stats{grid-template-columns:1fr 1fr;gap:20px 26px}}
-  .stat b{display:block;font-family:var(--font-mono);font-size:1.5rem;font-weight:600;color:var(--brass-bright);letter-spacing:-.01em}
-  .stat small{display:block;color:var(--faint);font-size:.8rem;max-width:19ch;margin-top:4px;line-height:1.4}
+/* why trust the number */
+.trust{background:var(--paper)}
+.trust .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px var(--col-gap);align-items:start}
+.avg{margin-top:44px;font-size:clamp(3.4rem,2rem + 5vw,6rem);font-weight:800;font-stretch:112%;letter-spacing:-.03em;line-height:1;
+  color:var(--ink);font-variant-numeric:tabular-nums}
+.avg span{margin-left:8px;font-size:.3em;color:var(--soft);letter-spacing:-.01em}
+.trust .fine{margin-top:12px}
+.trust dl>div{padding:20px 0;border-top:1px solid var(--rule)}
+.trust dl>div:first-child{border-top:0;padding-top:4px}
+.trust dt{font-weight:600;font-size:1.25rem}
+.trust dd{color:var(--soft);margin-top:4px}
 
-  /* ---- The Console (hero instrument) ---- */
-  .console{
-    position:relative;border:1px solid var(--line-2);border-radius:var(--radius);
-    background:
-      linear-gradient(180deg,rgba(21,40,38,.85),rgba(13,25,27,.93)),
-      url("https://d8j0ntlcm91z4.cloudfront.net/user_3F5ssCqR5J7p1iLhp9GPzJjUxk5/hf_20260727_202532_eb4fd572-21f3-4072-b5db-d1cc19c24be1.png") center/cover no-repeat;
-    box-shadow:0 40px 90px -40px rgba(0,0,0,.85),0 0 0 1px rgba(198,161,91,.04) inset;
-    overflow:hidden;
-  }
-  .console-bar{
-    display:flex;align-items:center;gap:10px;height:38px;padding:0 14px;
-    border-bottom:1px solid var(--line);background:rgba(10,19,21,.6);
-    font-family:var(--font-mono);font-size:.68rem;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;
-  }
-  .live-dot{width:7px;height:7px;border-radius:50%;background:var(--verd);box-shadow:0 0 0 0 rgba(90,169,162,.6);animation:pulse 2.4s var(--ease) infinite}
-  .console-bar .spacer{flex:1}
-  .console-body{position:relative;padding:24px 22px 22px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
-  @media(max-width:420px){.console-body{grid-template-columns:1fr;justify-items:center;text-align:center}}
+/* questions */
+.faq{margin-top:clamp(32px,4vw,56px);max-width:52rem;border-top:2px solid var(--ink)}
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:20px 0;font-size:1.25rem;font-weight:600;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:1.6rem;line-height:1;color:var(--soft);flex:none}
+details[open] summary::after{content:"\2212"}
+summary:hover{color:var(--link)}
+details .a{padding:0 0 24px;color:var(--soft);max-width:62ch}
 
-  /* Seal + gauge instrument */
-  .instrument{position:relative;width:168px;height:168px;flex:0 0 auto}
-  .instrument svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-  .gauge-track{fill:none;stroke:rgba(198,161,91,.14);stroke-width:6}
-  .gauge-val{fill:none;stroke:url(#brassg);stroke-width:6;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
-  .seal-star{fill:rgba(198,161,91,.05);stroke:url(#brassg);stroke-width:2.4;stroke-linejoin:round}
-  .seal-guide{fill:none;stroke:rgba(198,161,91,.4);stroke-width:1}
-  .seal-gring{fill:none;stroke:url(#brassg);stroke-width:7;stroke-linecap:round;stroke-dasharray:103 35}
-  .seal-check{fill:none;stroke:var(--verd);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(90,169,162,.5))}
-  .score-num{font-family:var(--font-mono);font-weight:600;fill:var(--paper);font-size:38px;letter-spacing:-1px}
-  .score-den{font-family:var(--font-mono);fill:var(--faint);font-size:12px;letter-spacing:1px}
+/* close */
+.close{position:relative;background:var(--night);color:var(--on-night);overflow:clip}
+.close .wrap{position:relative;z-index:1;max-width:min(1240px,100% - 2*clamp(20px,4vw,48px))}
+.close h2{max-width:18ch}
+.close .lead{color:var(--on-night-2);max-width:54ch}
+.close .ai{margin-top:24px;font-size:.95rem;color:var(--on-night-4);max-width:46ch}
+.watermark{position:absolute;z-index:0;right:-4%;bottom:-16%;width:min(460px,52vw);opacity:.07;pointer-events:none}
 
-  /* Streaming readout */
-  .readout{font-family:var(--font-mono);font-size:.76rem;min-width:0;width:100%}
-  .readout .rhead{display:flex;justify-content:space-between;color:var(--faint);letter-spacing:.12em;text-transform:uppercase;font-size:.64rem;border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:9px}
-  .rline{display:flex;align-items:center;gap:9px;padding:3px 0;opacity:0;transform:translateY(4px);animation:rin .4s var(--ease) forwards}
-  .rline .code{color:var(--faint);width:26px;flex:0 0 auto}
-  .rline .name{color:var(--soft);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rline .st{font-size:.62rem;letter-spacing:.1em;padding:1px 7px;border-radius:99px;flex:0 0 auto}
-  .st.pass{color:var(--pass);background:rgba(58,167,106,.12)}
-  .st.warn{color:var(--warn);background:rgba(214,138,46,.13)}
-  .st.fail{color:var(--fail);background:rgba(196,70,58,.14)}
-  .rfoot{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;color:var(--faint);font-size:.66rem;letter-spacing:.08em}
-  .rfoot .verdict{color:var(--fail);font-weight:600}
-  /* scan-line sweeping the console */
-  .scanbar{position:absolute;left:0;right:0;height:60px;top:-60px;pointer-events:none;
-    background:linear-gradient(180deg,transparent,rgba(90,169,162,.10),transparent);
-    animation:sweep 4.6s linear infinite}
+footer{background:var(--night);color:var(--on-night-4);border-top:1px solid var(--veil-soft);padding:120px 0 96px;font-size:1rem}
+footer a{color:var(--on-night-3)}footer a:hover{color:var(--on-night)}
+.close-line{display:flex;align-items:center;gap:12px;color:var(--on-night);font-weight:600;font-stretch:112%;font-size:1.28rem;letter-spacing:-.01em}
+footer p{margin-top:16px;max-width:54ch}
+.disc{margin-top:16px;max-width:60ch;font-size:.92rem}
 
-  /* ============ SECTION SCAFFOLD ============ */
-  .shead{max-width:62ch;margin-bottom:clamp(30px,4vw,50px)}
-  .shead h2{font-size:clamp(1.7rem,1.2rem+1.7vw,2.6rem);margin-top:14px}
-  .shead .lead{color:var(--soft);margin-top:16px;font-size:1.06rem;max-width:60ch}
+@media (max-width:1100px){
+  .hero .wrap{display:block;min-height:0;padding-block:clamp(40px,6vw,64px)}
+  .hero .copy{max-width:36rem}
+  .card{margin-top:40px;max-width:40rem}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ledger>div,.founder .wrap,.trust .wrap{grid-template-columns:minmax(0,1fr)}
+  .portrait img{max-width:24rem}
+}
+@media (max-width:760px){
+  .card{grid-template-columns:minmax(0,1fr);justify-items:start;gap:24px}
+  .instrument{width:148px;height:148px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .acts .btn{width:100%}
+  .brand{font-size:1.14rem}.seal{width:28px;height:28px}
+  .top .btn{padding:0 12px;font-size:.92rem}
+  .watermark{display:none}
+}
 
-  /* Process (real sequence -> numbers earned) */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
-  @media(max-width:760px){.steps{grid-template-columns:1fr}}
-  .step{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius-sm);padding:26px 24px;background:linear-gradient(180deg,var(--panel),var(--ink-2))}
-  .step-visual{margin:-26px -24px 20px;aspect-ratio:3/2;overflow:hidden;border-bottom:1px solid var(--line);background:#0d191b}
-  .step-visual img{width:100%;height:100%;object-fit:cover;display:block}
-  .step .n{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.14em;color:var(--brass);border:1px solid var(--line-2);border-radius:7px;padding:4px 9px;display:inline-block}
-  .step h3{font-size:1.24rem;margin:16px 0 8px}
-  .step p{color:var(--soft);font-size:.96rem}
-  .step::after{content:"";position:absolute;left:24px;right:24px;bottom:0;height:2px;background:linear-gradient(90deg,var(--brass),transparent);opacity:.5}
-
-  /* Controls grid (control-panel) */
-  .panelband{background:linear-gradient(180deg,var(--ink-2),var(--ink));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .controls{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-  @media(max-width:760px){.controls{grid-template-columns:1fr}}
-  .control{
-    position:relative;border:1px solid var(--line);border-radius:var(--radius-sm);
-    padding:22px 22px 22px 26px;background:rgba(21,40,38,.5);overflow:hidden;
-    transition:border-color .18s,transform .18s var(--ease);
-  }
-  .control::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--brass-bright),var(--brass-deep))}
-  .control:hover{border-color:var(--line-2);transform:translateY(-2px)}
-  .control-visual{margin:-22px -22px 18px -26px;aspect-ratio:16/7;overflow:hidden;border-bottom:1px solid var(--line);background:#0d191b}
-  .control-visual img{width:100%;height:100%;object-fit:cover;display:block}
-  .control .tag{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);display:flex;align-items:center;gap:8px}
-  .control h3{font-size:1.14rem;margin:12px 0 8px}
-  .control p{color:var(--soft);font-size:.94rem}
-
-  /* Stakes */
-  .stakes{background:radial-gradient(80% 120% at 15% 0%,rgba(196,70,58,.12),transparent 60%),var(--ink)}
-  .bigfig{font-family:var(--font-mono);font-weight:600;font-size:clamp(1.7rem,1.1rem+2.4vw,2.7rem);color:var(--brass-bright);margin:6px 0 4px;letter-spacing:-.01em}
-  .stakes .lead{color:var(--soft);max-width:64ch}
-  .stakelist{list-style:none;margin:26px 0 0;display:grid;gap:14px;max-width:66ch}
-  .stakelist li{position:relative;padding-left:30px;color:var(--soft)}
-  .stakelist li b{color:var(--paper);font-weight:600}
-  .stakelist li::before{content:"";position:absolute;left:6px;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--fail);box-shadow:0 0 10px rgba(196,70,58,.6)}
-  .src{font-family:var(--font-mono);font-size:.7rem;color:var(--faint);letter-spacing:.04em;margin-top:22px}
-
-  /* Trust */
-  .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  @media(max-width:760px){.trust{grid-template-columns:1fr}}
-  .tcard{border:1px solid var(--line);border-radius:var(--radius-sm);padding:26px 24px;background:linear-gradient(180deg,var(--panel),var(--ink-2))}
-  .tcard h3{font-size:1.12rem;margin-bottom:9px}
-  .tcard p{color:var(--soft);font-size:.94rem}
-  .tcard.score-card{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(180deg,#152a28,#0e1c1d);border-color:var(--line-2)}
-  .avg{font-family:var(--font-mono);font-weight:600;font-size:3rem;color:var(--fail);line-height:1;letter-spacing:-1px}
-  .avg span{font-size:1.1rem;color:var(--faint)}
-  .barmeter{width:100%;height:7px;border-radius:99px;background:rgba(255,255,255,.06);margin:14px 0 10px;overflow:hidden}
-  .barmeter i{display:block;height:100%;width:43%;border-radius:99px;background:linear-gradient(90deg,var(--fail),var(--warn))}
-
-  /* FAQ */
-  .faq{max-width:820px}
-  details{border:1px solid var(--line);border-radius:var(--radius-sm);margin-bottom:12px;background:rgba(21,40,38,.4);overflow:hidden}
-  details[open]{border-color:var(--line-2)}
-  summary{cursor:pointer;padding:18px 20px;font-family:var(--font-display);font-weight:600;font-size:1.06rem;color:var(--paper);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-family:var(--font-mono);color:var(--brass);font-size:1.3rem;transition:transform .2s var(--ease)}
-  details[open] summary::after{content:"\2212"}
-  summary:focus-visible{outline:2px solid var(--verd);outline-offset:-2px}
-  details .a{padding:0 20px 18px;color:var(--soft);font-size:.96rem}
-
-  /* Final CTA */
-  .final{position:relative;text-align:center;border-top:1px solid var(--line);
-    background:
-      radial-gradient(70% 120% at 50% 0%,rgba(198,161,91,.14),transparent 60%),
-      linear-gradient(rgba(10,19,21,.83),rgba(10,19,21,.93)),
-      url("https://d8j0ntlcm91z4.cloudfront.net/user_3F5ssCqR5J7p1iLhp9GPzJjUxk5/hf_20260727_175200_b8816050-4050-4d91-850a-f09391107bd3.png") center/cover no-repeat,
-      var(--ink-2);}
-  .final h2{font-size:clamp(1.9rem,1.3rem+2.2vw,3.1rem)}
-  .final .lead{color:var(--soft);max-width:54ch;margin:18px auto 0}
-  .final .btn{margin-top:30px}
-  .final .watermark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,90%);opacity:.05;pointer-events:none}
-
-  /* Footer */
-  footer.site{border-top:1px solid var(--line);background:var(--ink-2);padding:34px 0}
-  footer.site p{color:var(--faint);font-size:.84rem;max-width:74ch}
-  footer.site .row1{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-  footer.site a{color:var(--soft);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s}
-  footer.site a:hover{border-color:var(--brass)}
-  .disc{margin-top:8px;font-size:.78rem;color:var(--faint)}
-
-  /* ---- Framework trust bar (Vanta-style, authentic) ---- */
-  .frameworks{padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(13,25,27,.55)}
-  .fw-label{text-align:center;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:18px}
-  .fw-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-  .fw-chip{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.08em;color:var(--brass-bright);border:1px solid var(--line-2);border-radius:8px;padding:8px 16px;background:rgba(198,161,91,.045)}
-
-  /* ---- Founder / authority ---- */
-  .founder{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--ink),var(--ink-2))}
-  .founder::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.06;
-    background:url("https://d8j0ntlcm91z4.cloudfront.net/user_3F5ssCqR5J7p1iLhp9GPzJjUxk5/hf_20260727_194114_f0a04cc7-dd8a-4f54-8fba-67edeec4906f.png") center/cover no-repeat;}
-  .founder-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,4vw,54px);align-items:center}
-  @media(max-width:820px){.founder-grid{grid-template-columns:1fr;gap:30px;justify-items:start}}
-  .founder-visual{position:relative;max-width:380px;width:100%;aspect-ratio:4/5;border:1px solid var(--line-2);border-radius:var(--radius);overflow:hidden;background:#0d191b;
-    box-shadow:0 30px 70px -30px rgba(0,0,0,.85),0 0 0 6px rgba(198,161,91,.06);}
-  .founder-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 16%}
-  .founder-visual::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(10,19,21,.6))}
-  .founder-visual .mono{position:absolute;left:14px;bottom:12px;z-index:1;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);background:rgba(10,19,21,.55);border:1px solid var(--line);padding:6px 11px;border-radius:7px;backdrop-filter:blur(4px)}
-  .founder-copy h2{font-size:clamp(1.6rem,1.15rem+1.6vw,2.45rem);margin:12px 0 14px}
-  .founder-copy p{color:var(--soft);margin-bottom:14px;max-width:58ch}
-  .founder-copy p b{color:var(--paper);font-weight:600}
-  .creds{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin:6px 0 24px}
-  .creds li{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.04em;color:var(--soft);border:1px solid var(--line);border-radius:7px;padding:6px 11px;background:rgba(255,255,255,.02)}
-  .creds li b{color:var(--brass);font-weight:600}
-
-  /* Motion */
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(90,169,162,.5)}70%{box-shadow:0 0 0 8px rgba(90,169,162,0)}100%{box-shadow:0 0 0 0 rgba(90,169,162,0)}}
-  @keyframes rin{to{opacity:1;transform:translateY(0)}}
-  @keyframes sweep{0%{top:-60px}100%{top:100%}}
-  @keyframes draw{to{stroke-dashoffset:0}}
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-  .reveal.in{opacity:1;transform:none}
-
-  @media(prefers-reduced-motion:reduce){
-    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto}
-    .rline{opacity:1;transform:none}
-    .scanbar{display:none}
-    .reveal{opacity:1;transform:none}
-  }
+@keyframes rin{to{opacity:1;transform:translateY(0)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.rline{opacity:1;transform:none;animation:none}}
 </style>
 </head>
 <body>
-
-<header class="site">
-  <div class="wrap nav">
-    <a class="brandlock" href="https://grandeza.io" aria-label="Grandeza home">
-      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#gseal"/></svg>
-      <span class="word">Grand<i>eza</i></span>
-    </a>
-    <div class="nav-right">
-      <a class="btn" href="/scan/start" onclick="gtag('event','scan_start');">Start free scan <span class="arw" aria-hidden="true">&rarr;</span></a>
-    </div>
-  </div>
-</header>
+<a class="skip" href="#main">Skip to content</a>
 
 <!-- Reusable seal symbol (16-point heraldic seal, built by JS into #gseal) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="brassg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#e0c079"/><stop offset="1" stop-color="#b78f3f"/>
+      <stop offset="0" stop-color="#f6bd78"/><stop offset="1" stop-color="#eaa95c"/>
     </linearGradient>
     <symbol id="gseal" viewBox="0 0 100 100"></symbol>
   </defs>
 </svg>
 
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="eyebrow">Free TCPA Risk Assessment &middot; HVAC &amp; Plumbing</span>
-      <h1>Find out if your intake is <span class="hl">actually legal.</span></h1>
-      <p class="sub">Your AI receptionist is answering calls. Your booking system is texting customers. <b>Can you prove any of it is compliant?</b> The free Grandeza Score audits your entire intake against 18 TCPA controls &mdash; in 3 minutes, with zero code access.</p>
-      <div class="hero-actions">
-        <a class="btn" href="/scan/start" onclick="gtag('event','scan_start');">Start my free scan <span class="arw" aria-hidden="true">&rarr;</span></a>
-        <a class="btn-ghost" href="#how-it-works">See how it works</a>
-      </div>
-      <p class="cta-micro">Free &middot; <b>3-minute</b> scan &middot; No credit card &middot; No developer needed</p>
-      <div class="hero-stats">
-        <div class="stat"><b>$500&ndash;1,500</b><small>statutory damages per illegal message or call</small></div>
-        <div class="stat"><b>2,628</b><small>TCPA suits filed in 2025 &mdash; up 60% YoY</small></div>
-        <div class="stat"><b>3&nbsp;min</b><small>to your score. A deposition takes 7 hours.</small></div>
-      </div>
-    </div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://grandeza.io" aria-label="Grandeza home">
+      <svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><use href="#gseal"/></svg>
+      <span>Grand<i>eza</i></span>
+    </a>
+    <a class="btn btn-gold" href="/scan/start" onclick="gtag('event','scan_start');">Start free scan</a>
+  </div>
+</header>
 
-    <!-- The Audit Console -->
-    <div class="console" role="img" aria-label="Sample audit console: an intake scored 43 out of 100, with TCPA outbound and recording-consent controls failing.">
-      <div class="console-bar">
-        <span class="live-dot" aria-hidden="true"></span> GRANDEZA&nbsp;AUDIT&nbsp;ENGINE
-        <span class="spacer"></span>
-        <span>SAMPLE&nbsp;OUTPUT</span>
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div class="copy">
+        <h1>Find out if your intake is legal.</h1>
+        <p class="lede">Your AI receptionist answers calls and your booking system texts customers. The free Grandeza Score grades all of it against 18 TCPA controls, in 3 minutes, with no code access.</p>
+        <div class="acts">
+          <a class="btn btn-gold" href="/scan/start" onclick="gtag('event','scan_start');">Start my free scan</a>
+          <a class="btn btn-line" href="#how-it-works">See how it works</a>
+        </div>
+        <p class="ai">Free, no credit card, and no developer needed.</p>
       </div>
-      <div class="console-body">
-        <div class="scanbar" aria-hidden="true"></div>
-        <div class="instrument" aria-hidden="true">
-          <svg viewBox="0 0 168 168">
-            <circle class="gauge-track" cx="84" cy="84" r="78"/>
-            <circle id="gaugeVal" class="gauge-val" cx="84" cy="84" r="78"/>
-          </svg>
-          <svg viewBox="0 0 168 168" id="sealHost"></svg>
-          <svg viewBox="0 0 168 168">
-            <text class="score-num" x="84" y="90" text-anchor="middle" id="scoreNum">0</text>
-            <text class="score-den" x="84" y="108" text-anchor="middle">/ 100</text>
-          </svg>
+
+      <div>
+        <div class="card" role="img" aria-label="Sample audit console: an intake scored 43 out of 100, with TCPA outbound and recording-consent controls failing.">
+          <div class="instrument" aria-hidden="true">
+            <svg viewBox="0 0 168 168">
+              <circle class="gauge-track" cx="84" cy="84" r="78"/>
+              <circle id="gaugeVal" class="gauge-val" cx="84" cy="84" r="78"/>
+            </svg>
+            <svg viewBox="0 0 168 168" id="sealHost"></svg>
+            <svg viewBox="0 0 168 168">
+              <text class="score-num" x="84" y="92" text-anchor="middle" id="scoreNum">0</text>
+              <text class="score-den" x="84" y="114" text-anchor="middle">/ 100</text>
+            </svg>
+          </div>
+          <div class="readout" id="readout" aria-hidden="true">
+            <div class="rhead"><span>Control</span><span>Status</span></div>
+            <div id="rlines"></div>
+            <div class="rfoot"><span>18 controls audited</span><span class="verdict">Red-flagged</span></div>
+          </div>
         </div>
-        <div class="readout" id="readout" aria-hidden="true">
-          <div class="rhead"><span>Control</span><span>Status</span></div>
-          <div id="rlines"></div>
-          <div class="rfoot"><span>18 CONTROLS AUDITED</span><span class="verdict">RED-FLAGGED</span></div>
-        </div>
+        <p class="card-note">A sample scorecard. One number, and the list of what failed.</p>
       </div>
     </div>
   </div>
-</section>
 
-<!-- ============ FRAMEWORK TRUST BAR ============ -->
-<section class="frameworks" aria-label="Compliance disciplines behind Grandeza">
-  <div class="wrap">
-    <p class="fw-label">Built by an auditor who has worked across</p>
-    <div class="fw-row">
-      <span class="fw-chip">TCPA</span>
-      <span class="fw-chip">FCC Rules</span>
-      <span class="fw-chip">PCI DSS</span>
-      <span class="fw-chip">HIPAA</span>
-      <span class="fw-chip">OSHA</span>
-    </div>
-  </div>
-</section>
-
-<!-- ============ HOW IT WORKS ============ -->
-<section id="how-it-works">
-  <div class="wrap">
-    <div class="shead reveal">
-      <span class="eyebrow">The process</span>
+  <section id="how-it-works">
+    <div class="wrap">
       <h2>Three minutes, start to score</h2>
-      <p class="lead">No software to install. No developer to schedule. If you know what tools your shop uses to call and text customers, you'll finish before your coffee gets cold.</p>
+      <p class="lead">No software to install and no developer to schedule. If you know what tools your shop uses to call and text customers, you’ll finish before your coffee gets cold.</p>
+      <ol class="steps">
+        <li class="reveal"><h3><span class="n">1.</span> Run the scan</h3><p>Answer guided questions about how your shop captures consent, sends texts, and handles calls, including any AI phone agent answering for you.</p></li>
+        <li class="reveal"><h3><span class="n">2.</span> Get your score out of 100</h3><p>Your intake is graded against 18 controls drawn from the TCPA, FCC rules, and the live class-action landscape. One number tells you where you stand.</p></li>
+        <li class="reveal"><h3><span class="n">3.</span> Get your fix list</h3><p>A plain-English punch list of every gap that exposes you to statutory damages, ordered by risk. Fix it yourself, hand it to your vendor, or let us handle it.</p></li>
+      </ol>
     </div>
-    <div class="steps">
-      <div class="step reveal"><div class="step-visual"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3F5ssCqR5J7p1iLhp9GPzJjUxk5/hf_20260727_201729_fbe1900c-4ace-4b5b-b888-edf3ef64c149.png" alt="A brass magnifying glass over a phone showing an incoming call" loading="lazy"></div><span class="n">STEP 01</span><h3>Run the scan</h3><p>Answer guided questions about how your shop captures consent, sends texts, and handles calls &mdash; including any AI phone agent answering for you.</p></div>
-      <div class="step reveal"><div class="step-visual"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3F5ssCqR5J7p1iLhp9GPzJjUxk5/hf_20260727_201731_92b750bc-acbf-422f-adec-0469808864ea.png" alt="A brass gauge dial reading a score" loading="lazy"></div><span class="n">STEP 02</span><h3>Get your 0&ndash;100 score</h3><p>Your intake is graded against 18 controls drawn from the TCPA, FCC rules, and the live class-action landscape. One number tells you where you stand.</p></div>
-      <div class="step reveal"><div class="step-visual"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3F5ssCqR5J7p1iLhp9GPzJjUxk5/hf_20260727_201733_23bfb1e8-7b58-4427-87b9-4123e6759139.png" alt="An embossed checklist with brass checkmarks and a pen" loading="lazy"></div><span class="n">STEP 03</span><h3>Get your fix list</h3><p>A plain-English punch list of every gap that exposes you to statutory damages, ordered by risk. Fix it yourself, hand it to your vendor, or let us handle it.</p></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ WHAT WE CHECK ============ -->
-<section class="panelband" id="what-we-check">
-  <div class="wrap">
-    <div class="shead reveal">
-      <span class="eyebrow">18 controls &middot; 5 systems</span>
-      <h2>&ldquo;Am I TCPA compliant?&rdquo; Here's what the scan actually checks</h2>
-      <p class="lead">The 18 controls fall into five groups. Miss any one and you're carrying uninsured legal risk on every message your systems send.</p>
+  <section class="checks" id="what-we-check">
+    <div class="wrap">
+      <h2>&ldquo;Am I TCPA compliant?&rdquo; Here’s what the scan checks</h2>
+      <p class="lead">The 18 controls fall into five groups. Miss any one and you’re carrying uninsured legal risk on every message your systems send.</p>
+      <dl class="ledger">
+        <div class="reveal"><dt>Disclosure<span class="ctrl">Controls 01 and 09</span></dt><dd>Does your AI identify itself as AI the moment a conversation starts, and does every recorded call carry the disclosure state law requires before you hit record? Two controls, one theme: the customer has to know who, or what, they are talking to.</dd></div>
+        <div class="reveal"><dt>Privacy<span class="ctrl">Controls 02, 04, 05 and 06</span></dt><dd>What you collect, how long you keep it, who else sees it, and how easy it is to opt out. Four controls covering consent language under Nevada’s data privacy statute, data minimization, third-party sharing, and a working opt-out path.</dd></div>
+        <div class="reveal"><dt>Outbound<span class="ctrl">Controls 03, 17 and 18</span></dt><dd>The controls that decide whether a text or call is legal to send at all: TCPA-compliant outbound practices, a real scrub against the federal registry and your own internal do-not-contact list, and a send window computed off the recipient’s clock, not yours.</dd></div>
+        <div class="reveal"><dt>Guardrails<span class="ctrl">Controls 07, 10 and 13</span></dt><dd>Can a human step in when the AI gets it wrong? Does the system stay inside its stated scope, and has anyone checked its outputs for bias? Three controls that keep the AI answerable to a person, not just a policy.</dd></div>
+        <div class="reveal"><dt>Governance<span class="ctrl">Controls 08, 11, 12, 14, 15 and 16</span></dt><dd>The paperwork that proves the rest is real: a written employee AI use policy, signed data processing agreements with every vendor, an incident response plan, a complete audit trail, an annual review cadence, and insurance that actually covers an AI claim.</dd></div>
+      </dl>
     </div>
-    <div class="controls">
-      <div class="control reveal"><div class="control-visual"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3F5ssCqR5J7p1iLhp9GPzJjUxk5/hf_20260727_202526_93b05ce1-a6d0-497d-b6ef-3efb4cd9c943.png" alt="A signed consent agreement with a pen and brass seal" loading="lazy"></div><span class="tag">Controls 01, 09 &middot; Disclosure</span><h3>Disclosure</h3><p>Does your AI identify itself as AI the moment a conversation starts &mdash; and does every recorded call carry the disclosure state law requires before you hit record? Two controls, one theme: the customer has to know who, or what, they're talking to.</p></div>
-      <div class="control reveal"><div class="control-visual"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3F5ssCqR5J7p1iLhp9GPzJjUxk5/hf_20260727_202527_a51a4b88-5ce5-4135-88b9-1aaae1563f89.png" alt="A brass shield on a stack of do-not-call cards" loading="lazy"></div><span class="tag">Controls 02, 04&ndash;06 &middot; Privacy</span><h3>Privacy</h3><p>What you collect, how long you keep it, who else sees it, and how easy it is to opt out &mdash; four controls covering consent language under Nevada's data privacy statute, data minimization, third-party sharing, and a working opt-out path.</p></div>
-      <div class="control reveal"><div class="control-visual"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3F5ssCqR5J7p1iLhp9GPzJjUxk5/hf_20260727_202528_5c401d17-7912-4c35-8961-da8f3b348ef9.png" alt="A brass desk clock at night beside a silenced phone" loading="lazy"></div><span class="tag">Controls 03, 17&ndash;18 &middot; Outbound</span><h3>Outbound</h3><p>The controls that decide whether a text or call is legal to send at all: TCPA-compliant outbound practices, a real scrub against the federal registry and your own internal do-not-contact list, and a send window computed off the recipient's clock &mdash; not yours.</p></div>
-      <div class="control reveal"><div class="control-visual"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3F5ssCqR5J7p1iLhp9GPzJjUxk5/hf_20260727_202530_74c047eb-b068-40dd-a031-f7c028d452a6.png" alt="Archival compliance binders with brass fittings" loading="lazy"></div><span class="tag">Controls 07, 10, 13 &middot; Guardrails</span><h3>Guardrails</h3><p>Can a human step in when the AI gets it wrong? Does the system stay inside its stated scope, and has anyone checked its outputs for bias? Three controls that keep the AI answerable to a person, not just a policy.</p></div>
-      <div class="control reveal"><div class="control-visual"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3F5ssCqR5J7p1iLhp9GPzJjUxk5/hf_20260727_202530_74c047eb-b068-40dd-a031-f7c028d452a6.png" alt="Archival compliance binders with brass fittings" loading="lazy"></div><span class="tag">Controls 08, 11&ndash;12, 14&ndash;16 &middot; Governance</span><h3>Governance</h3><p>The paperwork that proves the rest is real: a written employee AI use policy, signed data processing agreements with every vendor, an incident response plan, a complete audit trail, an annual review cadence, and insurance that actually covers an AI claim.</p></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ FOUNDER / AUTHORITY ============ -->
-<section class="founder" id="founder">
-  <div class="wrap founder-grid">
-    <div class="founder-visual reveal">
-      <img src="/scan/kai.jpg" alt="Kai Cogmon, founder of Grandeza" loading="lazy" width="380" height="475">
-      <span class="mono">Kai Cogmon &middot; Founder, Grandeza</span>
-    </div>
-    <div class="founder-copy">
-      <span class="eyebrow reveal">Who's behind the score</span>
-      <h2 class="reveal">15 years enforcing the rules &mdash; now he audits your AI</h2>
-      <p class="reveal"><b>Kai Cogmon</b> spent 15 years in compliance and law enforcement: an investigator with JPO Investigations, then compliance management at Whirlpool, Nevada Homes for Youth, and Nevada State Behavioral Health &mdash; across PCI DSS, HIPAA, OSHA, and TCPA.</p>
-      <p class="reveal">He founded Grandeza to audit the AI that service businesses use to talk to customers: <b>18 controls, a 0&ndash;100 score, and exactly where you're exposed.</b></p>
-      <ul class="creds reveal">
-        <li><b>JPO Investigations</b></li>
-        <li>Compliance &middot; <b>Whirlpool</b></li>
-        <li><b>Nevada State</b> Behavioral Health</li>
-        <li>PCI DSS &middot; HIPAA &middot; OSHA &middot; TCPA</li>
-      </ul>
-      <a class="btn reveal" href="/scan/start" onclick="gtag('event','scan_start');">Get your score <span class="arw" aria-hidden="true">&rarr;</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ STAKES ============ -->
-<section class="stakes" id="stakes">
-  <div class="wrap">
-    <div class="shead reveal" style="max-width:none">
-      <span class="eyebrow" style="color:var(--fail)"><span style="width:26px;height:1px;background:linear-gradient(90deg,var(--fail),transparent);display:inline-block"></span>The exposure</span>
+  <section class="night" id="stakes">
+    <div class="wrap">
       <h2>What one bad text campaign actually costs</h2>
-      <p class="bigfig">$500 to $1,500 per message &times; every message you sent.</p>
-      <p class="lead">TCPA statutory damages don't care about your intent, and there's no cap. A 2,000-message appointment-reminder campaign sent during quiet hours isn't a slap on the wrist &mdash; it's potential seven-figure exposure. That's why plaintiffs' firms filed 2,628 TCPA lawsuits in 2025, up 60% over 2024.</p>
+      <p class="bigfig">$500 to $1,500 per message, times every message you sent.</p>
+      <p class="lead">TCPA statutory damages don’t care about your intent, and there’s no cap. A 2,000-message appointment-reminder campaign sent during quiet hours isn’t a slap on the wrist. It is potential seven-figure exposure. That is why plaintiffs’ firms filed 2,628 TCPA lawsuits in 2025, up 60% over 2024.</p>
+      <ul class="stakelist">
+        <li class="reveal"><b>The scan takes 3 minutes.</b> A deposition takes about seven hours, and that is after months of discovery, motion practice, and legal bills.</li>
+        <li class="reveal"><b>You don’t get warnings.</b> The first notice most contractors receive is a demand letter or a class-action complaint.</li>
+        <li class="reveal"><b>Your AI receptionist raises the stakes.</b> AI voice agents are &ldquo;artificial voice&rdquo; under the TCPA. If yours calls or answers without the right consent and disclosures, every call is countable.</li>
+      </ul>
+      <p class="fine">Litigation figures: CompliancePoint TCPA Litigation Trends 2025.</p>
+      <div class="acts"><a class="btn btn-gold" href="/scan/start" onclick="gtag('event','scan_start');">Start my free scan</a></div>
     </div>
-    <ul class="stakelist reveal">
-      <li><b>The scan takes 3 minutes.</b> A deposition takes about seven hours &mdash; and that's after months of discovery, motion practice, and legal bills.</li>
-      <li><b>You don't get warnings.</b> The first notice most contractors receive is a demand letter or a class-action complaint.</li>
-      <li><b>Your AI receptionist raises the stakes.</b> AI voice agents are &ldquo;artificial voice&rdquo; under the TCPA. If yours calls or answers without the right consent and disclosures, every call is countable.</li>
-    </ul>
-    <p class="src">Litigation figures: CompliancePoint TCPA Litigation Trends 2025.</p>
-    <div style="margin-top:30px"><a class="btn" href="/scan/start" onclick="gtag('event','scan_start');">Start my free scan <span class="arw" aria-hidden="true">&rarr;</span></a></div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ TRUST ============ -->
-<section id="trust">
-  <div class="wrap">
-    <div class="shead reveal">
-      <span class="eyebrow">Why trust the number</span>
-      <h2>Built by compliance people. Written for contractors.</h2>
-      <p class="lead">No legalese, no scare-quotes, no 40-page PDF you'll never read. Just your score and what to do about it.</p>
-    </div>
-    <div class="trust">
-      <div class="tcard reveal"><h3>Attorney-reviewed methodology</h3><p>All 18 controls are drawn from the TCPA statute, current FCC rules, and active litigation patterns &mdash; and the methodology is reviewed by TCPA counsel.</p></div>
-      <div class="tcard reveal"><h3>Zero code access needed</h3><p>We never touch your systems to score them. The scan works from how your intake is configured and operated &mdash; not from your source code or your CRM logins.</p></div>
-      <div class="tcard score-card reveal">
-        <div class="avg">43<span>/100</span></div>
-        <div class="barmeter" aria-hidden="true"><i></i></div>
-        <h3 style="margin:2px 0 6px">Most shops fail their first scan</h3>
-        <p>The average first-time score. Most contractors have never audited their intake &mdash; which is exactly why plaintiffs' firms target the trades.</p>
+  <section class="founder" id="founder">
+    <div class="wrap">
+      <figure class="portrait reveal">
+        <img src="/scan/kai.jpg" alt="Kai Cogmon, founder of Grandeza" loading="lazy" width="380" height="475">
+        <figcaption>Kai Cogmon, founder of Grandeza</figcaption>
+      </figure>
+      <div>
+        <h2>15 years enforcing the rules. Now he audits your AI.</h2>
+        <p class="lead"><b>Kai Cogmon</b> spent 15 years in compliance and law enforcement: an investigator with JPO Investigations, then compliance management at Whirlpool, Nevada Homes for Youth, and Nevada State Behavioral Health.</p>
+        <p>He founded Grandeza to audit the AI that service businesses use to talk to customers: <b>18 controls, a score out of 100, and exactly where you’re exposed.</b></p>
+        <ul class="creds reveal">
+          <li>JPO Investigations</li>
+          <li>Whirlpool</li>
+          <li>Nevada State Behavioral Health</li>
+          <li>TCPA</li>
+          <li>FCC rules</li>
+          <li>PCI DSS</li>
+          <li>HIPAA</li>
+          <li>OSHA</li>
+        </ul>
+        <div class="acts"><a class="btn btn-ink" href="/scan/start" onclick="gtag('event','scan_start');">Get your score</a></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ FAQ ============ -->
-<section class="panelband" id="faq">
-  <div class="wrap">
-    <div class="shead reveal"><span class="eyebrow">Questions</span><h2>Free TCPA compliance check: FAQ</h2></div>
-    <div class="faq">
-      <details class="reveal"><summary>Is the TCPA compliance check really free?</summary><div class="a">Yes. The Grandeza Score is completely free. No credit card, no sales call required to see your results. We make money when shops hire us to fix what the scan finds &mdash; not from the scan itself.</div></details>
-      <details class="reveal"><summary>How long does the scan take?</summary><div class="a">About 3 minutes. It's a guided walkthrough of how your shop captures consent, sends texts, and handles calls. Compare that to a deposition, which runs about seven hours.</div></details>
-      <details class="reveal"><summary>Do I need technical access or a developer?</summary><div class="a">No. The scan requires zero code access. If you know what tools your shop uses to talk to customers &mdash; your phone system, your texting platform, your AI receptionist &mdash; you have everything you need.</div></details>
-      <details class="reveal"><summary>What happens after I get my score?</summary><div class="a">You get your 0&ndash;100 Grandeza Score and a prioritized fix list immediately. What you do next is up to you: fix the gaps yourself, hand the list to your own vendor, or have Grandeza harden your intake for you. There's no obligation.</div></details>
-      <details class="reveal"><summary>Is my data private?</summary><div class="a">Yes. Your answers and your score are confidential. We never sell your data, never share your results with third parties, and never use your responses for anything except generating your report.</div></details>
-      <details class="reveal"><summary>Who is the Grandeza Score for?</summary><div class="a">HVAC and plumbing contractors who text customers, run AI phone agents or voice assistants, or use automated booking and reminder systems. If a machine ever talks or texts on your company's behalf, this scan is for you.</div></details>
+  <section class="trust" id="trust">
+    <div class="wrap">
+      <div>
+        <h2>Built by compliance people. Written for contractors.</h2>
+        <p class="lead">No legalese, no scare-quotes, no 40-page PDF you’ll never read. Just your score and what to do about it.</p>
+        <p class="avg reveal">43<span>/100</span></p>
+        <p class="fine">The average first-time score. Most contractors have never audited their intake, which is exactly why plaintiffs’ firms target the trades.</p>
+      </div>
+      <dl>
+        <div class="reveal"><dt>Attorney-reviewed methodology</dt><dd>All 18 controls are drawn from the TCPA statute, current FCC rules, and active litigation patterns, and the methodology is reviewed by TCPA counsel.</dd></div>
+        <div class="reveal"><dt>Zero code access needed</dt><dd>We never touch your systems to score them. The scan works from how your intake is configured and operated, not from your source code or your CRM logins.</dd></div>
+        <div class="reveal"><dt>Your answers stay yours</dt><dd>We never sell your data, never share your results with third parties, and never use your responses for anything except generating your report.</dd></div>
+      </dl>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ FINAL CTA ============ -->
-<section class="final" id="start">
-  <svg class="watermark" viewBox="0 0 100 100" aria-hidden="true"><use href="#gseal"/></svg>
-  <div class="wrap">
-    <div class="reveal">
-      <span class="eyebrow" style="justify-content:center">Last step</span>
-      <h2 style="margin-top:14px">3 minutes now, or 7 hours in a deposition later</h2>
-      <p class="lead">Every day your intake runs unchecked, it's sending messages you may not be able to defend. Find out where you stand &mdash; free, private, and in plain English.</p>
-      <a class="btn" href="/scan/start" onclick="gtag('event','scan_start');">Start my free scan <span class="arw" aria-hidden="true">&rarr;</span></a>
-      <p class="cta-micro" style="text-align:center">Free TCPA risk assessment &middot; 18 controls &middot; 0&ndash;100 score &middot; No code access</p>
+  <section id="faq">
+    <div class="wrap">
+      <h2>Free TCPA compliance check: the questions we get</h2>
+      <div class="faq">
+        <details class="reveal"><summary>Is the TCPA compliance check really free?</summary><div class="a">Yes. The Grandeza Score is completely free. No credit card, no sales call required to see your results. We make money when shops hire us to fix what the scan finds, not from the scan itself.</div></details>
+        <details class="reveal"><summary>How long does the scan take?</summary><div class="a">About 3 minutes. It’s a guided walkthrough of how your shop captures consent, sends texts, and handles calls. Compare that to a deposition, which runs about seven hours.</div></details>
+        <details class="reveal"><summary>Do I need technical access or a developer?</summary><div class="a">No. The scan requires zero code access. If you know what tools your shop uses to talk to customers, your phone system, your texting platform, your AI receptionist, you have everything you need.</div></details>
+        <details class="reveal"><summary>What happens after I get my score?</summary><div class="a">You get your Grandeza Score out of 100 and a prioritized fix list immediately. What you do next is up to you: fix the gaps yourself, hand the list to your own vendor, or have Grandeza harden your intake for you. There’s no obligation.</div></details>
+        <details class="reveal"><summary>Is my data private?</summary><div class="a">Yes. Your answers and your score are confidential. We never sell your data, never share your results with third parties, and never use your responses for anything except generating your report.</div></details>
+        <details class="reveal"><summary>Who is the Grandeza Score for?</summary><div class="a">HVAC and plumbing contractors who text customers, run AI phone agents or voice assistants, or use automated booking and reminder systems. If a machine ever talks or texts on your company’s behalf, this scan is for you.</div></details>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer class="site">
+  <section class="close" id="start">
+    <svg class="watermark" viewBox="0 0 100 100" aria-hidden="true"><use href="#gseal"/></svg>
+    <div class="wrap">
+      <h2>3 minutes now, or 7 hours in a deposition later</h2>
+      <p class="lead">The old way was voicemail, missed calls, and calling people back tomorrow. The new way is a front desk that never sleeps. Every day yours runs unchecked, it is sending messages you may not be able to defend.</p>
+      <div class="acts"><a class="btn btn-gold" href="/scan/start" onclick="gtag('event','scan_start');">Start my free scan</a></div>
+      <p class="ai">Free, private, and in plain English. 18 controls, a score out of 100, no code access.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
   <div class="wrap">
-    <p class="row1"><svg class="mark" width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><use href="#gseal"/></svg> <span>&copy; 2026 Grandeza &middot; TCPA compliance for HVAC &amp; plumbing contractors &middot; <a href="https://grandeza.io">grandeza.io</a></span></p>
+    <p class="close-line"><svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><use href="#gseal"/></svg> Grandeza</p>
+    <p>TCPA compliance for HVAC and plumbing contractors. Find us at <a href="https://grandeza.io">grandeza.io</a>.</p>
     <p class="disc">Grandeza provides compliance tooling and diagnostics, not legal advice. For legal advice about your specific situation, consult a TCPA attorney.</p>
+    <p class="disc">&copy; 2027 Grandeza.</p>
   </div>
 </footer>
 

@@ -30,13 +30,13 @@
  * paper: oklch(17.8% 0.030 238) · accent: oklch(78.1% 0.121 69) · display: Archivo · body: Archivo · hero: Settled · nav: masthead · footer: letter close · signature: the scan's own scale, 0 to 100, standing in the first screen with the name it gives each band
  * axes: dark/grotesk-heavy/warm · posture: Settled · contrast: pass · fold: pass · draw: b859df · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V4 · weakest: R, the first screen wanted the statute, the scale and Maya at once; the statute moved down to its own band and the scale kept the screen, so the hero argues one thing */
-/* waive 59 · the exposure band and the control table are one argument in two parts, so they sit 96px apart where every other seam on this page runs 124px or more */
-/* waive 39b · the theme switch in the masthead is a 44px square icon control, the floor of the range, because a 50px square beside a 44px nav button makes the masthead read as two bars */
+/* 19 · the one dash left on this page is the em dash inside the <title>, and the brief locks every title, description and canonical. No dash appears in the page's own copy. Kai decides whether that title takes a colon instead */
 /* answered 58 · the control table prints 18 controls in five named groups and the night log prints four calls: both are the page's evidence, and a buyer who came to see what the scan checks came to read exactly that */
 /* answered 76 · the portrait loads over the server (see the --url tier); the file tier reads /img from disk, where an absolute path has no root, and reports it as a broken image on every page of this site */
 /* answered fonts · the file tier reports Archivo and the two imported stylesheets as not loaded for the same reason: /assets has no root on disk. The --url tier is authoritative and loads all three */
 /* waive at:light-sections · design.md, standing: the night-to-dawn arc is this site's own argument, and on this page it runs from the shop at 11:47 pm to the binder in daylight */
 /* dropped the star ratings, the review cards, the "Trusted by" logo row, the limited-slots line and the 16x ROI figure · Kai had them removed on 1 January 2027 because nothing backed them; their bands now carry the 18 controls, the scan's own score scale and Maya's night log */
+/* Hallmark · dropped sg · the gradient id inside the old two-stop brass seal. The seal is now the homepage's flat mark, so nothing fills from a gradient and no script or second instance referenced it */
 /* dropped the $500 struck through beside "FREE" · an invented list price for a scan that has never been sold (46a) */
 /* dropped the 88 "post-hardening score" badge · an invented result (46a) */
 @import url("/assets/tokens.css");
@@ -105,7 +105,7 @@ h4{font-size:1.06rem;font-weight:600;line-height:1.3}
   font:600 1.02rem/1.2 var(--font-body);text-decoration:none;cursor:pointer;text-align:center;white-space:nowrap}
 .btn-gold{background:var(--gold);color:var(--on-gold)}.btn-gold:hover{background:var(--gold-lit)}
 .btn-line{background:none;color:var(--on-night);border-color:color-mix(in oklab,var(--on-night) 42%,transparent)}.btn-line:hover{border-color:var(--on-night)}
-.btn-ink{background:var(--ink);color:var(--dawn);border-color:var(--ink)}.btn-ink:hover{background:var(--blazer);border-color:var(--blazer);color:var(--on-night)}
+.btn-ink{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn-ink:hover{background:var(--blazer);border-color:var(--blazer);color:var(--on-night)}
 .btn:active,.biz button:active,.icon-btn:active{transform:translateY(1px)}
 .btn:disabled,.btn[aria-disabled="true"],.biz button:disabled,.icon-btn:disabled{opacity:.55;cursor:not-allowed}
 
@@ -138,7 +138,7 @@ h4{font-size:1.06rem;font-weight:600;line-height:1.3}
 /* the scan's own scale, set in type */
 .scale{border-top:2px solid var(--on-night)}
 .scale h2{font-size:1.18rem;font-weight:600;font-stretch:100%;letter-spacing:0;line-height:1.3;padding:16px 0 4px;color:var(--on-night-3)}
-.scale dl>div{display:grid;grid-template-columns:10ch minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px solid var(--veil-soft)}
+.scale dl>div{display:grid;grid-template-columns:10ch minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1px solid var(--veil-soft)}
 .scale dt{grid-column:1;grid-row:span 2;font-weight:800;font-stretch:112%;font-size:1.08rem;color:var(--gold)}
 .scale .band{font-weight:600;font-size:1.12rem}
 .scale dd{color:var(--on-night-3);font-size:.97rem;line-height:1.45}
@@ -151,14 +151,14 @@ section{padding-block:clamp(72px,9vw,124px)}
 .cost .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px var(--col-gap);align-items:start}
 .cost .fig{font-weight:800;font-stretch:112%;letter-spacing:-.03em;line-height:.98;font-size:clamp(2.6rem,1.4rem + 4.4vw,4.6rem);margin-top:24px}
 .cost .src{margin-top:16px;font-size:1rem;color:var(--ink-faint);max-width:34ch}
-.cost ul li{padding:22px 0;border-top:1px solid var(--rule);font-size:1.08rem;line-height:1.5}
+.cost ul li{padding:24px 0;border-top:1px solid var(--rule);font-size:1.08rem;line-height:1.5}
 .cost ul li:first-child{border-top:0;padding-top:0}
 .cost b{font-weight:600}
 
 /* the 18 controls, in the five groups the scan sorts them into */
 .checks{background:var(--paper)}
 .checks .table{margin-top:clamp(32px,4vw,56px);border-top:2px solid var(--ink)}
-.checks .table>li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px var(--col-gap);padding:26px 0;border-bottom:1px solid var(--rule);align-items:start}
+.checks .table>li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px var(--col-gap);padding:24px 0;border-bottom:1px solid var(--rule);align-items:start}
 .checks .no{font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
 .checks h3{font-size:1.45rem;font-weight:800;font-stretch:112%;letter-spacing:-.012em}
 .checks p{margin-top:8px;color:var(--soft);max-width:62ch}
@@ -170,14 +170,14 @@ section{padding-block:clamp(72px,9vw,124px)}
 .night .say{margin-top:20px;color:var(--on-blazer-2);max-width:48ch}
 .night .price{margin-top:20px;font-weight:600;font-size:1.2rem}
 .maya-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,56px) var(--col-gap);align-items:start}
-.maya-grid img{width:min(340px,100%);margin-top:28px;
+.maya-grid img{width:min(360px,100%);margin-top:32px;
   -webkit-mask-image:radial-gradient(circle at 50% 46%,var(--mask-ink) 46%,transparent 72%);mask-image:radial-gradient(circle at 50% 46%,var(--mask-ink) 46%,transparent 72%)}
 .night-log{border-top:2px solid var(--on-night)}
-.night-log li{display:grid;grid-template-columns:136px minmax(0,1fr) 116px;gap:6px var(--col-gap);padding:22px 0;border-bottom:1px solid var(--veil);align-items:start}
+.night-log li{display:grid;grid-template-columns:136px minmax(0,1fr) 116px;gap:8px var(--col-gap);padding:24px 0;border-bottom:1px solid var(--veil);align-items:start}
 .night-log time{display:block;font-weight:800;font-stretch:112%;font-size:1.12rem;font-variant-numeric:tabular-nums}
 .night-log .trade{color:var(--on-blazer-3);font-size:.97rem}
 .night-log q{display:block;font-size:1.26rem;line-height:1.34;font-weight:600;quotes:"\201C" "\201D"}
-.night-log p{margin-top:6px;color:var(--on-blazer-2)}
+.night-log p{margin-top:8px;color:var(--on-blazer-2)}
 .night-log .to{font-weight:600;color:var(--on-blazer-3)}.night-log .need{color:var(--gold)}
 .night .fine{color:var(--on-blazer-3)}.night a{color:var(--on-night)}
 .biz{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
@@ -187,7 +187,7 @@ section{padding-block:clamp(72px,9vw,124px)}
 
 /* the four weeks, and what you hold at the end of them */
 .fix .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px var(--col-gap);align-items:start}
-.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 20px;padding:22px 0;border-top:1px solid var(--rule)}
+.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 20px;padding:24px 0;border-top:1px solid var(--rule)}
 .steps li:first-child{border-top:0;padding-top:0}
 .steps .n{grid-row:span 2;font-weight:800;font-stretch:112%;font-size:1.5rem;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
 .steps p{color:var(--soft);margin-top:4px}
@@ -197,11 +197,11 @@ section{padding-block:clamp(72px,9vw,124px)}
 /* the offer, on the brass */
 .price-band{background:var(--gold);color:var(--on-gold)}
 .price-band .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px var(--col-gap);align-items:center}
-.price-band h2{font-size:clamp(2.4rem,1.5rem + 3.6vw,4.4rem)}
+.price-band h2{font-size:clamp(2.4rem,1.5rem + 3.6vw,4.4rem);font-variant-numeric:tabular-nums}
 .price-band .lead{color:var(--on-gold-2);font-size:1.2rem}
 .price-band ul{margin-top:28px}
-.price-band li{padding:14px 0;border-top:1px solid color-mix(in oklab,var(--on-gold) 26%,transparent);font-size:1.06rem;line-height:1.45}
-.price-band .btn{background:var(--on-gold);color:var(--dawn)}.price-band .btn:hover{background:var(--blazer);color:var(--on-night)}
+.price-band li{padding:16px 0;border-top:1px solid color-mix(in oklab,var(--on-gold) 26%,transparent);font-size:1.06rem;line-height:1.45}
+.price-band .btn{background:var(--on-gold);color:var(--on-night)}.price-band .btn:hover{background:var(--blazer);color:var(--on-night)}
 .safe{background:var(--night);color:var(--on-night-2);border-radius:14px;padding:clamp(24px,3vw,40px)}
 .safe .seal{width:52px;height:52px;margin-bottom:16px}
 .safe h3{color:var(--on-night)}.safe p{margin-top:12px}
@@ -210,20 +210,22 @@ section{padding-block:clamp(72px,9vw,124px)}
 /* questions */
 .faq{background:var(--paper)}
 .faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px var(--col-gap);align-items:start}
-.qs{display:grid;gap:10px}
+.qs{display:grid;gap:12px}
 details{background:var(--surface-2);border:1px solid var(--rule);border-radius:10px}
 details[open]{border-color:var(--line-strong)}
+/* Chrome lays the closed answer out for the disclosure transition; hide it so it has no geometry */
+details:not([open]) .a{display:none}
 summary{cursor:pointer;padding:16px 20px;min-height:52px;font-weight:600;font-size:1.06rem;line-height:1.35;display:flex;align-items:center;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}summary::marker{content:""}
 summary .chev{flex:none;color:var(--accent);transition:transform var(--dur-short) var(--ease-out)}
 details[open] summary .chev{transform:rotate(180deg)}
-details .a{padding:0 20px 18px;color:var(--soft);line-height:1.6;max-width:68ch}
+details .a{padding:0 20px 20px;color:var(--soft);line-height:1.6;max-width:68ch}
 details .a a{color:var(--link)}
 
 /* close */
 .close{background:var(--night);color:var(--on-night)}
 .close .lead{color:var(--on-night-2)}
-.close h2{max-width:18ch}
+.close h2{max-width:22ch;font-size:clamp(2.4rem,1.4rem + 3.4vw,4.2rem)}
 
 footer{background:var(--night);color:var(--on-night-4);border-top:1px solid var(--veil-soft);padding:120px 0 96px;font-size:1rem}
 footer a{color:var(--on-night-3);text-decoration:none}footer a:hover{text-decoration:underline}
@@ -267,6 +269,7 @@ footer a{color:var(--on-night-3);text-decoration:none}footer a:hover{text-decora
     <nav aria-label="Main">
       <a href="#checks">What we check</a>
       <a href="#how">The fix</a>
+      <a href="#offer">What you get</a>
       <a href="#faq">Questions</a>
     </nav>
     <a class="tel" href="tel:+18772404952">(877) 240-4952</a>
@@ -355,7 +358,7 @@ footer a{color:var(--on-night-3);text-decoration:none}footer a:hover{text-decora
         <p class="say">Maya is Grandeza’s AI front desk. She answers on your website day and night, in English and Spanish, books the openings you really have, and brings you only what needs you. She says she is an AI, because the first control on the scan says she has to.</p>
         <p class="price">$49.99 a month</p>
         <div class="acts"><button class="btn btn-gold" type="button" data-maya-open="I run an HVAC and plumbing shop. What would you do for me?">Talk to Maya</button></div>
-        <img src="/img/maya-760.webp" width="760" height="760" alt="Maya, the AI front desk, at her desk at night" loading="lazy">
+        <img src="/img/maya-760.webp" width="760" height="760" alt="Maya, the AI front desk, at her desk at night" decoding="async">
       </div>
       <div>
         <ol class="night-log">
@@ -475,9 +478,6 @@ footer a{color:var(--on-night-3);text-decoration:none}footer a:hover{text-decora
   var header=document.getElementById("header");
   var onScroll=function(){header.classList.toggle("scrolled",window.scrollY>8);};
   onScroll();addEventListener("scroll",onScroll,{passive:true});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.14});
-  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
 })();
 </script>
 

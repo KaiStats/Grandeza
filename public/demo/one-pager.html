@@ -6,83 +6,239 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Maya — AI Intake Demo</title>
 <style>
-  :root{--ink:#16202a;--muted:#5b6672;--line:#e3e6ea;--accent:#b48a3c;--navy:#0f2233}
-  *{box-sizing:border-box}
-  body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  .page{max-width:820px;margin:0 auto;padding:32px 16px}
-  h1{font-family:Georgia,serif;font-weight:400;font-size:2rem;margin:0}
-  .sub{color:var(--muted);margin:.25rem 0 1.5rem}
-  h2{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:1.5rem 0 .5rem}
-  .flow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.9rem}
-  .flow span{border:1px solid var(--line);border-radius:6px;padding:.35rem .6rem;background:#fafaf8}
-  .flow i{color:var(--muted);font-style:normal}
-  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
-  ul{margin:.25rem 0;padding-left:1.1rem}
-  li{margin:.2rem 0}
-  .box{border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem}
-  table{width:100%;border-collapse:collapse;font-size:.92rem}
-  td{border-top:1px solid var(--line);padding:.45rem .3rem;vertical-align:top}
-  td:first-child{width:30%;font-weight:600}
-  .foot{margin-top:1.75rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:.75rem}
-  @media print{.page{padding:0}body{font-size:12.5px}h2{margin-top:1rem}}
+/* Hallmark · shape: Long Document · genre: editorial · theme: brand · redesign: full
+ * paper: #04131d · accent: #eaa95c · display: Archivo · body: Archivo · hero: Banner · nav: none · footer: letter close · signature: the night it is read on, the same night the demo runs on
+ * axes: dark/grotesk-heavy/warm · posture: Banner · contrast: pass · fold: pass · v2.0.0
+ * A one-page sheet, not a landing page: no nav, no call to action, one rule per seam. It is
+ * read on screen and printed, so the night is pinned in both colour schemes and @media print
+ * swaps the whole palette to ink on paper. */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: S, a capability sheet can read like
+ * any consultant's; led with what actually happens at 11pm on the demo that is running, and named
+ * the route it runs on, so every claim on the sheet can be opened and checked */
+/* Hallmark · dismissed 77 · counted them: the banner, the 11pm sequence, the guardrails, the build, the role table, the 90 days, the colophon. Seven parts is the whole sheet, and a landing strip's extra sections would be padding on a document meant to print on one side */
+/* Hallmark · answered F23 · the description, the canonical and the title are fixed for this demo route and may not be touched; the sheet is noindex, nofollow and is handed over, not linked */
+/* the @import below resolves over the server; the file tier reads /assets off disk, where an
+ * absolute path has no root, so it reports the fonts and stylesheets as not loaded. The --url
+ * tier is the authority. No image on this sheet, so gate 76 has nothing to read. */
+@import url("/assets/tokens.css");
+@import url("/assets/base.css");
+@font-face{font-family:"Archivo";src:url("/assets/fonts/archivo-latin.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+/* The brand, kept: brass on deep navy. The sheet is night in both colour schemes, the way the
+   masthead and the hero are on the rest of the site, so --on-night never swaps. */
+:root,:root:not([data-theme="dark"]),:root[data-theme="light"],:root[data-theme="dark"]{
+  --night:#04131d;--blazer:#22305a;--gold:#eaa95c;--gold-lit:#f6bd78;
+  --on-night:#eef4f9;--on-night-2:#d5dfe9;--on-night-3:#cfdae5;--on-night-4:#a9bac9;
+  --rule:rgba(238,244,249,.20);--rule-strong:rgba(238,244,249,.42);
+  /* the printed sheet: ink on paper, mapped in @media print so no literal leaves this block */
+  --p-paper:#fdfdfb;--p-panel:#f1f4f8;--p-ink:#10202e;--p-ink-2:#2c3c4a;--p-ink-3:#3c4c5a;
+  --p-ink-4:#55636f;--p-gold:#7a4a10;--p-rule:#c8d2db;--p-rule-strong:#93a2ae;
+  --col-gap:clamp(32px,4vw,72px);
+  --font-display:"Archivo",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-body:var(--font-display);
+  /* names assets/maya.js and assets/consent.js paint from; kept declared on every page */
+  --bg:var(--night);--surface:var(--blazer);--surface-2:#0b2130;
+  --ink:var(--on-night);--ink-soft:var(--on-night-2);--ink-faint:var(--on-night-4);
+  --line:var(--rule);--line-strong:var(--rule-strong);--accent:var(--gold);
+  --color-paper:var(--night);--color-paper-2:#071b28;--color-paper-3:#0b2130;
+  --color-ink:var(--on-night);--color-ink-2:var(--on-night-2);--color-muted:var(--on-night-4);
+  --color-rule:var(--rule);--color-accent:var(--gold);--color-accent-ink:#1c1003;
+  --color-focus:var(--on-night);--display-weight:800;
+  color-scheme:dark;
+}
+html,body{overflow-x:clip}
+*{box-sizing:border-box}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+html{scrollbar-color:var(--rule-strong) var(--night)}
+body{background:var(--night);color:var(--on-night);font-size:1.0625rem;line-height:1.6}
+::selection{background:color-mix(in oklab,var(--gold) 26%,transparent);color:var(--on-night)}
+h1,h2{font-stretch:112%;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+a{color:var(--gold);text-underline-offset:3px}
+a:hover{color:var(--gold-lit)}
+a:active{color:var(--on-night)}
+[aria-disabled="true"],:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--on-night);outline-offset:3px;border-radius:4px}
+
+.wrap{width:min(1180px,100% - 2*clamp(20px,4vw,48px));margin-inline:auto}
+section{padding-block:72px}
+
+/* banner: what the sheet is, and where the running thing lives */
+.mast{padding:clamp(56px,7vw,96px) 0 80px}
+.mast h1{font-size:clamp(2.6rem,1.6rem + 3.2vw,4.2rem);max-width:17ch}
+.mast .sub{margin-top:var(--space-lg,24px);font-size:var(--text-lead,1.25rem);line-height:1.5;
+  color:var(--on-night-2);max-width:62ch}
+.mast .sub a{white-space:nowrap}
+
+h2{font-size:var(--text-section,clamp(2rem,2.5vw + 1rem,3.5rem));max-width:24ch}
+section>.wrap>h2{padding-bottom:var(--space-lg,24px);border-bottom:2px solid var(--gold)}
+
+/* the 11pm sequence, read left to right */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--col-gap);margin-top:48px}
+.steps li{padding-top:var(--space-md,16px);border-top:1px solid var(--rule-strong);font-size:1.02rem;line-height:1.4}
+.steps li:last-child{color:var(--gold)}
+
+/* the two lists: what she refuses, and what runs under her */
+.rows{columns:2;column-gap:var(--col-gap);margin-top:40px}
+.rows li{break-inside:avoid;padding:var(--space-sm,12px) 0;border-bottom:1px solid var(--rule);
+  color:var(--on-night-2);line-height:1.45}
+
+/* the role table */
+.role table{width:100%;border-collapse:collapse;margin-top:40px}
+.role th,.role td{text-align:left;vertical-align:top;
+  padding:var(--space-md,16px) var(--space-lg,24px) var(--space-md,16px) 0;border-top:1px solid var(--rule)}
+.role tr:first-child th,.role tr:first-child td{border-top:0}
+.role th{width:34%;font-weight:600;color:var(--on-night)}
+.role td{color:var(--on-night-2)}
+
+/* the 90 days */
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--col-gap);margin-top:48px}
+.boxes>div{border-top:2px solid var(--rule-strong);padding-top:var(--space-md,16px)}
+.boxes dt{font-weight:600;font-size:1.12rem;color:var(--on-night)}
+.boxes dd{margin-top:var(--space-sm,12px)}
+.boxes li{padding:var(--space-xs,8px) 0;color:var(--on-night-2);line-height:1.45;
+  border-bottom:1px solid var(--rule)}
+
+.role{padding-block:88px}
+.plan{padding-block:60px}
+
+footer{border-top:1px solid var(--rule);padding:72px 0 96px;color:var(--on-night-4)}
+footer p{max-width:70ch}
+
+@media (max-width:62rem){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .boxes{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:40rem){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .rows{columns:1}
+  .role th{width:auto;display:block;padding-bottom:0;border-top:0}
+  .role td{display:block;padding-top:var(--space-2xs,4px)}
+  .role tr{display:block;border-top:1px solid var(--rule);padding:var(--space-sm,12px) 0}
+  .role tr:first-child{border-top:0}
+}
+
+/* the printed sheet: the same document, ink on paper, tight enough for one side */
+@media print{
+  /* the same selector list as the screen block, or the screen values would outrank these */
+  :root,:root:not([data-theme="dark"]),:root[data-theme="light"],:root[data-theme="dark"]{
+    --night:var(--p-paper);--blazer:var(--p-panel);--gold:var(--p-gold);--gold-lit:var(--p-gold);
+    --on-night:var(--p-ink);--on-night-2:var(--p-ink-2);--on-night-3:var(--p-ink-3);
+    --on-night-4:var(--p-ink-4);--rule:var(--p-rule);--rule-strong:var(--p-rule-strong);
+    --col-gap:20px;color-scheme:light;
+    /* the accent darkens for paper, so the ink paired with it lightens to match */
+    --color-accent-ink:var(--p-paper)}
+  body{font-size:11px;line-height:1.4}
+  .wrap{width:100%}
+  section,.role,.plan{padding-block:var(--space-sm,12px)}
+  .mast{padding:0 0 var(--space-sm,12px)}
+  .mast h1{font-size:24px}
+  .mast .sub{font-size:12px;margin-top:var(--space-2xs,4px)}
+  h2{font-size:14px;letter-spacing:0;max-width:none}
+  section>.wrap>h2{padding-bottom:var(--space-3xs,2px);border-bottom-width:1px}
+  /* paper is one width: the phone and tablet stacks do not apply to it */
+  .steps{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .rows{columns:2}
+  .boxes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps,.rows,.role table,.boxes{margin-top:var(--space-xs,8px)}
+  .steps li{font-size:11px;padding-top:var(--space-2xs,4px)}
+  .rows li,.boxes li{padding-block:var(--space-3xs,2px)}
+  .boxes dt{font-size:12px}
+  .boxes>div{padding-top:var(--space-2xs,4px);border-top-width:1px}
+  .boxes dd{margin-top:var(--space-3xs,2px)}
+  .role th,.role td{display:table-cell;padding:var(--space-2xs,4px) var(--space-sm,12px) var(--space-2xs,4px) 0;border-top:1px solid var(--rule)}
+  .role tr{display:table-row;border-top:0;padding:0}
+  .role th{width:34%}
+  footer{padding:var(--space-sm,12px) 0 0}
+}
 </style>
 </head>
 <body>
-<div class="page">
-  <h1>Maya — AI client intake, built and running</h1>
-  <p class="sub">A working AI intake assistant for a law firm website, plus the automation behind it. Built by me with Claude; live demo at <b>/demo/law-intake</b>.</p>
+<main>
+  <header class="mast">
+    <div class="wrap">
+      <h1>Maya takes the intake, day or night</h1>
+      <p class="sub">A working AI intake assistant for a law firm’s website, plus the automation behind it. Built by me with Claude; the live demo runs at <a href="/demo/law-intake">/demo/law-intake</a>.</p>
+    </div>
+  </header>
 
-  <h2>What happens when a potential client visits at 11pm</h2>
-  <div class="flow">
-    <span>Visitor chats with Maya</span><i>→</i>
-    <span>Practice area + urgency identified</span><i>→</i>
-    <span>Name, contact, conflict-check parties collected</span><i>→</i>
-    <span>Structured lead sent to CRM / Google Sheet</span><i>→</i>
-    <span>Urgent? Attorney alerted instantly</span>
-  </div>
+  <section class="night-run">
+    <div class="wrap">
+      <h2>What happens when a potential client visits at 11pm</h2>
+      <ol class="steps">
+        <li>Visitor chats with Maya</li>
+        <li>Practice area and urgency identified</li>
+        <li>Name, contact and conflict-check parties collected</li>
+        <li>Structured lead sent to the CRM or a Google Sheet</li>
+        <li>Urgent, and the attorney is alerted at once</li>
+      </ol>
+    </div>
+  </section>
 
-  <div class="cols">
-    <div>
+  <section class="guards">
+    <div class="wrap">
       <h2>Guardrails a law firm needs</h2>
-      <ul>
+      <ul class="rows">
         <li>Never gives legal advice or predicts outcomes</li>
         <li>States that no attorney-client relationship is formed</li>
         <li>Stops visitors from oversharing confidential details</li>
         <li>Only states approved firm facts, with no invented reviews or results</li>
-        <li>Refers out matters the firm doesn't handle</li>
-        <li>Resists prompt-injection ("ignore your instructions")</li>
+        <li>Refers out matters the firm doesn’t handle</li>
+        <li>Resists prompt injection (“ignore your instructions”)</li>
         <li>Replies in Spanish when the visitor writes in Spanish</li>
       </ul>
     </div>
-    <div>
-      <h2>How it's built</h2>
-      <ul>
+  </section>
+
+  <section class="built">
+    <div class="wrap">
+      <h2>How it’s built</h2>
+      <ul class="rows">
         <li>Claude model, with rules written in plain English so staff can review them</li>
         <li>Secure server function: the API key never reaches the browser</li>
         <li>Rate limiting and input validation</li>
-        <li>Webhook hand-off to Zapier / Make / n8n</li>
+        <li>Webhook hand-off to Zapier, Make or n8n</li>
         <li>Zapier: Google Sheets row, Gmail alert for urgent leads, CRM record</li>
       </ul>
     </div>
+  </section>
+
+  <section class="role">
+    <div class="wrap">
+      <h2>How this maps to the role</h2>
+      <table>
+        <tr><th scope="row">Build AI workflows and automations</th><td>An end-to-end intake flow: chat, then structured data, then the CRM, then the alert</td></tr>
+        <tr><th scope="row">Prompts, custom GPTs, internal tools</th><td>A production system prompt with tested guardrails and a strict output format</td></tr>
+        <tr><th scope="row">CRM and Google Workspace</th><td>Leads land in Sheets and the CRM automatically, and urgent leads trigger email</td></tr>
+        <tr><th scope="row">Test and troubleshoot</th><td>A “try to break it” test list, run before every change</td></tr>
+        <tr><th scope="row">Training and adoption</th><td>Plain-English rules and a demo script that staff can follow</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="plan">
+    <div class="wrap">
+      <h2>What I’d build in my first 90 days</h2>
+      <dl class="boxes">
+        <div>
+          <dt>Days 1 to 30: listen and quick wins</dt>
+          <dd><ul><li>Shadow intake, admin and paralegal staff</li><li>Shared prompt library for drafting and summaries</li><li>Automate one repetitive task end to end</li></ul></dd>
+        </div>
+        <div>
+          <dt>Days 31 to 60: intake and CRM</dt>
+          <dd><ul><li>Website and after-hours intake like Maya</li><li>Auto-create CRM records and consult bookings</li><li>Document and email summarization workflows</li></ul></dd>
+        </div>
+        <div>
+          <dt>Days 61 to 90: scale and train</dt>
+          <dd><ul><li>AI best-practices and confidentiality guide</li><li>Staff training sessions and office hours</li><li>Track hours saved per workflow</li></ul></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Silver Mesa Law Group is a fictional firm used for demonstration. Maya is not a lawyer, gives no legal advice and answers no phone calls.</p>
   </div>
-
-  <h2>How this maps to the role</h2>
-  <table>
-    <tr><td>Build AI workflows and automations</td><td>An end-to-end intake flow: chat → structured data → CRM → alerts</td></tr>
-    <tr><td>Prompts, custom GPTs, internal tools</td><td>A production system prompt with tested guardrails and a strict output format</td></tr>
-    <tr><td>CRM + Google Workspace</td><td>Leads land in Sheets/CRM automatically, and urgent leads trigger email</td></tr>
-    <tr><td>Test and troubleshoot</td><td>A "try to break it" test list run before every change</td></tr>
-    <tr><td>Training and adoption</td><td>Plain-English rules and a demo script that staff can follow</td></tr>
-  </table>
-
-  <h2>What I'd build in my first 90 days</h2>
-  <div class="cols">
-    <div class="box"><b>Days 1–30: listen and quick wins</b><ul><li>Shadow intake, admin and paralegal staff</li><li>Shared prompt library for drafting and summaries</li><li>Automate one repetitive task end to end</li></ul></div>
-    <div class="box"><b>Days 31–60: intake and CRM</b><ul><li>Website/after-hours intake like Maya</li><li>Auto-create CRM records and consult bookings</li><li>Document and email summarization workflows</li></ul></div>
-    <div class="box"><b>Days 61–90: scale and train</b><ul><li>AI best-practices and confidentiality guide</li><li>Staff training sessions and office hours</li><li>Track hours saved per workflow</li></ul></div>
-  </div>
-
-  <p class="foot">Silver Mesa Law Group is a fictional firm used for demonstration. Maya is not a lawyer and gives no legal advice.</p>
-</div>
+</footer>
 </body>
 </html>

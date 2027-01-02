@@ -6,80 +6,226 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Silver Mesa Law Group — Demo</title>
 <style>
-  :root{--ink:#16202a;--muted:#5b6672;--line:#e3e6ea;--bg:#f7f6f2;--card:#fff;--accent:#c6a15b;--navy:#0f2233}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  .demo-bar{background:#fff3d6;color:#5a4410;font-size:.85rem;text-align:center;padding:.5rem 1rem;border-bottom:1px solid #ecd9a6}
-  header{background:var(--navy);color:#fff}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-  nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
-  .brand{font-family:Georgia,serif;font-size:1.3rem;letter-spacing:.02em}
-  .brand span{color:var(--accent)}
-  nav a{color:#cfd8e0;text-decoration:none;font-size:.95rem}
-  .hero{padding:3.5rem 0 4rem}
-  .hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:0 0 1rem;max-width:18ch}
-  .hero p{color:#cfd8e0;max-width:52ch;margin:0 0 1.75rem}
-  .btn{display:inline-block;border:0;border-radius:6px;padding:.85rem 1.3rem;font-weight:600;font-size:1rem;cursor:pointer;background:var(--accent);color:#20180a}
-  .btn.ghost{background:transparent;color:#fff;border:1px solid #4a5c6c;margin-left:.5rem}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:3rem 0}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.25rem}
-  .card h3{margin:0 0 .4rem;font-family:Georgia,serif;font-weight:400}
-  .card p{margin:0 0 .9rem;color:var(--muted);font-size:.95rem}
-  .card button{background:none;border:0;padding:0;color:#8a6a2a;font-weight:600;cursor:pointer;font-size:.95rem}
-  .staff{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.25rem;margin:0 0 3rem}
-  .staff-head{display:flex;flex-wrap:wrap;gap:.75rem;align-items:baseline;justify-content:space-between;margin-bottom:1rem}
-  .staff-head h2{margin:0;font-family:Georgia,serif;font-weight:400;font-size:1.4rem}
-  .tag{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a6a2a;background:#f6eedc;border-radius:4px;padding:.15rem .45rem}
-  .stats{display:flex;gap:1.5rem;font-size:.9rem;color:var(--muted)}
-  .stats b{color:var(--ink);font-size:1.1rem}
-  .empty{color:var(--muted);font-size:.95rem;border:1px dashed var(--line);border-radius:8px;padding:1.25rem;text-align:center}
-  .lead{border:1px solid var(--line);border-left:4px solid #6b8aa3;border-radius:8px;padding:1rem;margin-top:.75rem;animation:in .4s ease}
-  .lead.urgent{border-left-color:#c0392b;background:#fff8f7}
-  .lead-top{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
-  .lead-top strong{font-size:1.05rem}
-  .pill{font-size:.75rem;font-weight:700;border-radius:999px;padding:.15rem .6rem;background:#e8eef3;color:#2c4659}
-  .pill.urgent{background:#c0392b;color:#fff}
-  .lead dl{display:grid;grid-template-columns:max-content 1fr;gap:.25rem .9rem;margin:.75rem 0 .5rem;font-size:.92rem}
-  .lead dt{color:var(--muted)}
-  .lead dd{margin:0}
-  .flow{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.8rem;color:var(--muted)}
-  .flow span{border:1px solid var(--line);border-radius:4px;padding:.1rem .45rem}
-  .flow span.ok{border-color:#9cc9a6;color:#256a35;background:#f1f8f2}
-  .flow span.alert{border-color:#e3a39b;color:#9b2c20;background:#fdf1ef}
-  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:reduce){.lead{animation:none}}
-  footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padding:1.5rem 0 6rem}
+/* Hallmark · shape: Intake Desk · genre: editorial · theme: the firm's own · redesign: full
+ * paper: #f7f6f2 · accent: #8a6a2a · display: Georgia · body: system sans · hero: Settled · nav: masthead · footer: letter close · signature: Maya's live chat, reached from every practice area
+ * axes: light/serif-display/cool-navy · posture: Committed · contrast: pass · fold: pass · v2.0.0
+ * Not Grandeza. This is a fictional law firm's own website, and Maya is the assistant running
+ * on it, so the skin stays the firm's: navy masthead, brass rule, a serif over the headings.
+ * The Grandeza floor (tokens, focus, spacing, states) is underneath it. */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: R, the first screen carried a headline,
+ * a paragraph, two buttons and four practice areas; dropped the four card boxes to a ruled list so
+ * the right column reads as one object and the brass is spent on the rule alone */
+/* Hallmark · dismissed 77 · counted them: hero, intake inbox, footer. A fictional firm demonstrating one thing, intake, has three things to say, and the sections a landing strip would add would be padding around Maya's chat */
+/* Hallmark · answered F23 · the description, the canonical and the title are fixed for this demo route and may not be touched; the page is noindex, nofollow, so no link preview reads it */
+/* the @import below resolves over the server; the file tier reads /assets off disk, where an
+ * absolute path has no root, so it reports the fonts and stylesheets as not loaded. The --url
+ * tier is the authority. No image on this page, so gate 76 has nothing to read. */
+@import url("/assets/tokens.css");
+@import url("/assets/base.css");
+/* The firm's own palette: the navy of its masthead, brass for the rule and the primary, warm
+   paper under the reading. These names override the Grandeza tokens that base.css paints with,
+   in every mode, so the demo does not flip to Grandeza's night when the visitor's OS is dark. */
+:root,:root:not([data-theme="dark"]),:root[data-theme="light"],:root[data-theme="dark"]{
+  --navy:#0f2233;--navy-2:#18344c;--brass:#c6a15b;--brass-lit:#d8b87c;
+  --paper:#f7f6f2;--card:#fffdf8;--well:#f2f0ea;
+  --ink:#16202a;--ink-soft:#4e5a67;--ink-faint:#6b7783;
+  --line:#ddd8cd;--line-strong:#8b8576;--accent:#8a6a2a;
+  /* ink that sits on the navy bands; it never swaps with the colour scheme */
+  --on-navy:#eff3f7;--on-navy-2:#ccd8e2;--on-navy-3:#a6b7c6;--on-brass:#20180a;
+  --ok:#256a35;--ok-line:#9cc9a6;--ok-well:#f1f8f2;
+  --flag:#9b2c20;--flag-line:#d9a89f;--flag-well:#fbf1ef;
+  --notice:#5a4410;--notice-line:#e3cf9c;--notice-well:#fdf3da;
+  --col-gap:clamp(32px,4vw,72px);
+  /* read by the chat (assets/maya.js) and the cookie notice */
+  --font-display:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --bg:var(--paper);--surface:var(--well);--surface-2:var(--card);
+  --color-paper:var(--paper);--color-paper-2:var(--well);--color-paper-3:var(--card);
+  --color-ink:var(--ink);--color-ink-2:var(--ink-soft);--color-muted:var(--ink-faint);
+  --color-rule:var(--line);--color-accent:var(--accent);--color-accent-ink:var(--card);
+  --color-focus:var(--ink);--shadow-card:0 14px 34px -18px rgba(15,34,51,.42);
+  --display-weight:400;--tracking-display:-0.01em;
+  color-scheme:light;
+}
+html,body{overflow-x:clip}
+*{box-sizing:border-box}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+html{scrollbar-color:var(--line-strong) var(--paper)}
+body{background:var(--paper);color:var(--ink);font-size:1.0625rem;line-height:1.6}
+::selection{background:color-mix(in oklab,var(--brass) 34%,transparent);color:var(--ink)}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;text-wrap:balance}
+a{color:var(--accent)}
+
+/* The ring is never brass: brass measures 2:1 on this paper. Dark ink is the base ring and the
+   navy bands override to the ink that sits on them. Maya's panel carries her own, in maya.js. */
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.top :focus-visible,.hero :focus-visible,footer :focus-visible{outline-color:var(--on-navy)}
+
+.wrap{width:min(1180px,100% - 2*clamp(20px,4vw,48px));margin-inline:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 var(--space-lg,24px);
+  border-radius:6px;border:1.5px solid transparent;font:600 1.02rem/1.2 var(--font-body);
+  text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color var(--dur-short,220ms) var(--ease-out,cubic-bezier(.16,1,.3,1)),border-color var(--dur-short,220ms) var(--ease-out,cubic-bezier(.16,1,.3,1))}
+.btn-brass{background:var(--brass);color:var(--on-brass)}
+.btn-brass:hover{background:var(--brass-lit)}
+.btn-line{background:none;color:var(--on-navy);border-color:color-mix(in oklab,var(--on-navy) 42%,transparent)}
+.btn-line:hover{border-color:var(--on-navy)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+
+/* the fictional-firm disclosure: the first thing on the page, and it stays */
+.notice{background:var(--notice-well);color:var(--notice);border-bottom:1px solid var(--notice-line);
+  padding:var(--space-sm,12px) var(--space-md,16px);text-align:center;font-size:.95rem;max-width:none}
+
+/* masthead */
+.top{background:var(--navy);color:var(--on-navy);border-bottom:2px solid var(--brass)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--space-lg,24px);min-height:72px}
+.brand{font-family:var(--font-display);font-size:1.35rem;letter-spacing:.01em;color:var(--on-navy);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--brass)}
+.tel{color:var(--on-navy-2);text-decoration:none;font-weight:600;white-space:nowrap}
+.tel:hover{color:var(--on-navy);text-decoration:underline}
+
+/* hero: the firm's promise on the left, the four ways in on the right */
+.hero{background:var(--navy);color:var(--on-navy)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--col-gap);
+  align-items:center;min-height:calc(100svh - 124px);padding-block:clamp(40px,5vw,64px)}
+.hero h1{font-size:clamp(2.3rem,1.5rem + 2.6vw,3.6rem);line-height:1.1;max-width:16ch}
+.hero .say{margin-top:var(--space-lg,24px);font-size:var(--text-lead,1.25rem);line-height:1.5;color:var(--on-navy-2);max-width:42ch}
+.acts{display:flex;flex-wrap:wrap;gap:var(--space-sm,12px);margin-top:32px}
+.hero .ai{margin-top:var(--space-lg,24px);font-size:.95rem;color:var(--on-navy-3);max-width:46ch}
+
+.areas h2{font-size:1.45rem;color:var(--on-navy);max-width:none;padding-bottom:var(--space-sm,12px);border-bottom:2px solid var(--brass)}
+.areas li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-xs,8px) var(--space-lg,24px);
+  padding:var(--space-md,16px) 0;border-bottom:1px solid color-mix(in oklab,var(--on-navy) 16%,transparent)}
+.areas h3{font-size:1.18rem;color:var(--on-navy);max-width:none}
+.areas p{grid-column:1;font-size:.96rem;color:var(--on-navy-3);max-width:46ch}
+.areas button{grid-column:2;grid-row:1 / span 2;min-height:48px;padding:0 var(--space-md,16px);border-radius:6px;
+  border:1.5px solid color-mix(in oklab,var(--on-navy) 38%,transparent);background:none;color:var(--on-navy);
+  font:600 .96rem/1.2 var(--font-body);white-space:nowrap;cursor:pointer;
+  transition:background-color var(--dur-short,220ms) var(--ease-out,cubic-bezier(.16,1,.3,1)),border-color var(--dur-short,220ms) var(--ease-out,cubic-bezier(.16,1,.3,1))}
+.areas button:hover{background:color-mix(in oklab,var(--on-navy) 12%,transparent);border-color:var(--on-navy)}
+.areas button:active{transform:translateY(1px)}
+.areas button:disabled{opacity:.55;cursor:not-allowed}
+
+/* the staff side of the same page */
+.inbox{padding-block:clamp(80px,9vw,128px)}
+.inbox h2{font-size:var(--text-section,clamp(2rem,2.5vw + 1rem,3.5rem));max-width:18ch}
+.inbox .say{margin-top:var(--space-md,16px);font-size:var(--text-lead,1.25rem);line-height:1.5;color:var(--ink-soft);max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--col-gap);font-variant-numeric:tabular-nums;
+  margin-top:48px;border-top:2px solid var(--ink)}
+.stats>div{padding-top:var(--space-md,16px)}
+.stats dt{font-size:.98rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.stats dd{margin:0;font-family:var(--font-display);font-size:clamp(2.2rem,1.4rem + 2.4vw,3.2rem);
+  line-height:1.05;font-variant-numeric:tabular-nums}
+#leads{margin-top:32px;min-height:320px}
+.empty{display:grid;place-items:center;text-align:center;min-height:320px;padding:var(--space-lg,24px);
+  border:1px dashed var(--line-strong);border-radius:8px;background:var(--well);color:var(--ink-soft);max-width:none}
+
+.lead{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:var(--space-lg,24px);
+  margin-bottom:var(--space-md,16px);font-size:1rem;line-height:1.55;max-width:none;animation:in .4s var(--ease-out,cubic-bezier(.16,1,.3,1))}
+.lead.urgent{border-color:var(--flag-line);background:var(--flag-well)}
+.lead-top{display:flex;flex-wrap:wrap;gap:var(--space-xs,8px);align-items:baseline;justify-content:space-between}
+.lead-top strong{font-family:var(--font-display);font-weight:400;font-size:1.3rem}
+.pill{font-size:.82rem;font-weight:600;border-radius:999px;padding:var(--space-3xs,2px) var(--space-sm,12px);
+  white-space:nowrap;background:var(--well);color:var(--ink-soft);border:1px solid var(--line)}
+.pill.urgent{background:var(--flag);color:var(--card);border-color:var(--flag)}
+.lead dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--space-2xs,4px) var(--space-lg,24px);
+  margin:var(--space-md,16px) 0 var(--space-sm,12px);font-size:.96rem}
+.lead dt{color:var(--ink-soft)}
+.lead dd{margin:0}
+.flow{display:flex;flex-wrap:wrap;gap:var(--space-xs,8px);font-size:.88rem;color:var(--ink-soft)}
+.flow span{border:1px solid var(--line);border-radius:4px;padding:var(--space-3xs,2px) var(--space-xs,8px);white-space:nowrap}
+.flow span.ok{border-color:var(--ok-line);color:var(--ok);background:var(--ok-well)}
+.flow span.alert{border-color:var(--flag-line);color:var(--flag);background:var(--flag-well)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lead{animation:none}}
+
+footer{background:var(--navy);color:var(--on-navy-3);border-top:2px solid var(--brass);padding:72px 0 120px}
+footer .sign{font-family:var(--font-display);font-size:1.35rem;color:var(--on-navy);max-width:none}
+footer p{margin-top:var(--space-md,16px);max-width:66ch}
+footer a{color:var(--on-navy-2)}
+
+@media (max-width:62rem){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;gap:48px}
+  .stats{grid-template-columns:minmax(0,1fr);gap:var(--space-lg,24px)}
+  .stats>div{border-top:1px solid var(--line);padding-top:var(--space-sm,12px)}
+  .stats>div:first-child{border-top:0}
+}
+@media (max-width:34rem){
+  .top .wrap{flex-direction:column;align-items:flex-start;gap:var(--space-2xs,4px);padding-block:var(--space-sm,12px)}
+  .brand{font-size:1.15rem}
+  .areas li{grid-template-columns:minmax(0,1fr)}
+  .areas button{grid-column:1;grid-row:auto;justify-self:start;margin-top:var(--space-xs,8px)}
+}
 </style>
 </head>
 <body data-maya-persona="law">
-<div class="demo-bar">Demo site — Silver Mesa Law Group is a fictional firm built to showcase the Maya AI intake assistant.</div>
-<header>
+<p class="notice">Demo site. Silver Mesa Law Group is a fictional firm, built to show the Maya AI intake assistant at work on a law firm’s own website.</p>
+<header class="top">
   <div class="wrap">
-    <nav><div class="brand">Silver Mesa <span>Law Group</span></div><a href="tel:+17025550142">(702) 555-0142</a></nav>
-    <div class="hero">
-      <h1>Las Vegas attorneys who answer when you need them.</h1>
-      <p>Personal injury, family law, criminal defense and estate planning. Free 30-minute consultations, in English or Spanish, in person or by video.</p>
-      <button class="btn" data-maya-open>Start a free case review</button>
-      <a class="btn ghost" href="tel:+17025550142">Call us</a>
-    </div>
+    <a class="brand" href="/demo/law-intake">Silver Mesa <span>Law Group</span></a>
+    <a class="tel" href="tel:+17025550142">(702) 555-0142</a>
   </div>
 </header>
-<main class="wrap">
-  <div class="grid">
-    <div class="card"><h3>Personal injury</h3><p>Car, truck and motorcycle accidents, slip-and-falls, dog bites. No fee unless we recover.</p><button data-maya-open="I was hurt in an accident and want to know my options.">Talk to Maya →</button></div>
-    <div class="card"><h3>Family law</h3><p>Divorce, custody and child support, handled with discretion.</p><button data-maya-open="I need help with a divorce and custody.">Talk to Maya →</button></div>
-    <div class="card"><h3>Criminal defense</h3><p>DUI, misdemeanors and felonies. Arrested? Call now.</p><button data-maya-open="My brother was just arrested last night.">Talk to Maya →</button></div>
-    <div class="card"><h3>Estate planning</h3><p>Wills, trusts and powers of attorney for Nevada families.</p><button data-maya-open="I want to set up a will and a trust.">Talk to Maya →</button></div>
-  </div>
-  <section class="staff" aria-live="polite">
-    <div class="staff-head">
-      <div><span class="tag">Staff view</span> <h2>Intake inbox</h2></div>
-      <div class="stats"><span><b id="nLeads">0</b> new leads</span><span><b id="nUrgent">0</b> urgent</span><span><b id="nMin">0</b> min of staff time saved</span></div>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="copy">
+        <h1>Las Vegas attorneys who answer when you need them.</h1>
+        <p class="say">Personal injury, family law, criminal defense and estate planning. Free 30-minute consultations, in English or Spanish, in person or by video.</p>
+        <div class="acts">
+          <button class="btn btn-brass" data-maya-open>Start a free case review</button>
+          <a class="btn btn-line" href="tel:+17025550142">Call the office</a>
+        </div>
+        <p class="ai">Maya is the firm’s assistant and says so. She takes your details and passes them to an attorney; she gives no legal advice and answers no phone calls.</p>
+      </div>
+      <div class="areas">
+        <h2>Tell her what happened</h2>
+        <ul>
+          <li>
+            <h3>Personal injury</h3>
+            <p>Car, truck and motorcycle accidents, slip-and-falls, dog bites. No fee unless we recover.</p>
+            <button data-maya-open="I was hurt in an accident and want to know my options.">Tell Maya about it</button>
+          </li>
+          <li>
+            <h3>Family law</h3>
+            <p>Divorce, custody and child support, handled with discretion.</p>
+            <button data-maya-open="I need help with a divorce and custody.">Tell Maya about it</button>
+          </li>
+          <li>
+            <h3>Criminal defense</h3>
+            <p>DUI, misdemeanors and felonies. Arrested? Start here, day or night.</p>
+            <button data-maya-open="My brother was just arrested last night.">Tell Maya about it</button>
+          </li>
+          <li>
+            <h3>Estate planning</h3>
+            <p>Wills, trusts and powers of attorney for Nevada families.</p>
+            <button data-maya-open="I want to set up a will and a trust.">Tell Maya about it</button>
+          </li>
+        </ul>
+      </div>
     </div>
-    <div id="leads"><div class="empty">Finish a chat with Maya and the lead lands here automatically: sorted, flagged and ready for the conflict check.</div></div>
+  </section>
+  <section class="inbox">
+    <div class="wrap">
+      <h2>Intake inbox</h2>
+      <p class="say">The staff side of the same page. Finish a chat with Maya and the lead lands here automatically: sorted, flagged and ready for the conflict check.</p>
+      <dl class="stats">
+        <div><dt>New leads</dt><dd id="nLeads">0</dd></div>
+        <div><dt>Urgent</dt><dd id="nUrgent">0</dd></div>
+        <div><dt>Minutes of staff time saved</dt><dd id="nMin">0</dd></div>
+      </dl>
+      <div id="leads" aria-live="polite"><p class="empty">Nothing in the inbox yet. Start a chat with Maya and watch the lead arrive here.</p></div>
+    </div>
   </section>
 </main>
-<footer><div class="wrap">Attorney advertising. Contacting us through this site does not create an attorney-client relationship. Demonstration only.</div></footer>
+<footer>
+  <div class="wrap">
+    <p class="sign">Silver Mesa Law Group</p>
+    <p>Attorney advertising. Contacting us through this site does not create an attorney-client relationship. Demonstration only: the firm is fictional and nothing on this page is legal advice.</p>
+  </div>
+</footer>
 <script>
 (function () {
   // Live staff view: listens for completed intakes from the Maya widget.
