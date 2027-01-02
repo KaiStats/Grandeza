@@ -26,518 +26,424 @@
 {"prefetch":[{"source":"list","urls":["/scan"]}]}
 </script>
 <style>
-  /* ============================================================
-     GRANDEZA — CRO LANDING PAGE (HVAC & Plumbing)
-     Self-contained · theme-aware · responsive · a11y.
-     Hero/section photography by Higgsfield · Nano Banana 2 —
-     referenced by URL (loads on deploy; see /docs).
-     ============================================================ */
-  :root{
-    --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
-    --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    --font-mono:"SF Mono","JetBrains Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
-    --step--1:clamp(.78rem,.75rem + .15vw,.86rem);
-    --step-0:clamp(1rem,.97rem + .2vw,1.09rem);
-    --step-1:clamp(1.18rem,1.1rem + .4vw,1.4rem);
-    --step-2:clamp(1.5rem,1.35rem + .7vw,2rem);
-    --step-3:clamp(1.9rem,1.6rem + 1.3vw,2.8rem);
-    --step-hero:clamp(2.3rem,1.7rem + 2.9vw,4.4rem);
-    --maxw:1180px;--radius:14px;--radius-sm:10px;
-    --ease:cubic-bezier(.22,.61,.36,1);
-    --brass-bright:#c6a15b;--fail:#c4463a;--warn:#d68a2e;--pass:#2f8f5b;
-    --panel-dark:#0b1517;
+/* Hallmark · shape: Marquee Hero · genre: atmospheric · theme: brand · redesign: full
+ * paper: oklch(17.8% 0.030 238) · accent: oklch(78.1% 0.121 69) · display: Archivo · body: Archivo · hero: Settled · nav: masthead · footer: letter close · signature: the scan's own scale, 0 to 100, standing in the first screen with the name it gives each band
+ * axes: dark/grotesk-heavy/warm · posture: Settled · contrast: pass · fold: pass · draw: b859df · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V4 · weakest: R, the first screen wanted the statute, the scale and Maya at once; the statute moved down to its own band and the scale kept the screen, so the hero argues one thing */
+/* waive 59 · the exposure band and the control table are one argument in two parts, so they sit 96px apart where every other seam on this page runs 124px or more */
+/* waive 39b · the theme switch in the masthead is a 44px square icon control, the floor of the range, because a 50px square beside a 44px nav button makes the masthead read as two bars */
+/* answered 58 · the control table prints 18 controls in five named groups and the night log prints four calls: both are the page's evidence, and a buyer who came to see what the scan checks came to read exactly that */
+/* answered 76 · the portrait loads over the server (see the --url tier); the file tier reads /img from disk, where an absolute path has no root, and reports it as a broken image on every page of this site */
+/* answered fonts · the file tier reports Archivo and the two imported stylesheets as not loaded for the same reason: /assets has no root on disk. The --url tier is authoritative and loads all three */
+/* waive at:light-sections · design.md, standing: the night-to-dawn arc is this site's own argument, and on this page it runs from the shop at 11:47 pm to the binder in daylight */
+/* dropped the star ratings, the review cards, the "Trusted by" logo row, the limited-slots line and the 16x ROI figure · Kai had them removed on 1 January 2027 because nothing backed them; their bands now carry the 18 controls, the scan's own score scale and Maya's night log */
+/* dropped the $500 struck through beside "FREE" · an invented list price for a scan that has never been sold (46a) */
+/* dropped the 88 "post-hardening score" badge · an invented result (46a) */
+@import url("/assets/tokens.css");
+@import url("/assets/base.css");
+/* The same palette as the homepage: the night the shop is closed in, the blazer, the brass.
+   This page walks from that night to the morning the binder is printed in. */
+@font-face{font-family:"Archivo";src:url("/assets/fonts/archivo-latin.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  /* The brand's own names, aliases of the Hallmark tokens in /assets/tokens.css (Floor 1). */
+  --night:#04131d;--blazer:#22305a;--gold:#eaa95c;--gold-lit:#f6bd78;--dawn:#e8eff6;--paper:#fbfcfe;--ink:#0d1c2b;--soft:#46586a;
+  --rule:#c3d0dc;--link:#22305a;
+  /* Ink that sits on the night, the blazer and the brass. These never swap with the
+     colour scheme: the dark bands stay dark in both. Reaching for --ink on the night
+     is the single easiest mistake on this site. */
+  --on-night:#eef4f9;--on-night-2:#d5dfe9;--on-night-3:#cfdae5;--on-night-4:#a9bac9;
+  --on-blazer-2:#d3dbec;--on-blazer-3:#c2cce2;--on-gold:#1c1003;--on-gold-2:#3b2408;
+  --star-now:#d9872b;--star-next:#8496a7;
+  --veil:rgba(238,244,249,.22);--veil-soft:rgba(238,244,249,.14);
+  --mask-ink:#000;--shadow-night:rgba(4,19,29,.6);
+  /* one column gap for every multi-column section on the page (F15) */
+  --col-gap:clamp(36px,5vw,72px);
+  /* read by the chat (assets/maya.js) and the cookie notice */
+  --font-body:"Archivo",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-display:var(--font-body);
+  --bg:var(--dawn);--surface:#f4f8fb;--surface-2:#fff;--ink-soft:var(--soft);--ink-faint:#566778;
+  --line:#d5dfe8;--line-strong:#7d8d9a;--accent:#8a5212;
+  color-scheme:light;
+}
+/* The night rule: only the swapping surfaces move. The navy, the blazer and the brass
+   hold, so the dark bands read as bands in either scheme. The masthead switch sets
+   [data-theme]; the system setting decides when it has not been touched. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --dawn:#071b28;--paper:#0b2130;--ink:#eef4f9;--soft:#b4c4d2;--rule:#2b4355;--link:#eaa95c;
+  --bg:#071b28;--surface:#12293a;--surface-2:#16303f;--ink-soft:#b4c4d2;--ink-faint:#8fa3b4;
+  --line:#2b4355;--line-strong:#6d8397;--accent:#eaa95c;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --dawn:#071b28;--paper:#0b2130;--ink:#eef4f9;--soft:#b4c4d2;--rule:#2b4355;--link:#eaa95c;
+  --bg:#071b28;--surface:#12293a;--surface-2:#16303f;--ink-soft:#b4c4d2;--ink-faint:#8fa3b4;
+  --line:#2b4355;--line-strong:#6d8397;--accent:#eaa95c;
+  color-scheme:dark;
+}
+html,body{overflow-x:clip}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--dawn);color:var(--ink);font:400 1.0625rem/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+img,svg{display:block;max-width:100%}img{height:auto}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.top :focus-visible,.hero :focus-visible,.night :focus-visible,.safe :focus-visible,.close :focus-visible,footer :focus-visible{outline-color:var(--on-night)}
+.wrap{width:min(1240px,100% - 2*clamp(20px,4vw,48px));margin-inline:auto}
+h1,h2{font-weight:800;font-stretch:112%;letter-spacing:-.022em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.4rem,1.5rem + 3.1vw,3.95rem)}
+h2{font-size:clamp(1.95rem,1.4rem + 2vw,3.05rem)}
+h3{font-size:1.25rem;font-weight:600;line-height:1.25}
+h4{font-size:1.06rem;font-weight:600;line-height:1.3}
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{width:auto;height:auto;clip-path:none;left:16px;top:12px;z-index:99;background:var(--night);color:var(--on-night);padding:12px 16px;border-radius:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tnum{font-variant-numeric:tabular-nums}
 
-    /* Photography (Higgsfield · Nano Banana 2) */
-    --img-hero:url("https://d8j0ntlcm91z4.cloudfront.net/user_3F5ssCqR5J7p1iLhp9GPzJjUxk5/hf_20260719_154736_22a16854-9d83-4216-826b-3fe610a46a47.png");
-    --img-plumber:url("https://d8j0ntlcm91z4.cloudfront.net/user_3F5ssCqR5J7p1iLhp9GPzJjUxk5/hf_20260719_154737_468934e6-06de-490f-ba99-0738a3554f6a.png");
-    --img-dispatch:url("https://d8j0ntlcm91z4.cloudfront.net/user_3F5ssCqR5J7p1iLhp9GPzJjUxk5/hf_20260719_155705_7b6c3688-524e-4e8c-ab92-24c2bb6da4d3.png");
-    --img-homeowner:url("https://d8j0ntlcm91z4.cloudfront.net/user_3F5ssCqR5J7p1iLhp9GPzJjUxk5/hf_20260719_155707_83e897cd-2825-4e4a-9c4e-de918eb3bf5a.png");
-  }
-  /* Light theme */
-  :root{
-    --bg:#e9edec;--bg-tint:#e0e6e4;--surface:#f5f7f6;--surface-2:#fff;
-    --ink:#0c1618;--ink-soft:#42544f;--ink-faint:#6b7d78;
-    --line:rgba(12,22,24,.12);--line-strong:rgba(12,22,24,.22);
-    --accent:#8a6a2e;--seal-1:#b78f3f;--seal-2:#e0c079;--link:#2e6e6a;
-    --shadow:0 1px 2px rgba(12,22,24,.06),0 12px 34px -18px rgba(12,22,24,.28);
-    --shadow-lift:0 2px 6px rgba(12,22,24,.08),0 26px 60px -22px rgba(12,22,24,.4);
-    color-scheme:light;
-  }
-  @media (prefers-color-scheme:dark){:root{
-    --bg:#0a1315;--bg-tint:#0d191b;--surface:#10201f;--surface-2:#152826;
-    --ink:#e9efec;--ink-soft:#a7bcb6;--ink-faint:#7d938d;
-    --line:rgba(198,161,91,.16);--line-strong:rgba(198,161,91,.32);
-    --accent:#c9a45e;--seal-1:#c6a15b;--seal-2:#8a6a2e;--link:#5aa9a2;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 44px -20px rgba(0,0,0,.7);
-    --shadow-lift:0 2px 8px rgba(0,0,0,.5),0 32px 70px -24px rgba(0,0,0,.8);
-    color-scheme:dark;
-  }}
-  :root[data-theme="light"]{
-    --bg:#e9edec;--bg-tint:#e0e6e4;--surface:#f5f7f6;--surface-2:#fff;
-    --ink:#0c1618;--ink-soft:#42544f;--ink-faint:#6b7d78;
-    --line:rgba(12,22,24,.12);--line-strong:rgba(12,22,24,.22);
-    --accent:#8a6a2e;--seal-1:#b78f3f;--seal-2:#e0c079;--link:#2e6e6a;
-    --shadow:0 1px 2px rgba(12,22,24,.06),0 12px 34px -18px rgba(12,22,24,.28);
-    --shadow-lift:0 2px 6px rgba(12,22,24,.08),0 26px 60px -22px rgba(12,22,24,.4);color-scheme:light;
-  }
-  :root[data-theme="dark"]{
-    --bg:#0a1315;--bg-tint:#0d191b;--surface:#10201f;--surface-2:#152826;
-    --ink:#e9efec;--ink-soft:#a7bcb6;--ink-faint:#7d938d;
-    --line:rgba(198,161,91,.16);--line-strong:rgba(198,161,91,.32);
-    --accent:#c9a45e;--seal-1:#c6a15b;--seal-2:#8a6a2e;--link:#5aa9a2;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 44px -20px rgba(0,0,0,.7);
-    --shadow-lift:0 2px 8px rgba(0,0,0,.5),0 32px 70px -24px rgba(0,0,0,.8);color-scheme:dark;
-  }
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:8px;border:2px solid transparent;
+  font:600 1.02rem/1.2 var(--font-body);text-decoration:none;cursor:pointer;text-align:center;white-space:nowrap}
+.btn-gold{background:var(--gold);color:var(--on-gold)}.btn-gold:hover{background:var(--gold-lit)}
+.btn-line{background:none;color:var(--on-night);border-color:color-mix(in oklab,var(--on-night) 42%,transparent)}.btn-line:hover{border-color:var(--on-night)}
+.btn-ink{background:var(--ink);color:var(--dawn);border-color:var(--ink)}.btn-ink:hover{background:var(--blazer);border-color:var(--blazer);color:var(--on-night)}
+.btn:active,.biz button:active,.icon-btn:active{transform:translateY(1px)}
+.btn:disabled,.btn[aria-disabled="true"],.biz button:disabled,.icon-btn:disabled{opacity:.55;cursor:not-allowed}
 
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);
-    font-size:var(--step-0);line-height:1.62;-webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;overflow-x:hidden}
-  h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.09;margin:0;
-    text-wrap:balance;letter-spacing:-.01em}
-  p{margin:0}
-  a{color:var(--link);text-decoration:none}
-  a:hover{text-decoration:underline;text-underline-offset:3px}
-  :focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:4px}
-  .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2.4rem)}
-  .eyebrow{font-family:var(--font-mono);font-size:var(--step--1);letter-spacing:.18em;
-    text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:.6em}
-  .eyebrow::before{content:"";width:1.9em;height:1px;background:currentColor;opacity:.6}
-  .mono{font-family:var(--font-mono)}
-  .tnum{font-variant-numeric:tabular-nums}
+/* masthead */
+.top{position:sticky;top:0;z-index:50;background:var(--night);color:var(--on-night);border-bottom:1px solid color-mix(in oklab,var(--on-night) 10%,transparent)}
+.top.scrolled{border-bottom-color:color-mix(in oklab,var(--on-night) 26%,transparent)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:8px;color:var(--on-night);text-decoration:none;font-weight:800;font-stretch:112%;font-size:1.28rem;letter-spacing:-.01em}
+.seal{width:32px;height:32px;flex:none}
+.top nav{display:flex;gap:24px;margin-left:auto}
+.top nav a{color:var(--on-night-3);text-decoration:none;font-size:1rem;white-space:nowrap}.top nav a:hover{color:var(--on-night);text-decoration:underline}
+.top .tel{color:var(--on-night-3);text-decoration:none;font-size:1rem;white-space:nowrap}.top .tel:hover{color:var(--on-night);text-decoration:underline}
+.top .btn{min-height:44px;padding:0 16px;font-size:.96rem}
+.icon-btn{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:8px;border:1px solid color-mix(in oklab,var(--on-night) 30%,transparent);
+  background:none;color:var(--on-night-2);cursor:pointer;transition:border-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out)}
+.icon-btn:hover{border-color:var(--on-night);color:var(--on-night)}
 
-  /* ---------- Announcement bar (urgency, honest) ---------- */
-  .topbar{background:var(--panel-dark);color:#e9efec;font-size:.86rem;text-align:center;
-    padding:.55rem 1rem;font-family:var(--font-mono);letter-spacing:.02em}
-  .topbar b{color:var(--brass-bright);font-weight:600}
+/* hero · Settled: the claim on the left, the scale you are about to be given on the right */
+.hero{position:relative;background:var(--night);color:var(--on-night);overflow:clip;isolation:isolate}
+/* the one bloom atmospheric allows: fixed, 24% of the canvas, never animated (29 at) */
+.hero::before{content:"";position:absolute;z-index:0;top:-4%;right:10%;width:24%;aspect-ratio:1;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in oklab,var(--gold) 26%,transparent),transparent 70%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);
+  gap:var(--col-gap);align-items:center;min-height:min(760px,calc(100svh - 68px));padding-block:clamp(44px,5vw,68px)}
+.hero h1{max-width:17ch}
+.hero .lede{margin-top:24px;font-size:var(--text-lead);line-height:1.5;color:var(--on-night-2);max-width:42ch}
+.hero .ai{margin-top:20px;font-size:.95rem;color:var(--on-night-4);max-width:46ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 
-  /* ---------- Header ---------- */
-  header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);
-    backdrop-filter:blur(12px) saturate(1.2);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
-  header.scrolled{border-bottom-color:var(--line);background:color-mix(in srgb,var(--bg) 93%,transparent)}
-  .nav{display:flex;align-items:center;gap:1rem;height:64px;max-width:var(--maxw);
-    margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2.4rem)}
-  .brand{display:flex;align-items:center;gap:.55rem;font-family:var(--font-display);
-    font-size:1.28rem;font-weight:600;color:var(--ink)}
-  .brand:hover{text-decoration:none}
-  .seal{width:29px;height:29px;flex-shrink:0}
-  .nav-right{margin-left:auto;display:flex;align-items:center;gap:.7rem}
-  .nav-phone{font-family:var(--font-mono);font-size:.9rem;color:var(--ink-soft);font-weight:500}
-  @media (max-width:620px){.nav-phone{display:none}}
-  .icon-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;
-    border:1px solid var(--line);background:transparent;color:var(--ink-soft);cursor:pointer;transition:.2s}
-  .icon-btn:hover{border-color:var(--line-strong);color:var(--ink)}
+/* the scan's own scale, set in type */
+.scale{border-top:2px solid var(--on-night)}
+.scale h2{font-size:1.18rem;font-weight:600;font-stretch:100%;letter-spacing:0;line-height:1.3;padding:16px 0 4px;color:var(--on-night-3)}
+.scale dl>div{display:grid;grid-template-columns:7.5ch minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px solid var(--veil-soft)}
+.scale dt{grid-column:1;grid-row:span 2;font-weight:800;font-stretch:112%;font-size:1.08rem;color:var(--gold)}
+.scale .band{font-weight:600;font-size:1.12rem}
+.scale dd{color:var(--on-night-3);font-size:.97rem;line-height:1.45}
 
-  /* ---------- Buttons ---------- */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;
-    font-family:var(--font-body);font-weight:600;font-size:.97rem;padding:.72em 1.3em;
-    border-radius:11px;border:1px solid transparent;cursor:pointer;text-decoration:none;
-    white-space:nowrap;transition:transform .18s var(--ease),box-shadow .2s,border-color .2s}
-  .btn:hover{text-decoration:none}
-  .btn-primary{background:linear-gradient(180deg,var(--seal-2),var(--seal-1));color:#20180a;
-    box-shadow:0 1px 0 rgba(255,255,255,.3) inset,var(--shadow)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,var(--shadow-lift)}
-  .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
-  .btn-ghost:hover{transform:translateY(-2px);border-color:var(--accent)}
-  .btn-lg{padding:.9em 1.6em;font-size:1.04rem}
-  .btn .arrow{transition:transform .2s var(--ease)}.btn:hover .arrow{transform:translateX(3px)}
-  .cta-micro{font-size:.82rem;color:var(--ink-faint);margin-top:.7rem;display:flex;
-    align-items:center;gap:.4em;flex-wrap:wrap}
-  .cta-micro svg{color:var(--pass);flex-shrink:0}
+section{padding-block:clamp(72px,9vw,124px)}
+.lead{margin-top:20px;max-width:38rem;font-size:1.15rem;color:var(--soft)}
+.fine{margin-top:24px;max-width:46rem;font-size:1rem;color:var(--ink-faint)}
 
-  section{padding-block:clamp(3.6rem,8vw,6.5rem)}
-  .sec-head{max-width:640px;margin:0 auto clamp(2.2rem,4vw,3.2rem);text-align:center}
-  .sec-head h2{font-size:var(--step-3);margin-top:.8rem}
-  .sec-head p{color:var(--ink-soft);font-size:var(--step-1);margin-top:.9rem}
-  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-  .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+/* what one text costs */
+.cost .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px var(--col-gap);align-items:start}
+.cost .fig{font-weight:800;font-stretch:112%;letter-spacing:-.03em;line-height:.98;font-size:clamp(2.6rem,1.4rem + 4.4vw,4.6rem);margin-top:24px}
+.cost .src{margin-top:16px;font-size:1rem;color:var(--ink-faint);max-width:34ch}
+.cost ul li{padding:22px 0;border-top:1px solid var(--rule);font-size:1.08rem;line-height:1.5}
+.cost ul li:first-child{border-top:0;padding-top:0}
+.cost b{font-weight:600}
 
-  /* ================= HERO (full-bleed photo, graceful gradient fallback) ================= */
-  .hero{position:relative;min-height:clamp(560px,82vh,760px);display:flex;align-items:center;
-    isolation:isolate;overflow:hidden}
-  .hero-bg{position:absolute;inset:0;z-index:-2;
-    background-image:var(--img-hero);background-size:cover;background-position:70% center;
-    background-color:#12211f}
-  .hero-bg::after{content:"";position:absolute;inset:0;
-    background:
-      linear-gradient(90deg,rgba(7,15,16,.94) 0%,rgba(7,15,16,.82) 34%,rgba(7,15,16,.45) 62%,rgba(7,15,16,.15) 100%),
-      linear-gradient(0deg,rgba(7,15,16,.55),transparent 40%)}
-  /* Fallback brand wash always present under photo — carries the hero if the image is blocked */
-  .hero::before{content:"";position:absolute;inset:0;z-index:-3;
-    background:radial-gradient(120% 100% at 80% 20%,#1c3634,#0a1517 60%)}
-  .hero .wrap{width:100%}
-  .hero-inner{max-width:600px;color:#f3efe6}
-  .hero .eyebrow{color:var(--brass-bright)}
-  .hero h1{font-size:var(--step-hero);color:#fbf7ef;margin-top:1.1rem}
-  .hero h1 em{font-style:normal;color:var(--brass-bright)}
-  .hero-sub{font-size:var(--step-1);color:#c9d6d1;margin-top:1.2rem;max-width:46ch}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.9rem}
-  .hero .btn-ghost{background:rgba(255,255,255,.06);color:#fbf7ef;border-color:rgba(255,255,255,.28)}
-  .hero .btn-ghost:hover{border-color:var(--brass-bright)}
-  .hero .cta-micro{color:#9fb3ad}
+/* the 18 controls, in the five groups the scan sorts them into */
+.checks{background:var(--paper)}
+.checks .table{margin-top:clamp(32px,4vw,56px);border-top:2px solid var(--ink)}
+.checks .table>li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px var(--col-gap);padding:26px 0;border-bottom:1px solid var(--rule);align-items:start}
+.checks .no{font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
+.checks h3{font-size:1.45rem;font-weight:800;font-stretch:112%;letter-spacing:-.012em}
+.checks p{margin-top:8px;color:var(--soft);max-width:62ch}
 
-  /* ================= TRUST BAR ================= */
-  .trustbar{background:var(--surface);border-block:1px solid var(--line)}
-  .trustbar .wrap{display:flex;flex-wrap:wrap;gap:1rem 2.4rem;align-items:center;justify-content:center;
-    padding-block:1.4rem}
-  .trust-item{display:flex;align-items:center;gap:.6em;font-family:var(--font-mono);
-    font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
-  .trust-item svg{color:var(--accent);flex-shrink:0}
+/* the night Maya works, and the shift she leaves behind */
+.night{background:var(--blazer);color:var(--on-night)}
+.night h2{max-width:24ch}
+.night .lede{margin-top:24px;font-size:var(--text-lead);line-height:1.5;color:var(--on-blazer-2);max-width:40ch}
+.night .say{margin-top:20px;color:var(--on-blazer-2);max-width:48ch}
+.night .price{margin-top:20px;font-weight:600;font-size:1.2rem}
+.maya-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,56px) var(--col-gap);align-items:start}
+.maya-grid img{width:min(340px,100%);margin-top:28px;
+  -webkit-mask-image:radial-gradient(circle at 50% 46%,var(--mask-ink) 46%,transparent 72%);mask-image:radial-gradient(circle at 50% 46%,var(--mask-ink) 46%,transparent 72%)}
+.night-log{border-top:2px solid var(--on-night)}
+.night-log li{display:grid;grid-template-columns:136px minmax(0,1fr) 116px;gap:6px var(--col-gap);padding:22px 0;border-bottom:1px solid var(--veil);align-items:start}
+.night-log time{display:block;font-weight:800;font-stretch:112%;font-size:1.12rem;font-variant-numeric:tabular-nums}
+.night-log .trade{color:var(--on-blazer-3);font-size:.97rem}
+.night-log q{display:block;font-size:1.26rem;line-height:1.34;font-weight:600;quotes:"\201C" "\201D"}
+.night-log p{margin-top:6px;color:var(--on-blazer-2)}
+.night-log .to{font-weight:600;color:var(--on-blazer-3)}.night-log .need{color:var(--gold)}
+.night .fine{color:var(--on-blazer-3)}.night a{color:var(--on-night)}
+.biz{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.biz button{font:600 1.05rem/1.2 var(--font-body);color:var(--on-night);background:none;border:1.5px solid color-mix(in oklab,var(--on-night) 38%,transparent);
+  border-radius:8px;min-height:48px;padding:12px 16px;white-space:nowrap;cursor:pointer}
+.biz button:hover{background:var(--on-night);border-color:var(--on-night);color:var(--blazer)}
 
-  /* ================= STATS ================= */
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,3vw,2rem);text-align:center}
-  @media (max-width:720px){.stats{grid-template-columns:1fr;gap:2rem}}
-  .stat .fig{font-family:var(--font-mono);font-weight:600;font-size:clamp(2.1rem,6vw,3rem);
-    letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
-  .stat .fig .u{color:var(--accent)}
-  .stat p{color:var(--ink-soft);font-size:.92rem;margin-top:.5rem}
+/* the four weeks, and what you hold at the end of them */
+.fix .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px var(--col-gap);align-items:start}
+.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 20px;padding:22px 0;border-top:1px solid var(--rule)}
+.steps li:first-child{border-top:0;padding-top:0}
+.steps .n{grid-row:span 2;font-weight:800;font-stretch:112%;font-size:1.5rem;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
+.steps p{color:var(--soft);margin-top:4px}
+.promise{margin-top:40px;padding:24px;border:1.5px dashed var(--line-strong);border-radius:12px;background:var(--surface)}
+.promise p{margin-top:8px;color:var(--soft)}
 
-  /* ================= PROBLEM / AGITATE ================= */
-  .problem{background:var(--panel-dark);color:#e9efec}
-  .problem h2{color:#f4efe6;font-size:var(--step-3);max-width:22ch}
-  .problem .eyebrow{color:var(--brass-bright)}
-  .problem-lead{color:#a7bcb6;font-size:var(--step-1);margin-top:1.1rem;max-width:56ch}
-  .pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2.6rem}
-  @media (max-width:800px){.pain-grid{grid-template-columns:1fr}}
-  .pain{border:1px solid rgba(198,161,91,.22);border-radius:var(--radius);padding:1.5rem;
-    background:rgba(255,255,255,.02)}
-  .pain .x{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
-    background:color-mix(in srgb,var(--fail) 22%,transparent);color:#e8776b;margin-bottom:.9rem}
-  .pain h3{color:#f4efe6;font-size:1.12rem}
-  .pain p{color:#a7bcb6;font-size:.93rem;margin-top:.5rem}
+/* the offer, on the brass */
+.price-band{background:var(--gold);color:var(--on-gold)}
+.price-band .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px var(--col-gap);align-items:center}
+.price-band h2{font-size:clamp(2.4rem,1.5rem + 3.6vw,4.4rem)}
+.price-band .lead{color:var(--on-gold-2);font-size:1.2rem}
+.price-band ul{margin-top:28px}
+.price-band li{padding:14px 0;border-top:1px solid color-mix(in oklab,var(--on-gold) 26%,transparent);font-size:1.06rem;line-height:1.45}
+.price-band .btn{background:var(--on-gold);color:var(--dawn)}.price-band .btn:hover{background:var(--blazer);color:var(--on-night)}
+.safe{background:var(--night);color:var(--on-night-2);border-radius:14px;padding:clamp(24px,3vw,40px)}
+.safe .seal{width:52px;height:52px;margin-bottom:16px}
+.safe h3{color:var(--on-night)}.safe p{margin-top:12px}
+.safe .tel{display:inline-block;margin-top:16px;color:var(--gold);font-weight:600;font-size:1.3rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 
-  /* ================= SOLUTION (split w/ plumber photo) ================= */
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3.4rem);align-items:center}
-  @media (max-width:860px){.split{grid-template-columns:1fr}}
-  .split-img{position:relative;border-radius:var(--radius);overflow:hidden;min-height:420px;
-    background-image:var(--img-plumber);background-size:cover;background-position:center;
-    background-color:#14211f;box-shadow:var(--shadow-lift);border:1px solid var(--line)}
-  .split-img::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,transparent 55%,rgba(7,15,16,.5))}
-  .split-badge{position:absolute;left:1rem;bottom:1rem;z-index:1;background:rgba(11,21,23,.82);
-    backdrop-filter:blur(6px);border:1px solid rgba(198,161,91,.3);border-radius:11px;
-    padding:.7rem .95rem;color:#f3efe6;display:flex;align-items:center;gap:.7rem}
-  .split-badge .g{font-family:var(--font-mono);font-weight:600;font-size:1.5rem;color:#5ec489}
-  .split-badge small{display:block;color:#9fb3ad;font-size:.72rem;font-family:var(--font-mono);
-    text-transform:uppercase;letter-spacing:.1em}
-  .steps{display:grid;gap:1.1rem}
-  .step{display:flex;gap:1rem;align-items:flex-start}
-  .step .n{flex-shrink:0;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
-    font-family:var(--font-mono);font-weight:600;background:var(--surface);border:1px solid var(--line);
-    color:var(--accent)}
-  .step h3{font-size:1.14rem}
-  .step p{color:var(--ink-soft);font-size:.95rem;margin-top:.25rem}
+/* questions */
+.faq{background:var(--paper)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px var(--col-gap);align-items:start}
+.qs{display:grid;gap:10px}
+details{background:var(--surface-2);border:1px solid var(--rule);border-radius:10px}
+details[open]{border-color:var(--line-strong)}
+summary{cursor:pointer;padding:16px 20px;min-height:52px;font-weight:600;font-size:1.06rem;line-height:1.35;display:flex;align-items:center;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary::marker{content:""}
+summary .chev{flex:none;color:var(--accent);transition:transform var(--dur-short) var(--ease-out)}
+details[open] summary .chev{transform:rotate(180deg)}
+details .a{padding:0 20px 18px;color:var(--soft);line-height:1.6;max-width:68ch}
+details .a a{color:var(--link)}
 
-  /* ================= BENEFITS ================= */
-  .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
-  @media (max-width:820px){.benefits{grid-template-columns:1fr}}
-  .benefit{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:1.6rem;transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
-  .benefit:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--shadow)}
-  .benefit .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
-    background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);margin-bottom:1rem}
-  .benefit h3{font-size:1.16rem}
-  .benefit p{color:var(--ink-soft);font-size:.94rem;margin-top:.5rem}
+/* close */
+.close{background:var(--night);color:var(--on-night)}
+.close .lead{color:var(--on-night-2)}
+.close h2{max-width:18ch}
 
-  /* ================= PROOF BAND (dispatcher photo) ================= */
-  .proofband{position:relative;isolation:isolate;overflow:hidden;color:#f3efe6;
-    padding-block:clamp(4rem,9vw,7rem)}
-  .proofband::before{content:"";position:absolute;inset:0;z-index:-2;background:#0d1c1a}
-  .proofband::after{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--img-dispatch);
-    background-size:cover;background-position:center right}
-  .proofband .veil{position:absolute;inset:0;z-index:-1;
-    background:linear-gradient(90deg,rgba(7,15,16,.95) 0%,rgba(7,15,16,.8) 40%,rgba(7,15,16,.35) 100%)}
-  .proofband blockquote{margin:0;max-width:22ch;font-family:var(--font-display);font-size:var(--step-3);
-    line-height:1.15;color:#fbf7ef}
-  .proofband .who2{margin-top:1.4rem;font-family:var(--font-mono);font-size:.85rem;letter-spacing:.04em;color:#c9d6d1}
-  .proofband .who2 b{color:var(--brass-bright);font-weight:600}
+footer{background:var(--night);color:var(--on-night-4);border-top:1px solid var(--veil-soft);padding:120px 0 96px;font-size:1rem}
+footer a{color:var(--on-night-3);text-decoration:none}footer a:hover{text-decoration:underline}
+.foot{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:var(--col-gap)}
+.foot h3{color:var(--on-night);font-size:1rem;margin-bottom:12px}.foot li{padding:4px 0}
+.foot p{margin-top:16px;max-width:30rem}
+.legal{margin-top:40px;font-size:.92rem;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.disclaimer{margin-top:24px;font-size:.92rem;max-width:78ch;line-height:1.6;border-top:1px solid var(--veil-soft);padding-top:24px}
 
-  /* ================= OFFER / PRICING ================= */
-  .offer{background:var(--bg-tint)}
-  .offer-card{max-width:760px;margin-inline:auto;background:var(--surface-2);
-    border:1px solid var(--line-strong);border-radius:var(--radius);box-shadow:var(--shadow-lift);
-    overflow:hidden}
-  .offer-top{padding:clamp(1.8rem,4vw,2.6rem);text-align:center;border-bottom:1px solid var(--line)}
-  .offer-top h3{font-size:var(--step-2)}
-  .price{display:flex;align-items:baseline;gap:.5rem;justify-content:center;margin:1.1rem 0 .3rem;
-    font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-  .price .strike{color:var(--ink-faint);text-decoration:line-through;font-size:1.3rem}
-  .price .now{font-size:clamp(2.4rem,7vw,3.4rem);font-weight:600;color:var(--ink);letter-spacing:-.02em}
-  .price .free{color:var(--pass)}
-  .offer-top .sub{color:var(--ink-soft);font-size:.95rem}
-  .offer-list{padding:clamp(1.6rem,4vw,2.4rem);display:grid;gap:.85rem}
-  .offer-list li{display:flex;gap:.7rem;align-items:flex-start;list-style:none;color:var(--ink-soft);font-size:.97rem}
-  .offer-list ul{margin:0;padding:0;display:grid;gap:.85rem}
-  .offer-list li svg{flex-shrink:0;margin-top:.15em;color:var(--pass)}
-  .offer-foot{padding:0 clamp(1.6rem,4vw,2.4rem) clamp(1.8rem,4vw,2.4rem);text-align:center}
-  .offer-foot .btn{width:100%;max-width:380px}
-
-  /* Guarantee */
-  .guarantee{display:flex;gap:1.2rem;align-items:center;max-width:720px;margin:2.4rem auto 0;
-    background:var(--surface);border:1px dashed var(--line-strong);border-radius:var(--radius);padding:1.4rem 1.6rem}
-  .guarantee .badge{flex-shrink:0;width:58px;height:58px;color:var(--accent)}
-  .guarantee h4{font-size:1.08rem;margin:0 0 .2rem}
-  .guarantee p{color:var(--ink-soft);font-size:.92rem}
-
-  /* ================= FAQ ================= */
-  .faq{max-width:780px;margin-inline:auto;display:grid;gap:.7rem}
-  details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);
-    overflow:hidden;transition:border-color .2s}
-  details[open]{border-color:var(--line-strong)}
-  summary{cursor:pointer;padding:1.1rem 1.3rem;font-weight:600;font-size:1.03rem;list-style:none;
-    display:flex;justify-content:space-between;align-items:center;gap:1rem}
-  summary::-webkit-details-marker{display:none}
-  summary .chev{flex-shrink:0;transition:transform .25s var(--ease);color:var(--accent)}
-  details[open] summary .chev{transform:rotate(180deg)}
-  details .a{padding:0 1.3rem 1.2rem;color:var(--ink-soft);font-size:.96rem;line-height:1.6}
-
-  /* ================= FINAL CTA ================= */
-  .final{background:var(--panel-dark);color:#f4efe6;text-align:center;position:relative;overflow:hidden}
-  .final::before{content:"";position:absolute;inset:0;
-    background:radial-gradient(60% 90% at 50% 0%,color-mix(in srgb,var(--brass-bright) 20%,transparent),transparent 70%)}
-  .final .wrap{position:relative}
-  .final h2{font-size:var(--step-3);color:#fbf7ef;max-width:20ch;margin-inline:auto}
-  .final p{color:#a7bcb6;font-size:var(--step-1);margin:1.1rem auto 0;max-width:46ch}
-  .final .hero-cta{justify-content:center;margin-top:2rem}
-  .final .btn-ghost{background:transparent;color:#fbf7ef;border-color:rgba(198,161,91,.4)}
-  .final .cta-micro{color:#9fb3ad;justify-content:center}
-
-  /* ================= FOOTER ================= */
-  footer{background:var(--bg-tint);border-top:1px solid var(--line);padding-block:2.6rem 1.8rem}
-  .foot{display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:space-between;align-items:center}
-  .foot p{color:var(--ink-soft);font-size:.88rem;max-width:44ch}
-  .foot-links{display:flex;gap:1.2rem;flex-wrap:wrap}
-  .foot-links a{color:var(--ink-soft);font-size:.88rem}
-  .disclaimer{color:var(--ink-faint);font-size:.78rem;max-width:78ch;margin-top:1.6rem;line-height:1.6;
-    border-top:1px solid var(--line);padding-top:1.2rem}
+@media (max-width:1300px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr) 340px}
+  h1{font-size:clamp(2.3rem,1.2rem + 2.9vw,3.2rem)}
+  .checks .table>li{grid-template-columns:168px minmax(0,1fr)}
+}
+@media (max-width:1120px){
+  .top nav,.top .tel{display:none}.top .icon-btn{margin-left:auto}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:56px 64px}
+  .scale{margin-top:8px}
+  .cost .wrap,.fix .wrap,.faq .wrap,.price-band .wrap,.maya-grid{grid-template-columns:minmax(0,1fr)}
+  .maya-grid img{margin:0 auto;width:min(280px,72vw)}
+  .night-log li{grid-template-columns:120px minmax(0,1fr)}
+  .night-log li>.to{grid-column:2}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr))}.foot>:first-child{grid-column:1/-1}
+}
+@media (max-width:620px){
+  .top .btn{padding:0 12px;font-size:.92rem}.brand{font-size:1.14rem}.seal{width:28px;height:28px}
+  .acts .btn{width:100%}
+  .scale dl>div{grid-template-columns:minmax(0,1fr)}.scale dt{grid-row:auto}
+  .checks .table>li,.night-log li,.steps li{grid-template-columns:minmax(0,1fr)}
+  .night-log li>.to,.steps .n{grid-column:1}.steps .n{grid-row:auto}
+  .foot{grid-template-columns:minmax(0,1fr)}
+}
 </style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
 
-<div class="topbar"><b>Free</b> risk scan, no code access</div>
-
-<header id="header">
-  <nav class="nav">
-    <a class="brand" href="#top" aria-label="Grandeza home">
-      <svg class="seal" viewBox="0 0 40 40" aria-hidden="true">
-        <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="var(--seal-2)"/><stop offset="1" stop-color="var(--seal-1)"/></linearGradient></defs>
-        <path fill="url(#sg)" d="M20 1.5l4.6 3.3 5.6-.5 2.1 5.2 4.6 3.3-1.6 5.4 1.6 5.4-4.6 3.3-2.1 5.2-5.6-.5L20 38.5l-4.6-3.3-5.6.5-2.1-5.2-4.6-3.3L4.7 21.7 3.1 16.3l4.6-3.3 2.1-5.2 5.6.5z"/>
-        <path fill="none" stroke="#20180a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M13.5 20.2l4.4 4.3 8.6-9"/>
-      </svg>Grandeza</a>
-    <div class="nav-right">
-      <span class="nav-phone">☎ (877) 240-4952</span>
-      <button class="icon-btn" id="theme" aria-label="Toggle color theme" title="Toggle theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
-      </button>
-      <a class="btn btn-primary" href="/scan">Free risk scan</a>
-    </div>
-  </nav>
+<header class="top" id="header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Grandeza home"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><path fill="#e0b667" d="M20 1.5l4.6 3.3 5.6-.5 2.1 5.2 4.6 3.3-1.6 5.4 1.6 5.4-4.6 3.3-2.1 5.2-5.6-.5L20 38.5l-4.6-3.3-5.6.5-2.1-5.2-4.6-3.3L4.7 21.7 3.1 16.3l4.6-3.3 2.1-5.2 5.6.5z"/><path fill="none" stroke="#04131d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M13.5 20.2l4.4 4.3 8.6-9"/></svg> Grandeza</a>
+    <nav aria-label="Main">
+      <a href="#checks">What we check</a>
+      <a href="#how">The fix</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="tel" href="tel:+18772404952">(877) 240-4952</a>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch between the light and dark page" title="Switch between the light and dark page">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+    </button>
+    <a class="btn btn-gold" href="/scan">Free scan</a>
+  </div>
 </header>
 
 <main id="top">
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="hero">
-    <div class="hero-bg" role="img" aria-label="HVAC technician reading a customer text message beside a service van"></div>
+  <div class="hero" id="hero">
     <div class="wrap">
-      <div class="hero-inner">
-        <span class="eyebrow">For HVAC &amp; plumbing shops</span>
-        <h1>Every text your shop sends is <em>evidence.</em> Make sure it clears you.</h1>
-        <p class="hero-sub">TCPA damages run $500–$1,500 <b>per message</b>. One automated blast to the wrong number can bury a $200 service call in a five-figure claim. Grandeza scores your exposure in 3 minutes — then hardens it into insurance-ready proof.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="/scan">Get my free Grandeza Score <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost btn-lg" href="#how">How it works</a>
+      <div class="copy">
+        <h1>Every text your shop sends is evidence. Make sure it clears you.</h1>
+        <p class="lede">Your reminders, your intake bot, your AI phone agent: every message they send in your name either holds up or it doesn’t. The scan tells you which, in three minutes, and never asks for your code.</p>
+        <div class="acts">
+          <a class="btn btn-gold" href="/scan">Get my free score</a>
+          <a class="btn btn-line" href="#checks">See what we check</a>
         </div>
-        <p class="cta-micro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4 10-11"/></svg>No code access needed &nbsp;·&nbsp; 3-minute scan &nbsp;·&nbsp; No card, no obligation</p>
+        <p class="ai">Grandeza is compliance engineering, not a law firm, and nothing here is legal advice.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ TRUST BAR ============ -->
-  <div class="trustbar">
-    <div class="wrap">
-      <span class="trust-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V5z"/></svg>TCPA · GDPR · CCPA aligned</span>
-      <span class="trust-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4 7.2 17.9l.9-5.4L4.2 8.7l5.4-.8z"/></svg>18-control framework</span>
-      <span class="trust-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Insurance-ready binder</span>
-      <span class="trust-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Live in 2–4 weeks</span>
+      <div class="scale">
+        <h2>One number, and the name it earns</h2>
+        <dl>
+          <div><dt class="tnum">0–25</dt><dd class="band">Critical</dd><dd>Actively exposed on more than one heavy control.</dd></div>
+          <div><dt class="tnum">26–50</dt><dd class="band">Exposed</dd><dd>Real liability is live on the messages going out now.</dd></div>
+          <div><dt class="tnum">51–75</dt><dd class="band">Developing</dd><dd>A foundation exists, and real gaps remain.</dd></div>
+          <div><dt class="tnum">76–90</dt><dd class="band">Defensible</dd><dd>You would survive scrutiny with only minor fixes.</dd></div>
+          <div><dt class="tnum">91–100</dt><dd class="band">Protected</dd><dd>The full evidence layer is in place.</dd></div>
+        </dl>
+      </div>
     </div>
   </div>
 
-  <!-- ============ STATS ============ -->
-  <section>
+  <section class="cost">
     <div class="wrap">
-      <div class="stats">
-        <div class="stat reveal"><div class="fig tnum">$1,500</div><p>Top TCPA damages per text</p></div>
-        <div class="stat reveal"><div class="fig tnum">3<span class="u">min</span></div><p>To score your intake across all 18 controls</p></div>
-        <div class="stat reveal"><div class="fig tnum">0</div><p>Lines of your code we need to touch to start</p></div>
+      <div>
+        <h2>What one careless text can cost</h2>
+        <p class="fig tnum">$500 to $1,500 a message</p>
+        <p class="src">Statutory damages under the TCPA, counted per message, with no ceiling on the total.</p>
       </div>
+      <ul>
+        <li><b>Intent is not a defence.</b> The statute counts the messages, not what you meant by them, so an appointment reminder sent to a number that never agreed is as countable as a sales blast.</li>
+        <li><b>You do not get a warning.</b> The first notice most shops get is a demand letter, and by then the only evidence that helps is evidence you already had.</li>
+        <li><b>An AI agent raises the stakes.</b> Under the TCPA a voice agent is an artificial voice. Without the right consent and disclosure, every call it places counts.</li>
+      </ul>
     </div>
   </section>
 
-  <!-- ============ PROBLEM / AGITATE ============ -->
-  <section class="problem">
+  <section class="checks" id="checks">
     <div class="wrap">
-      <span class="eyebrow">Why this keeps operators up at night</span>
-      <h2>Your intake got automated. Your liability didn't get documented.</h2>
-      <p class="problem-lead">Chatbots, SMS reminders and AI phone agents send thousands of messages a month on your behalf. If you can't prove consent, a DNC check, and a clean audit trail for every one of them, you're carrying the risk personally.</p>
-      <div class="pain-grid">
-        <div class="pain reveal">
-          <div class="x" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
-          <h3>"We just assume they opted in"</h3>
-          <p>No signed consent means no defense. A screenshot of a text thread is not proof under the TCPA.</p>
-        </div>
-        <div class="pain reveal">
-          <div class="x" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
-          <h3>Logs scattered across tools</h3>
-          <p>Twilio here, CRM there, email somewhere else. Reconstructing one customer's history takes 30 minutes you don't have.</p>
-        </div>
-        <div class="pain reveal">
-          <div class="x" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
-          <h3>No plan when a complaint lands</h3>
-          <p>The first time you think about incident response shouldn't be the day the demand letter arrives.</p>
-        </div>
-      </div>
+      <h2>What the scan actually checks</h2>
+      <p class="lead">Eighteen controls, drawn from the TCPA, the FCC rules and the class actions being filed now. They sort into five groups, and a miss in any one of them rides on every message your systems send.</p>
+      <ol class="table">
+        <li>
+          <p class="no">Controls 01 and 09</p>
+          <div><h3>Disclosure</h3><p>Does your AI say it is an AI the moment a conversation starts, and does every recorded call carry the disclosure your state asks for before you hit record? The customer has to know who, or what, they are talking to.</p></div>
+        </li>
+        <li>
+          <p class="no">Controls 02, 04 to 06</p>
+          <div><h3>Privacy</h3><p>What you collect, how long you keep it, who else sees it, and how easily someone gets out: consent language under Nevada’s data privacy statute, data minimisation, third-party sharing, and an opt-out path that works.</p></div>
+        </li>
+        <li>
+          <p class="no">Controls 03, 17 and 18</p>
+          <div><h3>Outbound</h3><p>The controls that decide whether a text or a call is legal to send at all: compliant outbound practice, a real scrub against the federal registry and your own do-not-contact list, and a send window set by the customer’s clock rather than yours.</p></div>
+        </li>
+        <li>
+          <p class="no">Controls 07, 10 and 13</p>
+          <div><h3>Guardrails</h3><p>Can a person step in when the AI gets it wrong? Does it stay inside the scope you gave it, and has anyone checked its answers for bias? Three controls that keep it answerable to a human, not only to a policy.</p></div>
+        </li>
+        <li>
+          <p class="no">Controls 08, 11, 12, 14 to 16</p>
+          <div><h3>Governance</h3><p>The paperwork that proves the rest is real: a written policy for staff use of AI, signed agreements with every vendor, an incident response plan, a complete audit trail, an annual review, and insurance that covers an AI claim.</p></div>
+        </li>
+      </ol>
+      <div class="acts"><a class="btn btn-ink" href="/scan">Score my intake</a></div>
     </div>
   </section>
 
-  <!-- ============ SOLUTION / HOW ============ -->
-  <section id="how">
-    <div class="wrap split">
-      <div class="split-img reveal" role="img" aria-label="Plumber confirming a compliant dispatch on a tablet">
-        <div class="split-badge"><span class="g tnum">88</span><span><b style="color:#f3efe6">Protected</b><small>Post-hardening score</small></span></div>
+  <section class="night">
+    <div class="wrap maya-grid">
+      <div>
+        <h2>The old way was voicemail, missed calls, and calling people back tomorrow.</h2>
+        <p class="lede">The new way is a front desk that never sleeps.</p>
+        <p class="say">Maya is Grandeza’s AI front desk. She answers on your website day and night, in English and Spanish, books the openings you really have, and brings you only what needs you. She says she is an AI, because the first control on the scan says she has to.</p>
+        <p class="price">$49.99 a month</p>
+        <div class="acts"><button class="btn btn-gold" type="button" data-maya-open="I run an HVAC and plumbing shop. What would you do for me?">Talk to Maya</button></div>
+        <img src="/img/maya-760.webp" width="760" height="760" alt="Maya, the AI front desk, at her desk at night" loading="lazy">
       </div>
       <div>
-        <span class="eyebrow">The 4-week fix</span>
-        <h2 style="font-size:var(--step-3);margin-top:.7rem">Keep your tools. We make them defensible.</h2>
-        <p style="color:var(--ink-soft);font-size:var(--step-1);margin:.9rem 0 2rem;max-width:48ch">No rip-and-replace. We work with the Twilio, CRM and intake bot you already run.</p>
-        <div class="steps">
-          <div class="step reveal"><div class="n">1</div><div><h3>Scan &amp; score</h3><p>A 3-minute walkthrough grades all 18 controls PASS / PARTIAL / FAIL and returns one 0–100 number.</p></div></div>
-          <div class="step reveal"><div class="n">2</div><div><h3>Harden the gaps</h3><p>We implement signed consent, an immutable audit trail, rate limits and Do-Not-Call screening on your stack.</p></div></div>
-          <div class="step reveal"><div class="n">3</div><div><h3>Prove it</h3><p>You get a printable compliance binder — the document your E&amp;O carrier and your lawyer actually want.</p></div></div>
-          <div class="step reveal"><div class="n">4</div><div><h3>Stay protected</h3><p>Guardian monitors every send and flags a breach before it becomes a claim. From $149/mo.</p></div></div>
+        <ol class="night-log">
+          <li><div><time datetime="21:12">9:12 pm</time><span class="trade">Plumbing company</span></div><div><q>Water heater’s leaking. Can someone come tomorrow?</q><p>Booked the 8 am visit and took down the address.</p></div><p class="to">Done</p></li>
+          <li><div><time datetime="23:47">11:47 pm</time><span class="trade">Heating company</span></div><div><q>I smell gas by the furnace.</q><p>Told them to get out and call 911 before anything else.</p></div><p class="to need">Needs you</p></li>
+          <li><div><time datetime="01:05">1:05 am</time><span class="trade">Plumbing company</span></div><div><q lang="es">Se me inundó el baño. ¿Pueden venir hoy?</q><p>Answered in Spanish and took the first morning slot.</p></div><p class="to">Done</p></li>
+          <li><div><time datetime="06:30">6:30 am</time><span class="trade">Air conditioning company</span></div><div><q>You charged me twice. I want my money back.</q><p>Took the details. She didn’t argue, and she didn’t promise a refund.</p></div><p class="to need">Needs you</p></li>
+        </ol>
+        <p class="fine">Examples, not real customers. Ask her what she would say for your trade:</p>
+        <div class="biz">
+          <button type="button" data-maya-open="I run a plumbing company. What would you do for me?">Plumbing</button>
+          <button type="button" data-maya-open="I run a heating and air company. What would you do for me?">Heating and air</button>
+          <button type="button" data-maya-open="I run an electrical company. What would you do for me?">Electrical</button>
+          <button type="button" data-maya-open="I run a roofing company. What would you do for me?">Roofing</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ BENEFITS ============ -->
-  <section style="background:var(--surface)">
+  <section class="fix" id="how">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">What you actually get</span>
-        <h2>Peace of mind you can hand to your insurer.</h2>
+      <div>
+        <h2>Keep your tools. We make them defensible.</h2>
+        <p class="lead">No rip and replace. We work with the Twilio, the CRM and the intake bot you already run, and we leave you holding the paperwork.</p>
+        <p class="fine">Two to four weeks, from the scan to the binder in your hand.</p>
       </div>
-      <div class="benefits">
-        <div class="benefit reveal">
-          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V5z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <h3>Documented consent, every time</h3>
-          <p>Cryptographically signed opt-ins you can produce on demand — the difference between "we think so" and "here's the proof."</p>
-        </div>
-        <div class="benefit reveal">
-          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
-          <h3>One searchable audit trail</h3>
-          <p>Every call, text and form in one tamper-evident log. Pull a customer's full history in seconds, not half an hour.</p>
-        </div>
-        <div class="benefit reveal">
-          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9"/></svg></div>
-          <h3>DNC screening on autopilot</h3>
-          <p>Numbers checked against the registry before a message ever sends — with a logged record that you checked.</p>
-        </div>
-        <div class="benefit reveal">
-          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
-          <h3>Lower E&amp;O exposure</h3>
-          <p>A clean compliance binder is the kind of evidence carriers reward. Turn a liability into a line you can underwrite.</p>
-        </div>
-        <div class="benefit reveal">
-          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-          <h3>Rate limits that respect customers</h3>
-          <p>No more five texts in an hour from three systems. Caps by message type keep you compliant and keep customers happy.</p>
-        </div>
-        <div class="benefit reveal">
-          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 8l7-5 7 5"/></svg></div>
-          <h3>A number that goes up</h3>
-          <p>Watch your Grandeza Score climb from "High Risk" to "Protected." Compliance you can measure, not just hope for.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PROOF BAND ============ -->
-  <section class="proofband">
-    <div class="veil"></div>
-    <div class="wrap">
-      <blockquote>Green by default. That's the whole point.</blockquote>
-      <p class="who2">Your dispatch team sees one clean compliance dashboard — <b>consent, DNC and audit checks passing on every send</b>, before anything goes out.</p>
-    </div>
-  </section>
-
-  <!-- ============ OFFER ============ -->
-  <section class="offer" id="offer">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Start with the free scan</span>
-        <h2>See your number before you spend a cent.</h2>
-      </div>
-      <div class="offer-card reveal">
-        <div class="offer-top">
-          <h3>The Grandeza Risk Scan</h3>
-          <div class="price"><span class="strike tnum">$500</span><span class="now free">FREE</span></div>
-          <p class="sub">Then harden with a custom fixed-scope quote + Guardian from $149/mo — only if you choose to.</p>
-        </div>
-        <div class="offer-list">
-          <ul>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4 10-11"/></svg>A 3-minute guided walkthrough of your live SMS, call &amp; web intake</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4 10-11"/></svg>Your Grandeza Score (0–100) with a control-by-control PASS/FAIL breakdown</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4 10-11"/></svg>The top 3 exposures ranked by what they'd cost you</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4 10-11"/></svg>A fixed-scope hardening quote — no surprises, no pressure</li>
-          </ul>
-        </div>
-        <div class="offer-foot">
-          <a class="btn btn-primary btn-lg" href="/scan">Claim my free scan <span class="arrow" aria-hidden="true">→</span></a>
-          <p class="cta-micro" style="justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4 10-11"/></svg>No credit card &nbsp;·&nbsp; No code access</p>
-        </div>
-      </div>
-
-      <div class="guarantee reveal">
-        <svg class="badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V5z"/><path d="M9 12l2 2 4-4"/></svg>
-        <div>
+      <div>
+        <ol class="steps">
+          <li><p class="n tnum">1</p><h3>Scan and score</h3><p>A guided walkthrough grades all 18 controls pass, partial or fail, and returns one number from 0 to 100 with your top three exposures ranked by what they would cost.</p></li>
+          <li><p class="n tnum">2</p><h3>Harden the gaps</h3><p>We put signed consent, an audit trail nobody can quietly edit, rate limits and do-not-call screening onto the stack you already run.</p></li>
+          <li><p class="n tnum">3</p><h3>Prove it</h3><p>You get a printable compliance binder: the document your carrier and your attorney ask for, and the one you cannot assemble after a letter arrives.</p></li>
+          <li><p class="n tnum">4</p><h3>Stay protected</h3><p>Guardian watches every send and flags a breach before it becomes a claim, from $149 a month.</p></li>
+        </ol>
+        <div class="promise">
           <h4>The Clean-Score Guarantee</h4>
-          <p>If a hardening engagement doesn't move every control to PASS, we keep working at no additional cost until it does. You get to "Protected," or you don't pay the balance.</p>
+          <p>If a hardening engagement doesn’t move every control to pass, we keep working at no extra cost until it does. You reach Protected, or you don’t pay the balance.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ FAQ ============ -->
-  <section style="background:var(--surface)">
+  <section class="price-band" id="offer">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Straight answers</span>
-        <h2>Questions operators actually ask.</h2>
+      <div>
+        <h2>The scan is free</h2>
+        <p class="lead">Three minutes, no card, and no access to your code.</p>
+        <ul>
+          <li>A guided walkthrough of the live texting, calling and web intake you run today.</li>
+          <li>Your score out of 100, control by control, with the band it falls in.</li>
+          <li>Your top three exposures, ranked by what each one would cost you.</li>
+          <li>A fixed-scope hardening quote, if you want one.</li>
+        </ul>
+        <div class="acts"><a class="btn" href="/scan">Start my scan</a></div>
       </div>
-      <div class="faq">
-        <details open><summary>Do you replace my chatbot or phone system?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">No. Hardening works with what you already run — Twilio, your CRM, your existing intake bot. We add the compliance layer around it. If you'd rather hand the whole intake off, Protected Intake is our turnkey option, but most shops start by hardening.</div></details>
-        <details><summary>How much of my team's time does this take?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">The scan is 3 minutes with one person who knows your workflow. The 4-week hardening needs a few short check-ins — we do the engineering. No code freeze, no downtime for your dispatchers.</div></details>
-        <details><summary>Is Grandeza a law firm?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">No — Grandeza is compliance engineering. We build the controls, the audit trail and the documentation that demonstrate you did the work. We don't provide legal advice, and nothing here is a substitute for your attorney. Many clients hand our binder straight to theirs.</div></details>
-        <details><summary>What does it actually cost?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">The risk scan is free. Hardening is a fixed-scope one-time engagement plus Guardian monitoring from $149/mo. High-volume shops that want us to run intake end-to-end choose Protected Intake, which includes the agent and monitoring. Your free scan comes with a custom fixed-scope quote — no hourly surprises.</div></details>
-        <details><summary>We've never had a complaint. Why now?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">TCPA claims are filed by professional plaintiffs who target automated messaging — you don't get a warning. The point of the binder is that it exists <em>before</em> the demand letter. Documenting compliance after the fact is worth far less than documenting it in advance.</div></details>
-        <details><summary>What if my score doesn't improve?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">Our Clean-Score Guarantee: if a hardening engagement doesn't move every control to PASS, we keep working at no extra cost until it does. You reach "Protected," or you don't pay the balance.</div></details>
+      <div class="safe">
+        <svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><path fill="#e0b667" d="M20 1.5l4.6 3.3 5.6-.5 2.1 5.2 4.6 3.3-1.6 5.4 1.6 5.4-4.6 3.3-2.1 5.2-5.6-.5L20 38.5l-4.6-3.3-5.6.5-2.1-5.2-4.6-3.3L4.7 21.7 3.1 16.3l4.6-3.3 2.1-5.2 5.6.5z"/><path fill="none" stroke="#04131d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M13.5 20.2l4.4 4.3 8.6-9"/></svg>
+        <h3>Would rather talk it through</h3>
+        <p>Call the shop line and ask for the scan. We will walk it with you over the phone, and you will have the number by the end of the call.</p>
+        <a class="tel" href="tel:+18772404952">(877) 240-4952</a>
       </div>
     </div>
   </section>
 
-  <!-- ============ FINAL CTA ============ -->
-  <section class="final">
+  <section class="faq" id="faq">
     <div class="wrap">
-      <span class="eyebrow" style="color:var(--brass-bright);justify-content:center">3 minutes · Free · No obligation</span>
-      <h2>Find out what your intake would score.</h2>
-      <p>One number tells you exactly where you stand — and whether a single text could cost you five figures.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href="/scan">Get my free Grandeza Score <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost btn-lg" href="#offer">See what's included</a>
+      <div>
+        <h2>Questions operators actually ask</h2>
+        <p class="lead">The ones that come up on the phone, answered the way we answer them there.</p>
       </div>
-      <p class="cta-micro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4 10-11"/></svg>No card &nbsp;·&nbsp; No code access</p>
+      <div class="qs">
+        <details open><summary>Do you replace my chatbot or phone system?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">No. Hardening works with what you already run: Twilio, your CRM, your existing intake bot. We put the compliance layer around it. If you would rather hand the whole intake over, Protected Intake is the turnkey option, but most shops start by hardening.</div></details>
+        <details><summary>How much of my team’s time does this take?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">The scan is one short sitting with whoever knows your workflow. The hardening needs a few brief check-ins after that; we do the engineering. No code freeze, and no downtime for your dispatchers.</div></details>
+        <details><summary>Is Grandeza a law firm?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">No. Grandeza is compliance engineering. We build the controls, the audit trail and the documentation that show you did the work. We don’t give legal advice, and nothing here is a substitute for your attorney. Plenty of clients hand our binder straight to theirs.</div></details>
+        <details><summary>What does it actually cost?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">The scan costs nothing. Hardening is a one-time fixed scope, plus Guardian monitoring from $149 a month. Shops that want us to run intake end to end take Protected Intake, which includes the agent and the monitoring. Your scan comes with the quote, so there are no hourly surprises.</div></details>
+        <details><summary>We’ve never had a complaint. Why now?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">TCPA claims come from professional plaintiffs who look for automated messaging, and they don’t call first. The whole point of the binder is that it exists before the demand letter does. Documenting compliance afterwards is worth a great deal less than documenting it in advance.</div></details>
+        <details><summary>What if my score doesn’t improve?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">Then we keep going. If a hardening engagement doesn’t move every control to pass, we work at no extra cost until it does. You reach Protected, or you don’t pay the balance.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <h2>Someone is texting your shop tonight.</h2>
+      <p class="lead">Find out what that message would score before anybody else reads it.</p>
+      <div class="acts">
+        <a class="btn btn-gold" href="/scan">Get my score</a>
+        <button class="btn btn-line" type="button" data-maya-open="I’d like you for my business. What do you need from me?">Talk to Maya</button>
+      </div>
     </div>
   </section>
 </main>
@@ -546,19 +452,14 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="#top" style="margin-bottom:.6rem">
-          <svg class="seal" viewBox="0 0 40 40" aria-hidden="true">
-            <path fill="url(#sg)" d="M20 1.5l4.6 3.3 5.6-.5 2.1 5.2 4.6 3.3-1.6 5.4 1.6 5.4-4.6 3.3-2.1 5.2-5.6-.5L20 38.5l-4.6-3.3-5.6.5-2.1-5.2-4.6-3.3L4.7 21.7 3.1 16.3l4.6-3.3 2.1-5.2 5.6.5z"/>
-            <path fill="none" stroke="#20180a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M13.5 20.2l4.4 4.3 8.6-9"/>
-          </svg>Grandeza</a>
-        <p>Compliance-first hardening for the AI, SMS and voice intake that HVAC &amp; plumbing shops run every day.</p>
+        <a class="brand" href="/"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><path fill="#e0b667" d="M20 1.5l4.6 3.3 5.6-.5 2.1 5.2 4.6 3.3-1.6 5.4 1.6 5.4-4.6 3.3-2.1 5.2-5.6-.5L20 38.5l-4.6-3.3-5.6.5-2.1-5.2-4.6-3.3L4.7 21.7 3.1 16.3l4.6-3.3 2.1-5.2 5.6.5z"/><path fill="none" stroke="#04131d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M13.5 20.2l4.4 4.3 8.6-9"/></svg> Grandeza</a>
+        <p>Compliance-first hardening for the AI, texting and voice intake that HVAC and plumbing shops run every day.</p>
       </div>
-      <div class="foot-links">
-        <a href="/">Home</a><a href="/pricing">Pricing</a><a href="/about">About</a><a href="/scan">Free scan</a>
-        <a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="tel:+18772404952">(877) 240-4952</a>
-      </div>
+      <div><h3>Grandeza</h3><ul><li><a href="/">Home</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About</a></li><li><a href="/scan">Free scan</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="tel:+18772404952">(877) 240-4952</a></li><li><a href="/security">Security</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
     </div>
     <p class="disclaimer">Grandeza provides compliance engineering, documentation and monitoring; it is not a law firm and does not provide legal advice. Damage figures and timelines shown are representative for planning purposes and vary by shop. Final scope and pricing are confirmed after your free scan. © 2026 Grandeza.io</p>
+    <div class="legal"><span>Compliance engineering, not legal advice.</span><a href="#" data-gz-cookie-settings>Cookie settings</a></div>
   </div>
 </footer>
 
