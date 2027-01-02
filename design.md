@@ -91,8 +91,12 @@ it is an app screen and takes a panel.
   `consent.js` defines `window.gtag` as a safe dataLayer shim and `window.gzTrack`, which
   queues events fired before consent and replays them after, so the scan's own event calls
   never throw while analytics is off. **Nothing that tracks may load before the visitor
-  accepts.** `ANALYTICS.ga4Id` in `consent.js` is currently empty, which means Google is
-  off site-wide even after consent; setting it to `G-F4KBCCR6WT` turns it on, gated.
+  accepts.** `ANALYTICS.ga4Id` in `consent.js` stays empty: on 1 January 2027 Kai chose
+  **Cloudflare Web Analytics** over Google Analytics. It is cookieless, and `consent.js`
+  already supports it through `ANALYTICS.cloudflareToken` — waiting only on the token from
+  the Cloudflare dashboard. It loads from `loadAnalytics()`, so it stays behind consent like
+  everything else: stricter than most regions require of a cookieless beacon, and the right
+  posture for a company that sells compliance.
 
 ## Standing waivers
 
@@ -109,6 +113,12 @@ it is an app screen and takes a panel.
   statement; there is no photograph to put beside them, and inventing a third entry or a
   figure is what `CLAUDE.md` forbids outright.
 - `78` on the guides and legal: inside a document an `h2` is a subsection head.
+- `19` on four page titles, **by Kai's decision on 1 January 2027**, not by oversight:
+  `Survive the Audit — The Grandeza Scan`, `Grandeza — Compliant intake for HVAC &
+  plumbing pros`, `Silver Mesa Law Group — Demo` and `Maya — AI Intake Demo` keep their em
+  dash. The brief freezes page titles and two of them are indexed. Four FAILs stand. Do not
+  "fix" these: a dash sweep once rewrote fourteen titles and eight descriptions here and had
+  to be reverted byte for byte from `eba5bdb~1`.
 
 ## Copy
 
