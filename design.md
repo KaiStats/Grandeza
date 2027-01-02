@@ -92,6 +92,13 @@ it is an app screen and takes a panel.
   figures exclude the law-firm demo, which is the page most likely to be shown to a
   prospect. `maya.js` guards its two `gzTrack` calls with `if (window.gzTrack)`, so the
   absence throws nothing. Whether the demos should carry a consent bar is Kai's call.
+  **If it is added, the cost is measured, not guessed.** Both routes were rendered with
+  `consent.js` in place on 2 January 2027 and reverted: 44c and 79 both still pass and the
+  URL tier stays at 0 FAIL and 0 REFLEX, so the tight fold on `/demo/law-intake` (its hero
+  ends at y=899 against a 900px viewport) survives the bar. What moves is gate 58: the bar
+  puts about 23 words on the first screen, taking law-intake from 82 to 105 and the
+  one-pager from 82 to 103 against an 80-word budget. Both stay NOTEs under
+  `redesign: full`, but law-intake goes from two words over to twenty-five.
   `/scan` and `/scan/start`
   carried their own ungated `gtag('config', ...)` in the head and fired a Google page_view
   before any consent; they now load `/assets/consent.js` like the other seventeen pages.
