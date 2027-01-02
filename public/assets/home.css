@@ -134,13 +134,11 @@ canvas.film{opacity:0}canvas.film.on{opacity:1}
 .now .st{fill:var(--star-now);stroke:var(--star-now)}.next .st{fill:none;stroke:#63788b}
 .can .now{margin-top:clamp(48px,6vw,96px)}
 .can .now ul{margin-top:20px;border-top:2px solid var(--ink)}
-.can .now li{padding:clamp(14px,1.5vw,22px) 0;border-bottom:1px solid var(--rule);font-weight:700;font-stretch:112%;letter-spacing:-.022em;line-height:1.08;font-size:clamp(1.5rem,1rem + 2.1vw,3.1rem)}
-.can .next{margin-top:clamp(56px,6vw,88px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:28px 40px;color:var(--soft)}
-.can .next ul{columns:3;column-gap:40px}
-.can .next li{break-inside:avoid;padding-bottom:12px;line-height:1.35}
-.can .next .fine{grid-column:2}
-@media (max-width:60rem){.can .next{grid-template-columns:minmax(0,1fr)}.can .next .fine{grid-column:1}.can .next ul{columns:2}}
-@media (max-width:36rem){.can .next ul{columns:1}}
+.can :is(.now,.next) li{padding:clamp(14px,1.5vw,22px) 0;border-bottom:1px solid var(--rule);font-weight:700;font-stretch:112%;letter-spacing:-.022em;line-height:1.08;font-size:clamp(1.5rem,1rem + 2.1vw,3.1rem)}
+/* coming next: the same size and weight, told apart by its heading and its open star */
+.can .next{margin-top:clamp(56px,6vw,88px)}
+.can .next ul{margin-top:20px;border-top:2px solid #63788b}
+.can .next .fine{margin-top:24px;color:var(--soft)}
 
 /* ── at the desk ──────────────────────────────────────── */
 .desk{position:relative;overflow:clip;isolation:isolate;min-height:min(100vh,60vw);background:var(--wall);display:grid;align-items:center}
