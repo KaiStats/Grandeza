@@ -8,10 +8,47 @@ every page; it outranks Hallmark's own direction and is outranked only by `CLAUD
 - **Shape** Marquee Hero · **genre** atmospheric · **draw** b859df
 - **Theme** the brand, kept. Archivo variable, brass on deep navy. Hallmark deals a theme only
   where there is no brand; Grandeza has one.
-- **Hero posture** Stage on `/`. Other pages: Banner for the guides and legal, Counter for
-  `/pricing` and `/scan`, Settled elsewhere. One posture per route, named in each page's stamp.
-- **Signature** Maya's live chat. Not a picture of a chat.
+- **Hero posture** Stage on `/`. Ledge on every page that shares `/assets/site.css`: a night
+  plate running edge to edge, the headline at `--step-display` on the left, the standfirst and
+  the action on a hairline at the right, both sitting on the same baseline. One posture per
+  route, named in each page's stamp.
+- **Signature** Maya's live chat on `/`. On the shared pages, **the record index**: every
+  ledger entry carries its own number, small, tabular, under a hairline. Not a picture of a
+  chat, and not a counting device standing in for a metric.
 - **Nav** masthead · **Footer** letter close
+
+## The record (the shared pages)
+
+Revised 1 January 2027, after Kai's verdict on the first pass: *"this does not remind me of a
+10k site."* He was right. The first pass brought fifteen pages to the Floor without designing
+them: a text hero on a radial wash, 180px of dead air, identical bordered boxes in a grid, a
+centred dark box at the end. Compliance, not composition.
+
+Grandeza sells evidence — a score, an audit trail, a signed binder — so the shared pages are
+built like one. Three rules, and breaking any of them is what produced the template:
+
+1. **A rule, not a box.** Borders separate; they never enclose. `.card` and `.plan` are
+   hairline-topped entries sitting on the page, not filled boxes floating on a tint. A box is
+   allowed only where a box is the real object: `.card.boxed`.
+2. **One thing per screen is large.** `--step-display` (up to 74px) and `--step-figure` exist
+   because the old scale stopped at 59px, so nothing on any page was ever big. Everything that
+   is not the one large thing is small and quiet.
+3. **No decorative wash.** If a band has colour it is because it is night. The radial gold
+   glows behind the old hero and the old close are gone and do not come back.
+
+The page is a run of full-bleed bands, paper against night: night hero → paper record → night
+close. `--night-1/2/3` are the only stops any night gradient uses, so there is one night on
+the site and not five.
+
+Patterns, all in `/assets/site.css`: `.ledger` (numbered entries, heading against body, full
+measure), `.card` inside a `.grid` (the same entry, in columns), `.slab` (one statement at
+figure size over a 2px rule), `.hero-head` / `.hero-side` (the split hero), `.band-night` /
+`.band-paper`, `.hero-fact` (the page's one real number, beside the headline).
+
+Two things that look like details and are not: links on a night plate are written
+`a:not(.btn)`, because `.cta-band a` outranks `.btn-primary` and turned the gold button's
+label near-white on gold (1.83:1); and the index is scoped to `.grid > .card`, so a standalone
+note is not numbered `01`.
 
 ## Tokens
 
@@ -40,6 +77,14 @@ the Hallmark tokens; they may not disappear.
 - Atmospheric refuses light sections in a dark build. Grandeza's night-to-dawn arc is the
   page's own argument (the shop is closed, then it is morning), not a stray light section.
 - `58` (the screen budget) reports as a note. The words are the owner's.
+- `59` on the shared pages: the section rhythm is set below the 120px floor on purpose.
+  Gate-compliant air is what read as the template — these sections are two to four short
+  entries, and 120px of nothing on each side of one reads as emptiness, not as luxury. The
+  band and the entry's own rule carry the separation instead.
+- `77` on the three two-entry ledgers. The gate's cures are a 300px visual, three across, or a
+  statement; there is no photograph to put beside them, and inventing a third entry or a
+  figure is what `CLAUDE.md` forbids outright.
+- `78` on the guides and legal: inside a document an `h2` is a subsection head.
 
 ## Copy
 

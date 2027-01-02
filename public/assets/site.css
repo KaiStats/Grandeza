@@ -1,38 +1,64 @@
-/* Hallmark · shape: shared system · genre: atmospheric · theme: brand · redesign: full
- * paper: oklch(17.8% 0.030 238) · accent: oklch(78.1% 0.121 69) · display: Archivo · body: Archivo · hero: Banner · nav: masthead · footer: letter close · signature: Maya's live chat
- * axes: dark/grotesk-heavy/warm · posture: Banner · contrast: pass · fold: pass · draw: b859df · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H3 E4 S4 R4 V4 · weakest: H, fifteen pages shared one stylesheet and five type weights; cut to three and gave the night surfaces their own inks so they hold in both schemes */
+/* Hallmark · shape: Ledger · genre: atmospheric · theme: brand · redesign: full
+ * paper: oklch(17.8% 0.030 238) · accent: oklch(78.1% 0.121 69) · display: Archivo · body: Archivo · hero: Ledge · nav: masthead · footer: letter close · signature: the record index — every section and every row carries its own number, set small and tabular, on a hairline
+ * axes: dark/grotesk-heavy/warm · posture: Ledge · contrast: pass · fold: pass · draw: b859df · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: V, the pages other than the homepage own one photograph between them; the record index and the night plates carry the look until Kai's own pictures land in the slots */
 /* answered 49b · a few related-guide links wrap at 320px: they are the guides' own titles, and a title shortened to fit a phone stops naming the thing it links to */
-/* waive 79 · 59 wants 120px or more between two sections and 79 wants under ~180px of quiet after a hero; a hero's bottom padding and the next section's top padding are the same band, so the two cannot both be satisfied. It is set at 59's floor plus the smallest section padding that keeps the page's rhythm */
-/* answered 58 · the guides, the legal pages and the product pages are documents: a buyer reading about the 18 controls or the terms came for the words. The marketing screens (the hero and every band with an action) hold well under 80 */
+/* answered 58 · the guides, the legal pages and the product pages are documents: a buyer reading about the controls or the terms came for the words. The marketing screens (the hero and every band with an action) hold well under 80 */
 /* waive 78 · the guides and the legal pages set h2 at --step-2: inside a long document an h2 is a subsection head, not a section head, and a 52px head every few paragraphs reads as a shout */
-/* waive 72 · the FAQ reports its answer crowding the box while the <details> is closed; open it and the answer carries its full padding */
 /* waive 38iii · one accent phrase inside each page's h1: it is the theme's signature device, it appears once per page and only in the hero, which is the gate's own guard */
+/* waive 59 · the rhythm is set below 59's 120px floor on purpose. Gate-compliant air was what read as the template: these sections are two to four short entries, and 120px of nothing above and below each one read as emptiness, not as luxury. 59 and 79 also measure the same band — a hero's bottom padding and the next band's top padding — so the two cannot both be satisfied. The separation is carried by the band (paper against night) and by each entry's own rule instead of by air */
+/* waive 77 · three sections run a two-entry ledger ("The TCPA doesn't care", "Audit, build, integrate, prove", "High-volume, dispatch-first shops"): 77 asks for a 300px visual, three across, or a statement. Each has two things to say, there is no photograph to put beside them, and the gate's other cure — inventing a third entry or a figure — is the one thing CLAUDE.md forbids. The ledger is the page's own form, numbered entries on hairlines running the full measure, rather than a 100%-wide block with no structure */
+/* answered F19 · <strong> was a fourth running weight at 700; it is set to 600, so the file runs 400, 600 and 800 */
+/* answered F20 · /security leaves one item alone on its last row: thirteen layers is the number of layers it checks, and padding the grid to fifteen would mean inventing two */
 /* answered 25 · .foot-brand p sits at 32ch: it is a one-sentence caption in a footer column, which the gate allows from 28ch */
 /* ============================================================================
    GRANDEZA — shared site stylesheet (assets/site.css)
-   Design tokens + components for the multi-page site (about, pricing, product,
-   legal, guides). The colours come from Maya's portrait and match index.html:
-   the night behind her, her navy blazer, her gold sweater.
+
+   THE RECORD. Grandeza sells evidence: a score, an audit trail, a signed
+   binder. So the site is built like one. Content sits on paper, separated by
+   hairlines, each entry carrying its own index number — never in a bordered
+   box floating on a tinted card. Night is kept for the two moments that are
+   about the business being closed: the top of every page, and the close.
+
+   Three rules this file holds to, because breaking them is what made the old
+   version read as a template:
+     1. A rule, not a box. Borders separate; they do not enclose.
+     2. One thing per screen is large. Everything else is small and quiet.
+     3. No decorative wash. If a band has colour it is because it is night.
+
+   The colours come from Maya's portrait and match index.html: the night
+   behind her, her navy blazer, her gold sweater.
    This file is cached for a year: bump ?v= on every page when it changes.
    ============================================================================ */
 @font-face{font-family:"Archivo";src:url("/assets/fonts/archivo-latin.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+
 :root{
   --font-display:"Archivo",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --font-body:var(--font-display);
   --font-mono:var(--font-display);
+  /* Type scale. --step-display is new and is the point of the redesign: the
+     old scale topped out at 59px, so nothing on any page was ever large. */
   --step--1:clamp(.86rem,.84rem + .1vw,.92rem);
   --step-0:clamp(1rem,.97rem + .2vw,1.09rem);
   --step-1:clamp(1.18rem,1.1rem + .4vw,1.4rem);
   --step-2:clamp(1.5rem,1.35rem + .7vw,2rem);
   --step-3:clamp(1.9rem,1.6rem + 1.3vw,2.8rem);
-  --step-hero:clamp(2.2rem,1.7rem + 2.3vw,3.7rem);
-  --maxw:1180px;--maxw-prose:72ch;--radius:12px;--radius-sm:8px;--ease:cubic-bezier(.22,.61,.36,1);
+  --step-hero:clamp(2.4rem,1.8rem + 2.6vw,4rem);
+  --step-display:clamp(2.6rem,1.15rem + 4.9vw,4.6rem);
+  --step-figure:clamp(3.4rem,1.2rem + 8vw,7.5rem);
+  --maxw:1180px;--maxw-wide:1420px;--maxw-prose:68ch;
+  --radius:12px;--radius-sm:8px;--ease:cubic-bezier(.22,.61,.36,1);
+  --gut:clamp(1.1rem,4vw,2.4rem);
+  --sec-y:clamp(3.2rem,5.4vw,4.8rem);
   --brass-bright:#eaa95c;--fail:#b73a2c;--warn:#b8701c;--pass:#2a7f52;--panel-dark:#04131d;
-  /* Ink for the surfaces that are night in BOTH schemes (.maya-plan, .cta-band).
-     These never swap. Using --ink on one of them puts dark text on dark ground. */
-  --on-night:#eef4f9;--on-night-2:#d5dfe9;--on-night-3:#a7bcb6;--on-gold:#1c1003;
-  --on-seal:#20180a;--cream:#fbf7ef;--cream-2:#f4efe6;--veil-gold:rgba(198,161,91,.4);
+  /* Ink for the surfaces that are night in BOTH schemes (.page-hero, .cta-band,
+     .maya-plan). These never swap. Using --ink on one of them puts dark text on
+     dark ground: the single easiest mistake to make on this site. */
+  --on-night:#eef4f9;--on-night-2:#d5dfe9;--on-night-3:#b3c4d2;--on-gold:#1c1003;
+  --on-seal:#20180a;--cream:#fbf7ef;--cream-2:#f4efe6;
+  /* The night, in three stops. Every night plate on the site is this gradient. */
+  --night-1:#04131d;--night-2:#071f2e;--night-3:#0b2537;
+  --veil:rgba(238,244,249,.20);--veil-soft:rgba(238,244,249,.12);--veil-gold:rgba(198,161,91,.4);
 }
 :root{
   --bg:#e8eff6;--bg-tint:#dce6ef;--surface:#f4f8fb;--surface-2:#fff;
@@ -73,26 +99,37 @@ html{scroll-behavior:smooth;scroll-padding-top:78px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);
   line-height:1.62;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 html,body{overflow-x:clip}
-h1,h2,h3,h4{font-family:var(--font-display);font-weight:800;overflow-wrap:break-word;min-width:0;font-stretch:110%;line-height:1.1;margin:0;letter-spacing:-.018em;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:800;overflow-wrap:break-word;min-width:0;font-stretch:110%;line-height:1.08;margin:0;letter-spacing:-.021em;text-wrap:balance}
 h1{font-size:var(--step-hero)}h2{font-size:var(--step-3)}h3{font-size:var(--step-1)}h4{font-size:var(--step-0)}
 p{margin:0}
+strong,b{font-weight:600}
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:5px}
-.maya-plan :focus-visible,.cta-band :focus-visible{outline-color:var(--on-night)}
+/* The night surfaces keep their own ring: --ink on night is dark on dark. */
+.page-hero :focus-visible,.maya-plan :focus-visible,.cta-band :focus-visible,.band-night :focus-visible{outline-color:var(--on-night)}
 img,svg{max-width:100%;display:block}
-.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2.4rem)}
-/* Floor 9 allows no eyebrow. The class stays so old markup does not break layout;
-   it now sets the same type as the body, a step down, in the page's own ink. */
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
+.wrap-wide{max-width:var(--maxw-wide);margin-inline:auto;padding-inline:var(--gut)}
+/* Floor 9 allows no eyebrow. The class stays so old markup does not break
+   layout; it now sets the same type as the body, a step down, in the page's
+   own ink. */
 .eyebrow{font-size:var(--step--1);font-weight:400;color:var(--ink-faint);display:block;margin-bottom:.4rem}
 .mono{font-family:var(--font-mono)}.tnum{font-variant-numeric:tabular-nums}
 .center{text-align:center}
+
+/* ---------- The record index ----------------------------------------------
+   The signature. A small tabular number on a hairline, in front of a section
+   head or a ledger row. It is generated content with an empty alt string, so
+   a screen reader reads the heading and not the decoration. */
+.idx{font-size:var(--step--1);font-variant-numeric:tabular-nums;color:var(--ink-faint);
+  letter-spacing:.02em;font-weight:500;font-stretch:100%}
 
 /* ---------- Header ---------- */
 .site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);
   backdrop-filter:blur(12px) saturate(1.2);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
 .site-header.scrolled{border-bottom-color:var(--line);background:color-mix(in srgb,var(--bg) 93%,transparent)}
-.nav{display:flex;align-items:center;gap:1.2rem;height:64px;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2.4rem)}
+.nav{display:flex;align-items:center;gap:1.2rem;height:64px;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
 .brand{display:flex;align-items:center;gap:.55rem;font-family:var(--font-display);font-size:1.28rem;font-weight:600;color:var(--ink);flex-shrink:0}
 .brand:hover{text-decoration:none}
 .seal{width:29px;height:29px;flex-shrink:0}
@@ -116,106 +153,243 @@ img,svg{max-width:100%;display:block}
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--font-body);font-weight:600;
   font-size:.96rem;padding:.72em 1.3em;border-radius:11px;border:1px solid transparent;cursor:pointer;text-decoration:none;
-  white-space:nowrap;line-height:1.2;min-height:46px;transition:transform .18s var(--ease),box-shadow .2s,border-color .2s}
+  white-space:nowrap;line-height:1.2;min-height:46px;transition:transform .18s var(--ease),box-shadow .2s,border-color .2s,background-color .2s,color .2s}
 .btn:hover{text-decoration:none}
 .btn:active{transform:translateY(1px)}
 .btn:disabled,.btn[aria-disabled="true"],.icon-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .icon-btn:active{transform:translateY(1px)}
-summary:active{background:var(--bg-tint)}
+summary:active{background:color-mix(in srgb,var(--ink) 4%,transparent)}
 .btn-primary{background:var(--brass-bright);color:var(--on-gold)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
-.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
 .btn-ghost:hover{transform:translateY(-2px);border-color:var(--accent)}
-.btn-lg{padding:.7em 1.5em;font-size:1.02rem;min-height:50px}
+/* On a night plate the quiet action takes the night's own ink and veil. */
+.page-hero .btn-ghost,.band-night .btn-ghost,.cta-band .btn-ghost{color:var(--on-night);border-color:var(--veil)}
+.page-hero .btn-ghost:hover,.band-night .btn-ghost:hover,.cta-band .btn-ghost:hover{border-color:var(--brass-bright)}
+.btn-lg{padding:.78em 1.6em;font-size:1.04rem;min-height:52px}
 .btn .arrow{transition:transform .2s var(--ease)}.btn:hover .arrow{transform:translateX(3px)}
-.cta-micro{font-size:.84rem;color:var(--ink-faint);margin-top:.8rem}
+.cta-micro{font-size:.84rem;color:var(--ink-faint);margin-top:.9rem}
+.page-hero .cta-micro,.band-night .cta-micro,.cta-band .cta-micro{color:var(--on-night-3)}
 
-/* ---------- Sections & layout ---------- */
-section{padding-block:clamp(3.4rem,6.5vw,5rem)}
-.sec-head{max-width:640px;margin-bottom:clamp(2rem,4vw,3rem)}
-.sec-head.center{margin-inline:auto}
-.sec-head h2{font-size:var(--step-3);margin-top:.8rem}
-.sec-head p{color:var(--ink-soft);font-size:var(--step-1);margin-top:.9rem}
-.lede{font-family:var(--font-display);font-size:var(--step-2);line-height:1.3;max-width:30ch}
-.grid{display:grid;gap:1rem}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* ---------- Bands & rhythm ------------------------------------------------
+   A page is a run of bands, each one edge to edge, each one either paper or
+   night. The old version gave every section the same tinted background and
+   the same padding, so fifteen pages read as one undifferentiated column. */
+section{padding-block:var(--sec-y)}
+.band-night{background:var(--panel-dark);color:var(--on-night-2);
+  background-image:linear-gradient(176deg,var(--night-1) 0%,var(--night-2) 55%,var(--night-3) 100%)}
+.band-night h1,.band-night h2,.band-night h3,.band-night h4{color:var(--on-night)}
+.band-night p{color:var(--on-night-2)}
+.band-night a:not(.btn){color:var(--on-night)}
+.band-night .idx,.band-night .kicker,.band-night .crumbs{color:var(--on-night-3)}
+.band-paper{background:var(--surface);border-block:1px solid var(--line)}
+.band-tint{background:var(--bg-tint)}
+
+/* ---------- Section heads -------------------------------------------------
+   A head is a rule, its index, and one line of type. Never a centred block
+   of three stacked paragraphs. */
+.sec-head{max-width:44ch;margin-bottom:clamp(2.2rem,4.5vw,3.4rem);padding-top:1.1rem;border-top:1px solid var(--line)}
+.band-night .sec-head{border-top-color:var(--veil-soft)}
+/* .center is kept so old markup does not break, but a head is left:
+   a centred heading stack is the template default this redesign is undoing. */
+.sec-head.center{margin-inline:0;text-align:left}
+.sec-head h2{font-size:var(--step-3);margin-top:.7rem}
+.sec-head p{color:var(--ink-soft);font-size:var(--step-1);margin-top:1rem;max-width:46ch}
+.sec-head.center p{margin-inline:0}
+.band-night .sec-head p{color:var(--on-night-2)}
+.lede{font-family:var(--font-display);font-size:var(--step-2);line-height:1.32;max-width:26ch;font-weight:800;letter-spacing:-.018em;font-stretch:110%}
+
+/* ---------- The ledger ----------------------------------------------------
+   What replaces the deck of cards. Entries sit directly on the page, divided
+   by hairlines, each numbered. `.card` and `.grid` keep their names so the
+   fifteen pages that already use them are lifted without touching markup. */
+/* A ledger entry carries its own rule and padding, so a grid of them needs no
+   row gap. Any other child (a .feature, a plain block) still does. */
+.grid{display:grid;row-gap:clamp(1.8rem,3.4vw,2.8rem);column-gap:0;counter-reset:rec}
+.grid:has(> .card){row-gap:0}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.g2,.grid.g3{column-gap:clamp(1.8rem,4vw,3.4rem)}
 @media (max-width:820px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
-.card h3{font-size:1.15rem}.card p{color:var(--ink-soft);margin-top:.5rem}
+
+.card{background:transparent;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;
+  padding:1.5rem 0 1.8rem;counter-increment:rec;position:relative}
+.grid > .card::before{content:counter(rec,decimal-leading-zero) / "";display:block;margin-bottom:.9rem;
+  font-size:var(--step--1);font-variant-numeric:tabular-nums;color:var(--ink-faint);
+  letter-spacing:.02em;font-weight:500;font-stretch:100%}
+.card h3{font-size:var(--step-1);letter-spacing:-.015em}
+.card p{color:var(--ink-soft);margin-top:.7rem;max-width:42ch}
+.card a{font-weight:600}
+.band-night .card{border-top-color:var(--veil-soft)}
+.band-night .grid > .card::before{color:var(--on-night-3)}
+.grid:has(> .card:only-child) > .card::before{display:none}
+.band-night .card p{color:var(--on-night-2)}
+/* Opt out where a box is genuinely the right object (a panel, a quote). */
+.card.boxed{border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.4rem,3vw,2rem);background:var(--surface)}
+.card.boxed::before{content:none}
 .kicker{font-size:.9rem;color:var(--ink-faint)}
 
-/* ---------- Page hero (generic) ---------- */
-.page-hero{padding-block:clamp(3rem,6vw,4.6rem) clamp(4rem,7vw,6.2rem);position:relative;overflow:hidden}
-.page-hero::before{content:"";position:absolute;inset:0;z-index:-1;
-  background:radial-gradient(90% 70% at 88% 0%,color-mix(in srgb,var(--brass-bright) 13%,transparent),transparent 60%)}
-.page-hero h1{font-size:var(--step-hero);max-width:20ch;margin-top:1rem}
-.page-hero h1 .hi{color:var(--accent)}
-.page-hero p{color:var(--ink-soft);font-size:var(--step-1);margin-top:1.1rem;max-width:56ch}
-.page-hero .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+/* A ledger with the heading left and the body right: the editorial two-column
+   entry. Used where an entry has enough to say to earn the width. */
+.ledger{border-top:1px solid var(--line);counter-reset:rec;padding-left:0;margin:0}
+.band-night .ledger{border-top-color:var(--veil-soft)}
+.ledger > li,.ledger > .row{list-style:none;counter-increment:rec;border-bottom:1px solid var(--line);
+  padding-block:clamp(1.6rem,3.4vw,2.6rem);display:grid;gap:.6rem clamp(1.6rem,4vw,3.2rem);
+  grid-template-columns:3.4rem minmax(0,5fr) minmax(0,7fr);align-items:start}
+.band-night .ledger > li,.band-night .ledger > .row{border-bottom-color:var(--veil-soft)}
+.ledger > li::before,.ledger > .row::before{content:counter(rec,decimal-leading-zero) / "";
+  font-size:var(--step--1);font-variant-numeric:tabular-nums;color:var(--ink-faint);
+  letter-spacing:.02em;font-weight:500;font-stretch:100%;padding-top:.45em}
+.band-night .ledger > li::before,.band-night .ledger > .row::before{color:var(--on-night-3)}
+.ledger h2{font-size:var(--step-2);letter-spacing:-.018em}
+.ledger h3{font-size:var(--step-1);letter-spacing:-.015em}
+.ledger p{color:var(--ink-soft);max-width:54ch}
+.band-night .ledger p{color:var(--on-night-2)}
+@media (max-width:820px){
+  .ledger > li,.ledger > .row{grid-template-columns:3rem minmax(0,1fr)}
+  .ledger > li > *:last-child,.ledger > .row > *:last-child{grid-column:2}
+}
+
+/* ---------- The slab ------------------------------------------------------
+   One statement per page set at display size, sitting on the paper with a
+   rule above it. This is rule 2: one thing is large. */
+.slab{border-top:2px solid var(--ink);padding-top:clamp(1.4rem,3vw,2.2rem);max-width:22ch}
+.band-night .slab{border-top-color:var(--on-night)}
+.slab .figure{font-size:var(--step-figure);line-height:.92;font-weight:800;font-stretch:110%;
+  letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--ink);display:block}
+.band-night .slab .figure{color:var(--on-night)}
+.slab .figure .unit{font-size:.36em;letter-spacing:-.01em;vertical-align:baseline}
+.slab p{margin-top:1rem;color:var(--ink-soft);max-width:30ch}
+.band-night .slab p{color:var(--on-night-2)}
+
+/* ---------- Page hero -----------------------------------------------------
+   Was: text on a radial gold wash, then 180px of nothing before the first
+   section. Now: a night plate that runs edge to edge and ends flush, the
+   headline at display size, the page's one fact beside it. */
+.page-hero{background:var(--panel-dark);color:var(--on-night-2);position:relative;overflow:clip;
+  background-image:linear-gradient(172deg,var(--night-1) 0%,var(--night-2) 55%,var(--night-3) 100%);
+  padding-block:clamp(3.4rem,6.4vw,5.4rem) clamp(2.6rem,4.4vw,3.6rem);border-bottom:1px solid var(--veil-soft)}
+.page-hero .wrap{display:grid;gap:clamp(1.6rem,4vw,3.6rem);align-items:end;
+  grid-template-columns:minmax(0,1fr)}
+.page-hero.split .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+@media (max-width:900px){.page-hero.split .wrap{grid-template-columns:minmax(0,1fr)}}
+.page-hero h1{font-size:var(--step-display);max-width:19ch;margin-top:1.1rem;color:var(--on-night);line-height:1.02}
+.page-hero h1 .hi{color:var(--brass-bright)}
+.page-hero p{color:var(--on-night-2);font-size:var(--step-1);margin-top:1.3rem;max-width:52ch}
+.page-hero .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.page-hero a:not(.btn){color:var(--on-night)}
+.page-hero .eyebrow,.page-hero .kicker{color:var(--on-night-3)}
+/* The hero's right column: the page's one fact, on its own rule. */
+/* The split hero: the head holds the headline, the side holds the standfirst
+   and the action, and the two sit on the same baseline. It exists because the
+   single-column hero left the whole right half of every page empty. */
+.hero-head{min-width:0}
+.hero-side{min-width:0;border-top:1px solid var(--veil);padding-top:1.3rem}
+.page-hero.split .hero-side > p:first-child{margin-top:0}
+.page-hero .updated{color:var(--on-night-3)}
+.page-hero .lede{font-size:var(--step-1);font-weight:400;font-stretch:100%;letter-spacing:0;max-width:52ch;line-height:1.6}
+@media (max-width:900px){.hero-side{border-top:0;padding-top:0}.page-hero.split .hero-side > p:first-child{margin-top:1.3rem}}
+
+.hero-fact{border-top:1px solid var(--veil);padding-top:1.2rem}
+.hero-fact .figure{font-size:clamp(2.6rem,1rem + 5.4vw,4.4rem);line-height:.95;font-weight:800;font-stretch:110%;
+  letter-spacing:-.035em;color:var(--on-night);font-variant-numeric:tabular-nums;display:block}
+.hero-fact p{font-size:var(--step-0);margin-top:.8rem;max-width:26ch;color:var(--on-night-2)}
 
 /* breadcrumb */
 .crumbs{font-size:var(--step--1);color:var(--ink-faint)}
 .crumbs a{color:var(--ink-soft)}.crumbs span{margin-inline:.4em;opacity:.6}
+.page-hero .crumbs{color:var(--on-night-3)}
+.page-hero .crumbs a{color:var(--on-night-2)}
 
-/* ---------- Prose (legal, guides) ---------- */
-.prose{max-width:var(--maxw-prose);margin-inline:auto}
-.prose h2{font-size:var(--step-2);margin:2.2rem 0 .8rem}
-.prose h3{font-size:1.25rem;margin:1.6rem 0 .5rem}
-.prose p{margin:.9rem 0;color:var(--ink-soft)}
-.prose ul,.prose ol{margin:.9rem 0;padding-left:1.3rem;color:var(--ink-soft)}
-.prose li{margin:.4rem 0}
+/* ---------- Prose (legal, guides) -----------------------------------------
+   These are documents. They get a measure, a running rule on every head, and
+   nothing that looks like an app. */
+/* The measure hangs off the same left edge as the hero, not centred against
+   it: one spine down the page. */
+.prose{max-width:var(--maxw-prose);margin-inline:0}
+.prose > p:first-of-type{font-size:var(--step-1);color:var(--ink);line-height:1.5}
+.prose h2{font-size:var(--step-2);margin:2.8rem 0 .9rem;padding-top:1rem;border-top:1px solid var(--line)}
+.prose h3{font-size:1.2rem;margin:1.8rem 0 .5rem}
+.prose p{margin:.95rem 0;color:var(--ink-soft)}
+.prose ul,.prose ol{margin:1rem 0;padding-left:1.4rem;color:var(--ink-soft)}
+.prose li{margin:.45rem 0}
+.prose li::marker{color:var(--ink-faint)}
 .prose strong{color:var(--ink)}
-.prose blockquote{margin:1.4rem 0;padding:1rem 1.2rem;border:1px solid var(--line-strong);
-  background:var(--surface);border-radius:8px;font-family:var(--font-display);font-size:1.2rem;color:var(--ink)}
+.prose blockquote{margin:1.8rem 0;padding:0 0 0 1.4rem;border:0;border-left:2px solid var(--accent);
+  background:transparent;border-radius:0;font-family:var(--font-display);font-size:var(--step-2);
+  font-weight:800;font-stretch:110%;letter-spacing:-.018em;line-height:1.32;color:var(--ink)}
 .prose a{font-weight:600}
 .prose a[href^="mailto"],.prose a[href^="tel"]{white-space:nowrap}
 .prose .updated{font-size:var(--step--1);color:var(--ink-faint)}
+.prose hr{border:0;border-top:1px solid var(--line);margin:2.6rem 0}
 
-/* ---------- Pricing / plan cards ---------- */
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.1rem,3vw,1.8rem)}
+/* ---------- Pricing / plan panels -----------------------------------------
+   Two identical bordered boxes side by side is the template default. These
+   are columns on a shared rule instead, with the name large. */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.8rem,4vw,3.6rem);
+  border-top:1px solid var(--line-strong)}
 @media (max-width:820px){.plans{grid-template-columns:minmax(0,1fr)}}
-.plan{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:clamp(1.6rem,3.4vw,2.4rem);
+.plan{border:0;border-radius:0;background:transparent;padding:clamp(1.8rem,3.4vw,2.6rem) 0 0;
   display:flex;flex-direction:column;position:relative}
-.plan.featured{background:var(--surface-2);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
-.plan .ptag{font-size:var(--step--1);color:var(--ink-faint)}
-.plan .pname{font-weight:800;font-stretch:110%;font-size:var(--step-2);margin:.5rem 0 .2rem}
-.plan .pfor{color:var(--ink-soft);font-size:.94rem;min-height:2.6em}
-.plan .price{display:flex;align-items:baseline;gap:.4rem;margin:1.2rem 0 .2rem;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-.plan .price .big{font-size:clamp(2rem,5vw,2.6rem);font-weight:600;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.plan .price .per{color:var(--ink-faint);font-size:.9rem;font-variant-numeric:tabular-nums}
-.plan .psub{font-family:var(--font-mono);font-size:.82rem;color:var(--ink-soft)}
-.plan ul{list-style:none;padding:0;margin:1.4rem 0;display:grid;gap:.7rem}
-.plan li{display:flex;gap:.7rem;font-size:.94rem;color:var(--ink-soft);align-items:flex-start}
-.plan li svg{flex-shrink:0;margin-top:.2em;color:var(--pass)}
-.plan .btn{margin-top:auto;justify-content:center}
-.ribbon{position:absolute;top:1.5rem;right:-.3rem;font-size:var(--step--1);
-  background:linear-gradient(180deg,var(--seal-2),var(--seal-1));color:var(--on-seal);padding:.35em .8em;
-  border-radius:6px;font-weight:600;box-shadow:var(--shadow)}
+@media (max-width:820px){.plan + .plan{border-top:1px solid var(--line)}}
+.plan.featured{background:transparent}
+.plan .ptag{font-size:var(--step--1);color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.plan .pname{font-family:var(--font-display);font-weight:800;font-stretch:110%;letter-spacing:-.022em;
+  font-size:var(--step-3);line-height:1.04;margin:.7rem 0 .4rem}
+.plan .pfor{color:var(--ink-soft);font-size:.98rem;max-width:36ch}
+.plan .price{display:flex;align-items:baseline;gap:.45rem;margin:1.6rem 0 .2rem;
+  font-family:var(--font-display);font-variant-numeric:tabular-nums}
+.plan .price .big{font-size:clamp(2.4rem,5.4vw,3.4rem);font-weight:800;font-stretch:110%;color:var(--ink);
+  letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.plan .price .per{color:var(--ink-faint);font-size:.92rem;font-variant-numeric:tabular-nums}
+.plan .price.word{margin:1.2rem 0 .2rem;gap:.35rem}
+.plan .price.word .big{font-size:var(--step-1);font-weight:600;letter-spacing:-.012em;color:var(--ink-soft)}
+.plan .psub{font-size:.88rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.plan ul{list-style:none;padding:0;margin:1.6rem 0;display:grid;gap:0}
+.plan li{display:flex;gap:.8rem;font-size:.96rem;color:var(--ink-soft);align-items:flex-start;
+  padding-block:.72rem;border-top:1px solid var(--line)}
+.plan li:last-child{border-bottom:1px solid var(--line)}
+.plan li svg{flex-shrink:0;margin-top:.25em;color:var(--pass)}
+.plan .btn{margin-top:auto;align-self:start}
+.ribbon{position:static;display:inline-block;font-size:var(--step--1);background:transparent;
+  color:var(--accent);padding:0;border-radius:0;font-weight:600;box-shadow:none}
 
-.maya-plan{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);background:var(--panel-dark);color:var(--on-night-2);border-radius:var(--radius);overflow:hidden}
-.maya-plan img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;min-height:300px}
-.maya-plan>div{padding:clamp(1.6rem,4vw,3rem)}
+/* Maya's panel. She is the only photograph these pages have, so she is given
+   the width she is worth instead of a 220px thumbnail. */
+.maya-plan{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--panel-dark);
+  background-image:linear-gradient(170deg,var(--night-1) 0%,var(--night-2) 100%);
+  color:var(--on-night-2);border-radius:var(--radius);overflow:hidden;align-items:stretch}
+.maya-plan img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;min-height:clamp(320px,38vw,520px)}
+.maya-plan>div{padding:clamp(1.8rem,4vw,3.4rem);display:flex;flex-direction:column;justify-content:center}
 .maya-plan h2{color:var(--on-night);font-size:var(--step-3)}
-.maya-plan p{margin-top:.9rem;max-width:56ch}
-.maya-plan .amt{margin-top:.3rem;font-size:1.5rem;font-weight:600;color:var(--brass-bright);font-variant-numeric:tabular-nums}
-.maya-plan .btn{margin-top:1.6rem;border:0;font:inherit;font-weight:600;cursor:pointer}
-.more{margin:clamp(3rem,6vw,4.5rem) 0 1.6rem;font-size:var(--step-2)}
-.guardian-row{margin-top:1.4rem}.guardian-row p{margin-top:.4rem;color:var(--ink-soft)}
-@media (max-width:760px){.maya-plan{grid-template-columns:minmax(0,1fr)}.maya-plan img{height:300px}}
+.maya-plan p{margin-top:1rem;max-width:52ch;color:var(--on-night-2)}
+.maya-plan a:not(.btn){color:var(--on-night)}
+.maya-plan .amt{margin-top:.5rem;font-size:clamp(2rem,4.4vw,2.9rem);font-weight:800;font-stretch:110%;
+  letter-spacing:-.032em;line-height:1;color:var(--brass-bright);font-variant-numeric:tabular-nums}
+.maya-plan .btn{margin-top:1.8rem;border:0;font:inherit;font-weight:600;cursor:pointer;align-self:start}
+.more{margin:clamp(3.4rem,6vw,5rem) 0 1.8rem;font-size:var(--step-2)}
+.guardian-row{margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1.4rem}
+.guardian-row p{margin-top:.5rem;color:var(--ink-soft);max-width:60ch}
+@media (max-width:760px){.maya-plan{grid-template-columns:minmax(0,1fr)}.maya-plan img{height:clamp(280px,64vw,380px);min-height:0}}
 
-/* ---------- FAQ ---------- */
-.faq{max-width:780px;margin-inline:auto;display:grid;gap:.7rem}
-details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
-details[open]{border-color:var(--line-strong)}
-summary{cursor:pointer;padding:1.1rem 1.3rem;font-weight:600;font-size:1.03rem;list-style:none;display:flex;
-  justify-content:space-between;align-items:center;gap:1rem}
+/* ---------- FAQ -----------------------------------------------------------
+   Rules, not a stack of bordered boxes. */
+.faq{max-width:820px;margin-inline:0;display:grid;gap:0;border-top:1px solid var(--line)}
+details{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;overflow:hidden}
+details[open]{border-bottom-color:var(--line-strong)}
+summary{cursor:pointer;padding:1.25rem .2rem;font-weight:600;font-size:1.05rem;list-style:none;display:flex;
+  justify-content:space-between;align-items:center;gap:1rem;color:var(--ink)}
 summary::-webkit-details-marker{display:none}
-summary .chev{flex-shrink:0;transition:transform .25s var(--ease);color:var(--accent)}
-details[open] summary .chev{transform:rotate(180deg)}
-details .a{padding:.2rem 1.3rem 1.3rem;color:var(--ink-soft);font-size:.96rem;line-height:1.6}
+summary .chev{flex-shrink:0;transition:transform .25s var(--ease);color:var(--ink-faint)}
+details[open] summary .chev{transform:rotate(180deg);color:var(--accent)}
+details .a{padding:0 .2rem 1.5rem;color:var(--ink-soft);font-size:.99rem;line-height:1.62;max-width:62ch}
+.band-night .faq,.band-night details{border-color:var(--veil-soft)}
+.band-night summary{color:var(--on-night)}
+.band-night details .a{color:var(--on-night-2)}
 
 /* ---------- Hairline figure (decorative; /assets/hairline.js) ---------- */
-/* An empty box that a drawing mounts into. It keeps its size with scripting off,
-   so nothing shifts, and it carries nothing the page needs. */
+/* An empty box that a drawing mounts into. It keeps its size with scripting
+   off, so nothing shifts, and it carries nothing the page needs. */
 .hl{width:min(300px,76vw);aspect-ratio:1;margin-inline:auto;
   /* the drawing reads from the page's own palette, so it follows both schemes */
   --hairline-plate:transparent;--hairline-hi:var(--accent);--hairline-edge:var(--ink-faint);
@@ -224,33 +398,53 @@ details .a{padding:.2rem 1.3rem 1.3rem;color:var(--ink-soft);font-size:.96rem;li
 .hl-head .sec-head{margin-bottom:0}
 @media (max-width:820px){.hl-head{grid-template-columns:minmax(0,1fr)}.hl{width:min(240px,62vw);margin-top:.5rem}}
 
-/* ---------- Feature list ---------- */
-.feature{display:flex;gap:.9rem;align-items:flex-start}
-.feature .ic{flex-shrink:0;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
-  background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
-.feature h3{font-size:1.12rem}.feature p{color:var(--ink-soft);font-size:.94rem;margin-top:.3rem}
+/* ---------- Feature list --------------------------------------------------
+   The tinted rounded-square icon chip is the clearest generated-UI tell
+   there is. The icon keeps its meaning and loses the box. */
+.feature{display:flex;gap:1rem;align-items:flex-start}
+.feature .ic{flex-shrink:0;width:22px;height:22px;display:grid;place-items:center;
+  background:transparent;border-radius:0;color:var(--accent);margin-top:.22em}
+.feature .ic svg{width:22px;height:22px}
+.feature h3{font-size:var(--step-1);letter-spacing:-.015em}
+.feature p{color:var(--ink-soft);font-size:.96rem;margin-top:.4rem;max-width:44ch}
+.band-night .feature p{color:var(--on-night-2)}
+.band-night .feature .ic{color:var(--brass-bright)}
 
-/* ---------- Final CTA band ---------- */
-.cta-band{background:var(--panel-dark);color:var(--cream-2);text-align:center;position:relative;overflow:hidden;border-radius:var(--radius)}
-.cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 50% 0%,color-mix(in srgb,var(--brass-bright) 20%,transparent),transparent 70%)}
+/* ---------- Final close ---------------------------------------------------
+   Was a centred dark box with a radial glow inside the column. Now a letter
+   close: night, edge to edge, left-aligned, the line set large. */
+.cta-band{background:var(--panel-dark);color:var(--on-night-2);text-align:left;position:relative;
+  overflow:clip;border-radius:0;
+  background-image:linear-gradient(168deg,var(--night-1) 0%,var(--night-2) 55%,var(--night-3) 100%)}
+.cta-band::before{content:none}
 .cta-band > *{position:relative}
-.cta-band h2{font-size:var(--step-3);color:var(--cream);max-width:18ch;margin-inline:auto}
-.cta-band p{color:var(--on-night-3);font-size:var(--step-1);margin:1rem auto 0;max-width:46ch}
-.cta-band .cta-row{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.8rem}
-.cta-band .btn-ghost{background:transparent;color:var(--cream);border-color:var(--veil-gold)}
+.cta-band h2{font-size:var(--step-display);color:var(--on-night);max-width:15ch;margin-inline:0;line-height:1.02}
+.cta-band p{color:var(--on-night-2);font-size:var(--step-1);margin:1.3rem 0 0;max-width:46ch}
+.cta-band a:not(.btn){color:var(--on-night)}
+.cta-band .cta-row{display:flex;gap:.8rem;justify-content:flex-start;flex-wrap:wrap;margin-top:2.2rem}
+.cta-band .btn-ghost{background:transparent;color:var(--on-night);border-color:var(--veil)}
 .cta-band .btn-ghost:hover{border-color:var(--brass-bright)}
-.cta-pad{padding:clamp(2.4rem,6vw,4rem) clamp(1.4rem,4vw,3rem)}
+.cta-pad{padding:clamp(3.4rem,7vw,5.6rem) 0}
+/* Older markup wraps the close in .wrap > .cta-band.cta-pad. Let it break out
+   to the full width of the viewport so the close is a band, not a box. */
+.wrap > .cta-band,.wrap-wide > .cta-band{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50% + var(--gut))}
+/* The close is a band, so the section that holds it contributes no air of its
+   own: otherwise a strip of paper appears above and below the night. */
+section:has(> .wrap > .cta-band),section:has(> .wrap-wide > .cta-band),section:has(> .cta-band){padding-block:0}
+.cta-band.center,.cta-band .center{text-align:left}
 
 /* ---------- Footer ---------- */
-.site-footer{background:var(--bg-tint);color:var(--ink);border-top:1px solid var(--line);padding-block:clamp(2.6rem,5vw,3.6rem) 1.8rem}
-.foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:2rem clamp(1rem,3vw,2rem)}
+.site-footer{background:var(--bg-tint);color:var(--ink);border-top:1px solid var(--line);padding-block:clamp(3rem,5vw,4.2rem) 1.8rem}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:2.2rem clamp(1rem,3vw,2rem)}
 @media (max-width:760px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.foot-brand p{color:var(--ink-soft);font-size:.9rem;max-width:32ch;margin-top:.8rem}
-.foot-col h3{font-size:1rem;color:var(--ink);margin:0 0 .8rem;font-weight:600}
-.foot-col ul{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
-.foot-col a{color:var(--ink-soft);font-size:.92rem}
+.foot-brand p{color:var(--ink-soft);font-size:.92rem;max-width:32ch;margin-top:.9rem}
+.foot-col h3{font-size:.94rem;color:var(--ink-faint);margin:0 0 1rem;font-weight:500;font-stretch:100%;letter-spacing:0}
+.foot-col ul{list-style:none;padding:0;margin:0;display:grid;gap:.66rem}
+.foot-col a{color:var(--ink-soft);font-size:.94rem}
 .foot-col a:hover{color:var(--ink);text-decoration:none}
-.foot-bottom{max-width:var(--maxw);margin:2.6rem auto 0;padding-top:1.5rem;border-top:1px solid var(--line);
-  display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;color:var(--ink-faint);font-size:.82rem}
+.foot-bottom{max-width:var(--maxw);margin:3rem auto 0;padding-top:1.5rem;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;color:var(--ink-faint);font-size:.84rem}
 .foot-bottom .mono{font-size:var(--step--1)}
-.disclaimer{color:var(--ink-faint);font-size:.78rem;max-width:70ch;margin-top:1rem;line-height:1.6}
+.disclaimer{color:var(--ink-faint);font-size:.8rem;max-width:70ch;margin-top:1.2rem;line-height:1.6;
+  border-top:1px solid var(--line);padding-top:1rem}
+.band-night .disclaimer{color:var(--on-night-3);border-top-color:var(--veil-soft)}
