@@ -106,6 +106,29 @@ it is an app screen and takes a panel.
   they mark the real conversion points and cost nothing, but counting conversions needs an
   events destination, not an edit to `consent.js`.
 
+## Claims this site does not make
+
+CLAUDE.md says never invent a customer, quote, star rating, number, logo or date.
+These three were on the site and are gone. Do not let them back without Kai.
+
+- **"The average first-time score."** `/scan` set 43/100 in display type and called it
+  the average for contractors. Nobody measured it. The figure now reads **18 controls**,
+  which is true and already stated seven times on that page. The sample audit console
+  above it still sweeps to 43: that is one made-up intake and is labelled as one, in the
+  copy and in its aria-label. Keep the two apart.
+- **"Reviewed by TCPA counsel"** and **"Attorney-reviewed methodology."** Asked directly
+  on 1 January 2027, Kai confirmed no attorney has reviewed the methodology. Removed from
+  `/scan` and from the Steidinger guide's CTA. What survives is checkable: the 18 controls
+  are drawn from the TCPA statute, current FCC rules and active litigation patterns. If a
+  real review ever happens, the claim can come back — and only then.
+
+Six further unsourced claims are listed in `docs/legal-gaps.md` and still need Kai. The
+worst is "$50,000 to defend and settle" on `/tcpa-penalties`.
+
+**No outside hosts.** Every image the site references lives in `public/img`. Three were
+hotlinked to a Higgsfield CDN bucket until 1 January 2027; an `og:image` has no fallback,
+so they would have broken silently. Do not point metadata at a host nobody here controls.
+
 ## Standing waivers
 
 - `7a` on `.chat` and Maya's panel: she is a lit screen in a dark room, and `maya.js` paints
