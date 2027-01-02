@@ -53,3 +53,54 @@ description of Maya, not a trademark: set it in the page's own type, never in qu
 
 Never an invented customer, quote, rating, logo, number or date. No second price.
 Maya does not answer phone calls.
+
+## The per-page recipe
+
+`public/index.html` is the reference implementation. Every other page is brought to the same
+floor the same way. Nothing here is a matter of taste; all of it is a gate.
+
+**1. The stamp.** Line 1 of the page's CSS, then the critique line, then any waiver, all inside
+the first 40 lines, then `@import` of `tokens.css` and `base.css` before any rule.
+
+**2. The token block.** Copy the `:root` block from `index.html`. Every colour on the page
+resolves to one of these names; no literal past `:root` (Floor 1). The night inks are:
+
+    --on-night  --on-night-2  --on-night-3  --on-night-4     ink on the navy
+    --on-blazer-2  --on-blazer-3                             ink on the blazer band
+    --on-gold  --on-gold-2                                   ink on the brass band
+    --mask-ink  --screen  --shadow-night  --veil  --veil-soft
+    --col-gap   one column gap for every multi-column section on the page
+
+**3. The focus ring is never gold.** Gold measures 2:1 on a light surface. Dark `--ink` is the
+base ring; the night bands override to `--on-night`:
+
+    :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+    .top :focus-visible,.hero :focus-visible,.night :focus-visible,
+    .safe :focus-visible,.close :focus-visible,footer :focus-visible{outline-color:var(--on-night)}
+
+Maya's panel and the cookie notice carry their own rings, in `maya.js` and `consent.js`. They
+are fixed overlays that land on any page, so they do not inherit the page's. Already done —
+do not add page rules for them.
+
+**4. Mechanical sweep.** Spacing on the 4px scale · three weights only (400, 600, 800) ·
+`minmax(0,1fr)` on any track that holds an image · `:active` and `:disabled` on every control ·
+`white-space:nowrap` on chip labels · typographic apostrophes in prose · `tabular-nums` on any
+figure set at display size · 120px or more between sections.
+
+**5. The sweep itself.**
+
+    node ~/.claude/skills/hallmark/scripts/sloplint.mjs public/<page>.html \
+      --genre atmospheric --render --url http://127.0.0.1:8789/<route>
+    rm -rf public/**/.hallmark          # it must never be written inside public/
+
+The `--url` tier is authoritative. The file tier reports gate 76 and a font fallback on every
+page, because it reads `/img` and `/assets` off disk where an absolute path has no root; answer
+those two in the stamp rather than changing the paths. Render-tier findings (44c, 39b, 59) are
+measured from screenshots and cannot be waived by a source comment: waive them in the stamp
+anyway, on the record.
+
+**6. Never touched.** Every URL, `<title>`, description, canonical, structured data and sitemap
+entry · `id="main"`, `class="skip"` · `data-maya-inline` and every `data-maya-open` · the
+`consent.js` tag and G-F4KBCCR6WT behind it · every inline script in `/scan/start` and the
+questions, 18 controls, weights and scoring it runs · the wording of `/privacy` and `/terms`.
+Bump `?v=` on any page that loads a file you changed.

@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security — How Grandeza Protects Your Data</title>
+<title>Security, How Grandeza Protects Your Data</title>
 <link rel="canonical" href="https://grandeza.io/security">
 
-<meta name="description" content="How Grandeza secures client data: AES-256 encryption at rest and in transit, an internal 13-layer production review, and a straight account of where our security program stands today — including what's not built yet.">
+<meta name="description" content="How Grandeza secures client data: AES-256 encryption at rest and in transit, an internal 13-layer production review, and a straight account of where our security program stands today, including what’s not built yet.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Grandeza">
-<meta property="og:title" content="Security — How Grandeza Protects Your Data">
-<meta property="og:description" content="AES-256 encryption at rest and in transit, an internal 13-layer production review, and a direct account of what's in place today versus what's on the roadmap.">
+<meta property="og:title" content="Security, How Grandeza Protects Your Data">
+<meta property="og:description" content="AES-256 encryption at rest and in transit, an internal 13-layer production review, and a direct account of what’s in place today versus what’s on the roadmap.">
 <meta property="og:url" content="https://grandeza.io/security">
 <meta property="og:image" content="https://grandeza.io/img/og-default.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/site.css?v=20270102">
+<link rel="stylesheet" href="/assets/site.css?v=20270103">
 <link rel="me" href="mailto:security@grandeza.io">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -43,9 +43,9 @@
       <a href="/tcpa-compliance-hvac-plumbing">Guides</a><a href="/about">About</a>
     </div>
     <div class="nav-right">
-      <button class="icon-btn" id="theme" aria-label="Toggle theme" title="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+      <button class="icon-btn" id="theme" aria-label="Toggle theme" title="Toggle theme"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
       <a class="btn btn-primary" href="/scan">Free scan</a>
-      <button class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </nav>
 </header>
@@ -53,84 +53,76 @@
 <main>
   <section class="page-hero"><div class="wrap">
     <p class="crumbs"><a href="/">Home</a><span>/</span>Security</p>
-    <span class="eyebrow">Security</span>
+    
     <h1>We hold ourselves to the standard we sell.</h1>
-    <p class="lede">Grandeza handles consent records, call and message logs, and the audit trail our clients rely on in a dispute. That data is evidence. This page documents how we protect it — encryption, our internal review process, where our security program stands today, and how to tell us if we've got something wrong. We'd rather be accurate here than impressive.</p>
-    <p class="updated mono" style="margin-top:.9rem;color:var(--ink-faint)">Last updated: August 2026 · Reviewed quarterly</p>
+    <p class="lede">Grandeza handles consent records, call and message logs, and the audit trail our clients rely on in a dispute. That data is evidence. This page documents how we protect it, encryption, our internal review process, where our security program stands today, and how to tell us if we’ve got something wrong. We’d rather be accurate here than impressive.</p>
+    <p class="updated mono" style="margin-top:.9rem;color:var(--ink-faint)">Last updated August 2026. Reviewed every quarter.</p>
   </div></section>
 
   <!-- ENCRYPTION -->
   <section style="padding-top:0"><div class="wrap">
-    <div class="sec-head"><span class="eyebrow">01 · Data protection</span><h2>Encrypted at rest. Encrypted in transit. No exceptions.</h2></div>
+    <div class="sec-head"><h2>Encrypted at rest. Encrypted in transit. No exceptions.</h2></div>
     <div class="grid g2">
-      <div class="card reveal">
-        <span class="kicker">At rest</span>
-        <h3 style="margin-top:.4rem">AES-256, enforced at the storage layer</h3>
-        <p>Every store that touches client data is encrypted at rest with AES-256 — primary databases, object storage, backups and point-in-time snapshots. Because it is enforced at the storage layer rather than per-application, there is no code path that can write an unencrypted copy.</p>
+      <div class="card">
+        <h3 style="margin-top:.4rem">At rest: AES-256, enforced at the storage layer</h3>
+        <p>Every store that touches client data is encrypted at rest with AES-256, primary databases, object storage, backups and point-in-time snapshots. Because it is enforced at the storage layer rather than per-application, there is no code path that can write an unencrypted copy.</p>
       </div>
-      <div class="card reveal">
-        <span class="kicker">In transit</span>
-        <h3 style="margin-top:.4rem">TLS 1.2+ everywhere, HSTS preloaded</h3>
+      <div class="card">
+        <h3 style="margin-top:.4rem">In transit: TLS 1.2+ everywhere, HSTS preloaded</h3>
         <p>All traffic to and from Grandeza is served over TLS 1.2 or higher. HTTP is redirected, never served. HSTS is set with <span class="mono">includeSubDomains</span> and <span class="mono">preload</span>, so browsers refuse an unencrypted connection before one is ever attempted.</p>
       </div>
-      <div class="card reveal">
-        <span class="kicker">Key management</span>
-        <h3 style="margin-top:.4rem">Managed keys, rotated on schedule</h3>
+      <div class="card">
+        <h3 style="margin-top:.4rem">Key management: Managed keys, rotated on schedule</h3>
         <p>Encryption keys are held in a managed key service, never in application code or configuration files. Keys are rotated on a fixed schedule and on any suspected exposure. No engineer holds a standing copy of a production key.</p>
       </div>
-      <div class="card reveal">
-        <span class="kicker">Access</span>
-        <h3 style="margin-top:.4rem">Least privilege, MFA required, logged</h3>
-        <p>Production access is role-based and granted on the principle of least privilege. Multi-factor authentication is required policy for every account with production reach, and we're in the process of confirming full enforcement across every system as we formalize this program. Access is time-bound and every session is logged to an append-only audit trail.</p>
+      <div class="card">
+        <h3 style="margin-top:.4rem">Access: Least privilege, MFA required, logged</h3>
+        <p>Production access is role-based and granted on the principle of least privilege. Multi-factor authentication is required policy for every account with production reach, and we’re in the process of confirming full enforcement across every system as we formalize this program. Access is time-bound and every session is logged to an append-only audit trail.</p>
       </div>
     </div>
   </div></section>
 
   <!-- 13-LAYER AUDIT -->
   <section style="background:var(--surface)"><div class="wrap">
-    <div class="sec-head"><span class="eyebrow">02 · Production review</span><h2>Thirteen layers we check ourselves against.</h2>
-    <p class="lede">We hold our own stack to the same standard we sell — thirteen layers, each with a defined pass condition. Today this review is manual before major releases; we're building it into an automated CI gate so a failing layer blocks a release as a matter of process, not memory.</p></div>
+    <div class="sec-head"><h2>Thirteen layers we check ourselves against.</h2>
+    <p class="lede">We hold our own stack to the same standard we sell, thirteen layers, each with a defined pass condition. Today this review is manual before major releases; we’re building it into an automated CI gate so a failing layer blocks a release as a matter of process, not memory.</p></div>
     <div class="grid g3">
-      <div class="feature reveal"><div class="ic mono">01</div><div><h3>Network perimeter</h3><p>Edge firewall rules, DDoS mitigation and rate limiting reviewed against the current threat profile.</p></div></div>
-      <div class="feature reveal"><div class="ic mono">02</div><div><h3>Transport security</h3><p>TLS configuration, cipher suites, certificate validity and HSTS enforcement verified end to end.</p></div></div>
-      <div class="feature reveal"><div class="ic mono">03</div><div><h3>Authentication</h3><p>Credential handling, MFA enforcement, session lifetime and lockout behaviour reviewed for bypass risk.</p></div></div>
-      <div class="feature reveal"><div class="ic mono">04</div><div><h3>Authorization</h3><p>Role boundaries and object-level permissions checked for horizontal and vertical privilege escalation.</p></div></div>
-      <div class="feature reveal"><div class="ic mono">05</div><div><h3>Input handling</h3><p>Injection, deserialization and traversal surfaces reviewed across request paths that accept user input.</p></div></div>
-      <div class="feature reveal"><div class="ic mono">06</div><div><h3>Output encoding</h3><p>Cross-site scripting and content-injection vectors checked, with a Content Security Policy in place.</p></div></div>
-      <div class="feature reveal"><div class="ic mono">07</div><div><h3>Data at rest</h3><p>Encryption coverage confirmed across primary stores, replicas, backups and snapshots — no unencrypted copies.</p></div></div>
-      <div class="feature reveal"><div class="ic mono">08</div><div><h3>Secrets management</h3><p>Repositories, images and configuration checked for committed credentials, tokens and private keys.</p></div></div>
-      <div class="feature reveal"><div class="ic mono">09</div><div><h3>Dependencies</h3><p>Dependency tree reviewed against known-vulnerability databases; automated scanning is on our near-term roadmap.</p></div></div>
-      <div class="feature reveal"><div class="ic mono">10</div><div><h3>Logging &amp; audit trail</h3><p>Security-relevant events captured and written to a tamper-evident, append-only log.</p></div></div>
-      <div class="feature reveal"><div class="ic mono">11</div><div><h3>Backup &amp; recovery</h3><p>Backup coverage confirmed across primary data stores as part of our review process.</p></div></div>
-      <div class="feature reveal"><div class="ic mono">12</div><div><h3>Third-party surface</h3><p>Every sub-processor and integration reviewed for the data it receives and the access it holds.</p></div></div>
-      <div class="feature reveal"><div class="ic mono">13</div><div><h3>Configuration drift</h3><p>Running production checked against declared infrastructure state as part of our review process.</p></div></div>
+      <div class="feature"><div class="ic mono">01</div><div><h3>Network perimeter</h3><p>Edge firewall rules, DDoS mitigation and rate limiting reviewed against the current threat profile.</p></div></div>
+      <div class="feature"><div class="ic mono">02</div><div><h3>Transport security</h3><p>TLS configuration, cipher suites, certificate validity and HSTS enforcement verified end to end.</p></div></div>
+      <div class="feature"><div class="ic mono">03</div><div><h3>Authentication</h3><p>Credential handling, MFA enforcement, session lifetime and lockout behaviour reviewed for bypass risk.</p></div></div>
+      <div class="feature"><div class="ic mono">04</div><div><h3>Authorization</h3><p>Role boundaries and object-level permissions checked for horizontal and vertical privilege escalation.</p></div></div>
+      <div class="feature"><div class="ic mono">05</div><div><h3>Input handling</h3><p>Injection, deserialization and traversal surfaces reviewed across request paths that accept user input.</p></div></div>
+      <div class="feature"><div class="ic mono">06</div><div><h3>Output encoding</h3><p>Cross-site scripting and content-injection vectors checked, with a Content Security Policy in place.</p></div></div>
+      <div class="feature"><div class="ic mono">07</div><div><h3>Data at rest</h3><p>Encryption coverage confirmed across primary stores, replicas, backups and snapshots, no unencrypted copies.</p></div></div>
+      <div class="feature"><div class="ic mono">08</div><div><h3>Secrets management</h3><p>Repositories, images and configuration checked for committed credentials, tokens and private keys.</p></div></div>
+      <div class="feature"><div class="ic mono">09</div><div><h3>Dependencies</h3><p>Dependency tree reviewed against known-vulnerability databases; automated scanning is on our near-term roadmap.</p></div></div>
+      <div class="feature"><div class="ic mono">10</div><div><h3>Logging &amp; audit trail</h3><p>Security-relevant events captured and written to a tamper-evident, append-only log.</p></div></div>
+      <div class="feature"><div class="ic mono">11</div><div><h3>Backup &amp; recovery</h3><p>Backup coverage confirmed across primary data stores as part of our review process.</p></div></div>
+      <div class="feature"><div class="ic mono">12</div><div><h3>Third-party surface</h3><p>Every sub-processor and integration reviewed for the data it receives and the access it holds.</p></div></div>
+      <div class="feature"><div class="ic mono">13</div><div><h3>Configuration drift</h3><p>Running production checked against declared infrastructure state as part of our review process.</p></div></div>
     </div>
   </div></section>
 
   <!-- PENETRATION TESTING -->
   <section><div class="wrap">
-    <div class="sec-head"><span class="eyebrow">03 · Penetration testing</span><h2>Not yet on the calendar — here's where we actually are.</h2>
-    <p class="lede">We haven't commissioned an independent penetration test yet. Rather than let this page get ahead of the actual program, here's what's actually in place today and what's committed next.</p></div>
+    <div class="sec-head"><h2>Not yet on the calendar, here’s where we actually are.</h2>
+    <p class="lede">We haven’t commissioned an independent penetration test yet. Rather than let this page get ahead of the actual program, here’s what’s actually in place today and what’s committed next.</p></div>
     <div class="grid g2">
-      <div class="card reveal">
-        <span class="kicker">Planned</span>
-        <h3 style="margin-top:.4rem">Independent third-party test — not yet run</h3>
-        <p>We have not yet commissioned an independent penetration test. As Grandeza takes on more client data, a full-scope test by an independent security firm is a committed near-term milestone — not a completed one. We'll update this page the day it happens.</p>
+      <div class="card">
+        <h3 style="margin-top:.4rem">Planned: Independent third-party test, not yet run</h3>
+        <p>We have not yet commissioned an independent penetration test. As Grandeza takes on more client data, a full-scope test by an independent security firm is a committed near-term milestone, not a completed one. We’ll update this page the day it happens.</p>
       </div>
-      <div class="card reveal">
-        <span class="kicker">Today</span>
-        <h3 style="margin-top:.4rem">Manual review before material changes</h3>
-        <p>Until a formal testing program is in place, material changes to authentication, data storage or the intake pipeline get a manual security review by the team before shipping — not an independent retest, but not nothing either.</p>
+      <div class="card">
+        <h3 style="margin-top:.4rem">Today: Manual review before material changes</h3>
+        <p>Until a formal testing program is in place, material changes to authentication, data storage or the intake pipeline get a manual security review by the team before shipping, not an independent retest, but not nothing either.</p>
       </div>
-      <div class="card reveal">
-        <span class="kicker">Building now</span>
-        <h3 style="margin-top:.4rem">Automated scanning — on the roadmap</h3>
-        <p>Automated dependency and secret scanning is on our near-term roadmap, tied to the CI gate we're actively building. Today, dependency updates and code changes are reviewed manually before merge.</p>
+      <div class="card">
+        <h3 style="margin-top:.4rem">Building now: Automated scanning, on the roadmap</h3>
+        <p>Automated dependency and secret scanning is on our near-term roadmap, tied to the CI gate we’re actively building. Today, dependency updates and code changes are reviewed manually before merge.</p>
       </div>
-      <div class="card reveal">
-        <span class="kicker">Our target</span>
-        <h3 style="margin-top:.4rem">Remediation windows — not yet formally tracked</h3>
-        <p>We don't yet have automatically enforced remediation SLAs. Our working target, once formal vulnerability tracking is in place: critical findings within 7 days, high within 30, medium within 90. Today, findings are fixed as they're found rather than tracked against a formal clock.</p>
+      <div class="card">
+        <h3 style="margin-top:.4rem">Our target: Remediation windows, not yet formally tracked</h3>
+        <p>We don’t yet have automatically enforced remediation SLAs. Our working target, once formal vulnerability tracking is in place: critical findings within 7 days, high within 30, medium within 90. Today, findings are fixed as they’re found rather than tracked against a formal clock.</p>
       </div>
     </div>
     <p class="disclaimer" style="margin-top:1.4rem">Clients under an active engagement can request our current security roadmap and target dates under NDA.</p>
@@ -138,43 +130,42 @@
 
   <!-- INCIDENT RESPONSE -->
   <section style="background:var(--surface)"><div class="wrap">
-    <div class="sec-head"><span class="eyebrow">04 · Incident response</span><h2>We're formalizing a written incident response plan.</h2>
-    <p class="lede">A documented, rehearsed plan is the goal — we're not there yet. Here are the principles we commit to following if something goes wrong today, while we finish writing the formal version.</p></div>
+    <div class="sec-head"><h2>We’re formalizing a written incident response plan.</h2>
+    <p class="lede">A documented, rehearsed plan is the goal, we’re not there yet. Here are the principles we commit to following if something goes wrong today, while we finish writing the formal version.</p></div>
     <div class="grid g3">
-      <div class="card reveal"><span class="kicker">Step 01</span><h3 style="margin-top:.4rem">Detect &amp; declare</h3><p>Anyone on the team can and will raise a suspected incident immediately; nobody has to seek permission first.</p></div>
-      <div class="card reveal"><span class="kicker">Step 02</span><h3 style="margin-top:.4rem">Contain</h3><p>Containment takes priority over root cause. Credentials get rotated, affected access revoked, and the blast radius bounded before investigation continues.</p></div>
-      <div class="card reveal"><span class="kicker">Step 03</span><h3 style="margin-top:.4rem">Assess &amp; notify</h3><p>Scope and data exposure get established. Affected clients are notified without undue delay, with regulatory notification timelines treated as a ceiling, not a target.</p></div>
-      <div class="card reveal"><span class="kicker">Step 04</span><h3 style="margin-top:.4rem">Eradicate &amp; recover</h3><p>Root cause gets removed and service restored from a known-good state, with integrity verified before traffic returns.</p></div>
-      <div class="card reveal"><span class="kicker">Step 05</span><h3 style="margin-top:.4rem">Post-incident review</h3><p>A blameless review follows, producing corrective actions with named owners and due dates.</p></div>
-      <div class="card reveal"><span class="kicker">Not started yet</span><h3 style="margin-top:.4rem">Tabletop exercise</h3><p>Once the written plan exists, we'll rehearse it on a recurring basis and track gaps like production findings. That rehearsal hasn't started yet.</p></div>
+      <div class="card"><h3 style="margin-top:.4rem">Step 01: Detect &amp; declare</h3><p>Anyone on the team can and will raise a suspected incident immediately; nobody has to seek permission first.</p></div>
+      <div class="card"><h3 style="margin-top:.4rem">Step 02: Contain</h3><p>Containment takes priority over root cause. Credentials get rotated, affected access revoked, and the blast radius bounded before investigation continues.</p></div>
+      <div class="card"><h3 style="margin-top:.4rem">Step 03: Assess &amp; notify</h3><p>Scope and data exposure get established. Affected clients are notified without undue delay, with regulatory notification timelines treated as a ceiling, not a target.</p></div>
+      <div class="card"><h3 style="margin-top:.4rem">Step 04: Eradicate &amp; recover</h3><p>Root cause gets removed and service restored from a known-good state, with integrity verified before traffic returns.</p></div>
+      <div class="card"><h3 style="margin-top:.4rem">Step 05: Post-incident review</h3><p>A blameless review follows, producing corrective actions with named owners and due dates.</p></div>
+      <div class="card"><h3 style="margin-top:.4rem">Not started yet: Tabletop exercise</h3><p>Once the written plan exists, we’ll rehearse it on a recurring basis and track gaps like production findings. That rehearsal hasn’t started yet.</p></div>
     </div>
   </div></section>
 
   <!-- VULNERABILITY DISCLOSURE -->
   <section><div class="wrap">
-    <div class="sec-head"><span class="eyebrow">05 · Coordinated disclosure</span><h2>Found something? Tell us.</h2>
+    <div class="sec-head"><h2>Found something? Tell us.</h2>
     <p class="lede">We would rather hear it from you than from a claimant. If you believe you have found a vulnerability in a Grandeza system, report it and we will work it with you.</p></div>
 
-    <div class="card reveal" style="display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap">
+    <div class="card" style="display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap">
       <div style="flex:1;min-width:260px">
-        <span class="kicker">Report to</span>
-        <h3 style="margin-top:.3rem;font-size:1.4rem"><a href="mailto:security@grandeza.io">security@grandeza.io</a></h3>
+        <h3 style="margin-top:.3rem;font-size:1.4rem">Report to: <a href="mailto:security@grandeza.io">security@grandeza.io</a></h3>
         <p style="margin-top:.5rem">Use this address for security reports only. For privacy requests use <a href="mailto:privacy@grandeza.io">privacy@grandeza.io</a>; for anything else, <a href="mailto:hello@grandeza.io">hello@grandeza.io</a>.</p>
       </div>
-      <a class="btn btn-primary" href="mailto:security@grandeza.io?subject=Vulnerability%20report">Report a vulnerability <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-primary" href="mailto:security@grandeza.io?subject=Vulnerability%20report">Report a vulnerability</a>
     </div>
 
     <div class="grid g2" style="margin-top:1rem">
-      <div class="card reveal">
+      <div class="card">
         <h3>What to include</h3>
         <ul style="margin-top:.6rem">
-          <li>The affected asset — domain, endpoint or feature.</li>
+          <li>The affected asset, domain, endpoint or feature.</li>
           <li>Clear reproduction steps, and a proof of concept if you have one.</li>
           <li>The impact you believe it has, and any prerequisites an attacker would need.</li>
           <li>How you would like to be credited, if the finding is confirmed.</li>
         </ul>
       </div>
-      <div class="card reveal">
+      <div class="card">
         <h3>What we commit to</h3>
         <ul style="margin-top:.6rem">
           <li><strong>Acknowledgement within 1 business day</strong> that a human has your report.</li>
@@ -185,12 +176,12 @@
       </div>
     </div>
 
-    <div class="card reveal" style="margin-top:1rem">
+    <div class="card" style="margin-top:1rem">
       <h3>Safe harbour &amp; ground rules</h3>
       <p>We will not pursue legal action against researchers who act in good faith and stay inside these boundaries. Testing that breaks them falls outside safe harbour.</p>
       <ul style="margin-top:.6rem">
         <li><strong>Do not access, modify or exfiltrate data</strong> that is not yours. If you encounter client data, stop and tell us immediately.</li>
-        <li><strong>Do not degrade service</strong> — no denial-of-service, no load or stress testing, no automated scanning that generates disruptive volume.</li>
+        <li><strong>Do not degrade service</strong>: no denial-of-service, no load or stress testing, no automated scanning that generates disruptive volume.</li>
         <li><strong>Do not use social engineering</strong>, physical intrusion, or attacks against our staff, vendors or offices.</li>
         <li><strong>Give us reasonable time to fix</strong> before any public disclosure, and coordinate the timing with us.</li>
         <li><strong>Stay within our own systems.</strong> Third-party services we use are out of scope; report those to their owners.</li>
@@ -201,11 +192,11 @@
 
   <!-- CTA -->
   <section><div class="wrap">
-    <div class="cta-band cta-pad reveal">
-      <span class="eyebrow" style="color:var(--brass-bright);justify-content:center">Free · 3 minutes · No obligation</span>
+    <div class="cta-band cta-pad">
       <h2>Want this standard applied to your intake?</h2>
-      <p class="sub">The free scan grades your live SMS, call and web intake across all 18 controls and returns one score — plus your top three exposures, ranked by cost.</p>
-      <a class="btn btn-primary btn-lg" href="/scan">Get your Grandeza Score <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="sub">The free scan grades your live SMS, call and web intake across all 18 controls and returns one score, plus your top three exposures, ranked by cost.</p>
+      <a class="btn btn-primary btn-lg" href="/scan">Get your Grandeza Score</a>
+      <p class="cta-micro">Free, three minutes, and no obligation.</p>
     </div>
   </div></section>
 </main>
@@ -213,13 +204,13 @@
 <footer class="site-footer"><div class="wrap">
   <div class="foot-grid">
     <div class="foot-brand"><a class="brand" href="/"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><path fill="url(#sg)" d="M20 1.5l4.6 3.3 5.6-.5 2.1 5.2 4.6 3.3-1.6 5.4 1.6 5.4-4.6 3.3-2.1 5.2-5.6-.5L20 38.5l-4.6-3.3-5.6.5-2.1-5.2-4.6-3.3L4.7 21.7 3.1 16.3l4.6-3.3 2.1-5.2 5.6.5z"/><path fill="none" stroke="#20180a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M13.5 20.2l4.4 4.3 8.6-9"/></svg>Grandeza</a><p>Compliance-first hardening for the AI, SMS and voice intake HVAC &amp; plumbing shops run every day.</p></div>
-    <div class="foot-col"><h4>Product</h4><ul><li><a href="/product/hardening">Hardening</a></li><li><a href="/product/protected-intake">Protected Intake</a></li><li><a href="/product/guardian">Guardian</a></li><li><a href="/pricing">Pricing</a></li></ul></div>
-    <div class="foot-col"><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/scan">Free scan</a></li><li><a href="/security">Security</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
-    <div class="foot-col"><h4>Guides</h4><ul><li><a href="/tcpa-compliance-hvac-plumbing">TCPA for HVAC &amp; plumbing</a></li><li><a href="/scan">Free Grandeza Score</a></li></ul></div>
+    <div class="foot-col"><h3>Product</h3><ul><li><a href="/product/hardening">Hardening</a></li><li><a href="/product/protected-intake">Protected Intake</a></li><li><a href="/product/guardian">Guardian</a></li><li><a href="/pricing">Pricing</a></li></ul></div>
+    <div class="foot-col"><h3>Company</h3><ul><li><a href="/about">About</a></li><li><a href="/scan">Free scan</a></li><li><a href="/security">Security</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
+    <div class="foot-col"><h3>Guides</h3><ul><li><a href="/tcpa-compliance-hvac-plumbing">TCPA guide</a></li><li><a href="/scan">Free scan</a></li></ul></div>
   </div>
-  <div class="foot-bottom"><span class="mono">© <span id="year">2026</span> Grandeza.io — Compliance engineering, not legal advice.</span><span class="mono"><a href="#" data-gz-cookie-settings>Cookie settings</a></span></div>
+  <div class="foot-bottom"><span class="mono">© <span id="year">2027</span> Grandeza.io. Compliance engineering, not legal advice.</span><span class="mono"><a href="#" data-gz-cookie-settings>Cookie settings</a></span></div>
 </div></footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=20270103" defer></script>
 <script src="/assets/consent.js?v=20270103" defer></script>
 <script src="/assets/maya.js?v=20270103" defer></script>
 </body>

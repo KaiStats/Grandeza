@@ -86,7 +86,7 @@
   var CSS = [
     ".gz-maya-fab{position:fixed;right:1.25rem;bottom:1.25rem;z-index:9990;display:flex;align-items:center;gap:.6rem;",
       "font-family:var(--font-body,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif);",
-      "font-size:.9rem;font-weight:600;padding:.7rem 1.05rem .7rem .8rem;border:1px solid rgba(198,161,91,.35);",
+      "font-size:.9rem;font-weight:600;min-height:48px;max-height:52px;padding:.6rem 1.05rem .6rem .8rem;border:1px solid rgba(198,161,91,.35);",
       "border-radius:999px;cursor:pointer;color:#e9efec;background:#0b1517;",
       "box-shadow:0 2px 8px rgba(0,0,0,.24),0 18px 40px -18px rgba(0,0,0,.55);transition:transform .18s var(--ease,cubic-bezier(.22,.61,.36,1)),border-color .18s,box-shadow .18s}",
     ".gz-maya-fab:hover{border-color:#c6a15b;transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.28),0 24px 52px -18px rgba(0,0,0,.62)}",
