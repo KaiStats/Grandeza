@@ -90,7 +90,12 @@
       "border-radius:999px;cursor:pointer;color:#e9efec;background:#0b1517;",
       "box-shadow:0 2px 8px rgba(0,0,0,.24),0 18px 40px -18px rgba(0,0,0,.55);transition:transform .18s var(--ease,cubic-bezier(.22,.61,.36,1)),border-color .18s,box-shadow .18s}",
     ".gz-maya-fab:hover{border-color:#c6a15b;transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.28),0 24px 52px -18px rgba(0,0,0,.62)}",
-    ".gz-maya-fab:focus-visible{outline:2px solid #c6a15b;outline-offset:3px}",
+        /* A two-tone ring. The launcher is fixed, so it floats over whatever band the
+       visitor has scrolled to: gold measured ~2:1 on light paper and passed only
+       because every page happened to end its tab order on a dark band. The light
+       ring hugs the dark pill and reads on night; the dark outline sits outside it
+       and reads on paper. One of the two always contrasts. */
+    ".gz-maya-fab:focus-visible{outline:3px solid #0c1618;outline-offset:3px;box-shadow:0 0 0 3px #eef4f9,0 2px 8px rgba(0,0,0,.24),0 18px 40px -18px rgba(0,0,0,.55)}",
     ".gz-maya-fab[hidden]{display:none}",
     ".gz-maya-av{width:30px;height:30px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;",
       "background:#22305a url(/img/maya-face-128.webp) center/cover}",
@@ -112,7 +117,7 @@
     ".gz-maya-head p{margin:.1rem 0 0;font-size:.72rem;color:#9fb3ad;line-height:1.3}",
     ".gz-maya-x{margin-left:auto;background:none;border:0;color:#9fb3ad;cursor:pointer;padding:.35rem;border-radius:7px;display:grid;place-items:center}",
     ".gz-maya-x:hover{color:#e9efec;background:rgba(255,255,255,.08)}",
-    ".gz-maya-x:focus-visible{outline:2px solid #c6a15b;outline-offset:2px}",
+    ".gz-maya-x:focus-visible{outline:3px solid #0c1618;outline-offset:2px}",
 
     // scroll-behavior stays AUTO: a smooth animation is restarted by every
     // streamed token, so it never converges and the log sticks mid-scroll.
