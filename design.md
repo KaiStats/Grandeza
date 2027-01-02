@@ -70,6 +70,30 @@ Never `#fff` or `#000`. The Floor rejects pure absolutes: tint toward the anchor
 `--line`, `--line-strong`, `--accent`. Keep every one of those names declared. They may alias
 the Hallmark tokens; they may not disappear.
 
+## Scope: documents against app screens
+
+The ledger is for records. `/scan/start` is not a record — it is a console you work
+through one question at a time — so its question panel stays a filled card with a radius,
+and the hairline-ledger `.card` does not apply to it. That is deliberate, not drift. The
+test: if a visitor reads it, it is a record and takes the ledger; if a visitor operates it,
+it is an app screen and takes a panel.
+
+## Two exceptions worth knowing
+
+- `/scan/start` **inlines** the token values instead of importing `tokens.css` and
+  `base.css`, against the per-page recipe below. It is also built into a standalone
+  shareable artifact, where an absolute `@import` arrives as a 404 and an unstyled page.
+  The consequence is real: that page does not follow a change to `tokens.css`, so any
+  token edit has to be mirrored there by hand.
+- Analytics is consent-gated on every page, without exception. `/scan` and `/scan/start`
+  carried their own ungated `gtag('config', ...)` in the head and fired a Google page_view
+  before any consent; they now load `/assets/consent.js` like the other seventeen pages.
+  `consent.js` defines `window.gtag` as a safe dataLayer shim and `window.gzTrack`, which
+  queues events fired before consent and replays them after, so the scan's own event calls
+  never throw while analytics is off. **Nothing that tracks may load before the visitor
+  accepts.** `ANALYTICS.ga4Id` in `consent.js` is currently empty, which means Google is
+  off site-wide even after consent; setting it to `G-F4KBCCR6WT` turns it on, gated.
+
 ## Standing waivers
 
 - `7a` on `.chat` and Maya's panel: she is a lit screen in a dark room, and `maya.js` paints

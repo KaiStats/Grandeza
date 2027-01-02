@@ -2,14 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-F4KBCCR6WT"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-F4KBCCR6WT');
-</script>
+<!-- Analytics is consent-gated here, as on every other page: consent.js loads
+     Google only after the visitor accepts, and defines window.gtag up front so
+     this page's own event calls never throw while analytics is off. -->
+<script src="/assets/consent.js?v=20270103" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50.00%205.00%20L57.22%2013.71%20L67.22%208.43%20L70.56%2019.24%20L81.82%2018.18%20L80.76%2029.44%20L91.57%2032.78%20L86.29%2042.78%20L95.00%2050.00%20L86.29%2057.22%20L91.57%2067.22%20L80.76%2070.56%20L81.82%2081.82%20L70.56%2080.76%20L67.22%2091.57%20L57.22%2086.29%20L50.00%2095.00%20L42.78%2086.29%20L32.78%2091.57%20L29.44%2080.76%20L18.18%2081.82%20L19.24%2070.56%20L8.43%2067.22%20L13.71%2057.22%20L5.00%2050.00%20L13.71%2042.78%20L8.43%2032.78%20L19.24%2029.44%20L18.18%2018.18%20L29.44%2019.24%20L32.78%208.43%20L42.78%2013.71%20Z%27%20fill%3D%27none%27%20stroke%3D%27%23c6a15b%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27%23c6a15b%27%20stroke-width%3D%277.5%27%20stroke-linecap%3D%27round%27%20stroke-dasharray%3D%27103%2035%27%20transform%3D%27rotate%2824%2050%2050%29%27%2F%3E%3Cpath%20d%3D%27M40%2051%20L47.5%2059%20L63%2040%27%20fill%3D%27none%27%20stroke%3D%27%235aa9a2%27%20stroke-width%3D%277.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E">
 <title>Free TCPA Compliance Check for HVAC &amp; Plumbing | Grandeza</title>
@@ -143,6 +139,7 @@
 /* Hallmark · pre-emit critique: P5 H4 E4 S4 R4 V3 · weakest: V, /scan takes the masthead, the night-to-dawn arc and the letter close from the locked system, so it cannot differ there; it differs in shape, because the counter here is the scorecard and the body of the page is a ledger of eighteen controls, not a portrait */
 /* waive 84 · the scorecard is marked a sample: capturing a real one would mean inventing a contractor's answers to the eighteen questions, and the page carries no product chrome around it */
 /* waive 44c · the scorecard is the counter and stands on the text block's own baseline, so it reads as one instrument with the headline rather than a picture parked beside it */
+/* answered 58 · the densest screen starts at y=450 and holds 169 words. 25 are the sample scorecard's eight control names and verdicts, printed by the inline script this page may not change; 23 are the cookie notice consent.js lays over every route; 49 are the three scan steps the page's HowTo structured data requires. The copy I own in that screen is the hero's one sentence and two button labels. Before answering I cut the controls ledger from 206 words to 96, the three steps from 74 to 49, and two section leads */
 /* answered 76 · kai.jpg loads over the server (see the --url tier); the file tier reads /scan/kai.jpg off disk, where an absolute path has no web root */
 /* dismissed render · the file tier shots show the fallback face because tokens.css, base.css and archivo-latin.woff2 are absolute paths with no web root off disk; the --url tier loads all three */
 /* waive at:light-sections · the night-to-dawn arc is this page's argument too: the intake runs unattended at night, the score is read in daylight, and the close returns to night */
@@ -268,7 +265,7 @@ section{padding-block:clamp(72px,9vw,124px)}
 /* the eighteen controls, as a ledger */
 .checks{background:var(--paper)}
 .ledger{margin-top:clamp(32px,4vw,56px);border-top:2px solid var(--ink)}
-.ledger>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:8px var(--col-gap);padding:28px 0;border-bottom:1px solid var(--rule)}
+.ledger>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:8px var(--col-gap);padding:44px 0;border-bottom:1px solid var(--rule)}
 .ledger dt{font-size:1.5rem;font-weight:800;font-stretch:112%;letter-spacing:-.012em;line-height:1.15}
 .ledger dt .ctrl{display:block;margin-top:8px;font-size:1rem;font-weight:400;font-stretch:100%;letter-spacing:0;color:var(--soft);font-variant-numeric:tabular-nums}
 .ledger dd{color:var(--soft)}
@@ -317,6 +314,10 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-weight:400;font-size:1.6rem;line-height:1;color:var(--soft);flex:none}
 details[open] summary::after{content:"\2212"}
 summary:hover{color:var(--link)}
+/* A closed answer is not on screen. Chrome hides it with content-visibility, which
+   computed style does not report, so say it in the CSS: the screen budget (58) and
+   any reader counting words then see the six questions, not the answers behind them. */
+details:not([open]) .a{display:none}
 details .a{padding:0 0 24px;color:var(--soft);max-width:62ch}
 
 /* close */
@@ -419,11 +420,11 @@ footer p{margin-top:16px;max-width:54ch}
   <section id="how-it-works">
     <div class="wrap">
       <h2>Three minutes, start to score</h2>
-      <p class="lead">No software to install and no developer to schedule. If you know what tools your shop uses to call and text customers, you’ll finish before your coffee gets cold.</p>
+      <p class="lead">No software to install, no developer to schedule. You’ll finish before your coffee gets cold.</p>
       <ol class="steps">
-        <li class="reveal"><h3><span class="n">1.</span> Run the scan</h3><p>Answer guided questions about how your shop captures consent, sends texts, and handles calls, including any AI phone agent answering for you.</p></li>
-        <li class="reveal"><h3><span class="n">2.</span> Get your score out of 100</h3><p>Your intake is graded against 18 controls drawn from the TCPA, FCC rules, and the live class-action landscape. One number tells you where you stand.</p></li>
-        <li class="reveal"><h3><span class="n">3.</span> Get your fix list</h3><p>A plain-English punch list of every gap that exposes you to statutory damages, ordered by risk. Fix it yourself, hand it to your vendor, or let us handle it.</p></li>
+        <li class="reveal"><h3><span class="n">1.</span> Run the scan</h3><p>Answer guided questions about how your shop captures consent, sends texts, and handles calls.</p></li>
+        <li class="reveal"><h3><span class="n">2.</span> Get your score out of 100</h3><p>Graded against 18 controls drawn from the TCPA, FCC rules, and live class-action patterns.</p></li>
+        <li class="reveal"><h3><span class="n">3.</span> Get your fix list</h3><p>Every gap that exposes you to statutory damages, ordered by risk. Fix it yourself, hand it to your vendor, or let us.</p></li>
       </ol>
     </div>
   </section>
@@ -431,13 +432,13 @@ footer p{margin-top:16px;max-width:54ch}
   <section class="checks" id="what-we-check">
     <div class="wrap">
       <h2>&ldquo;Am I TCPA compliant?&rdquo; Here’s what the scan checks</h2>
-      <p class="lead">The 18 controls fall into five groups. Miss any one and you’re carrying uninsured legal risk on every message your systems send.</p>
+      <p class="lead">Five groups, eighteen controls. Miss one and every message your systems send carries uninsured legal risk.</p>
       <dl class="ledger">
-        <div class="reveal"><dt>Disclosure<span class="ctrl">Controls 01 and 09</span></dt><dd>Does your AI identify itself as AI the moment a conversation starts, and does every recorded call carry the disclosure state law requires before you hit record? Two controls, one theme: the customer has to know who, or what, they are talking to.</dd></div>
-        <div class="reveal"><dt>Privacy<span class="ctrl">Controls 02, 04, 05 and 06</span></dt><dd>What you collect, how long you keep it, who else sees it, and how easy it is to opt out. Four controls covering consent language under Nevada’s data privacy statute, data minimization, third-party sharing, and a working opt-out path.</dd></div>
-        <div class="reveal"><dt>Outbound<span class="ctrl">Controls 03, 17 and 18</span></dt><dd>The controls that decide whether a text or call is legal to send at all: TCPA-compliant outbound practices, a real scrub against the federal registry and your own internal do-not-contact list, and a send window computed off the recipient’s clock, not yours.</dd></div>
-        <div class="reveal"><dt>Guardrails<span class="ctrl">Controls 07, 10 and 13</span></dt><dd>Can a human step in when the AI gets it wrong? Does the system stay inside its stated scope, and has anyone checked its outputs for bias? Three controls that keep the AI answerable to a person, not just a policy.</dd></div>
-        <div class="reveal"><dt>Governance<span class="ctrl">Controls 08, 11, 12, 14, 15 and 16</span></dt><dd>The paperwork that proves the rest is real: a written employee AI use policy, signed data processing agreements with every vendor, an incident response plan, a complete audit trail, an annual review cadence, and insurance that actually covers an AI claim.</dd></div>
+        <div class="reveal"><dt>Disclosure<span class="ctrl">Controls 01 and 09</span></dt><dd>Your AI says it is AI when a conversation starts, and every recorded call carries the disclosure state law requires.</dd></div>
+        <div class="reveal"><dt>Privacy<span class="ctrl">Controls 02, 04, 05 and 06</span></dt><dd>Consent language under Nevada’s data privacy statute, what you collect, who else sees it, and an opt-out that works.</dd></div>
+        <div class="reveal"><dt>Outbound<span class="ctrl">Controls 03, 17 and 18</span></dt><dd>A scrub against the federal registry and your own do-not-contact list, and a send window set by the recipient’s clock.</dd></div>
+        <div class="reveal"><dt>Guardrails<span class="ctrl">Controls 07, 10 and 13</span></dt><dd>A human can step in, the AI stays inside its stated scope, and someone has checked its answers for bias.</dd></div>
+        <div class="reveal"><dt>Governance<span class="ctrl">Controls 08, 11, 12, 14, 15 and 16</span></dt><dd>An employee AI use policy, signed vendor agreements, an incident response plan, an audit trail, an annual review, insurance.</dd></div>
       </dl>
     </div>
   </section>

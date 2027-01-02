@@ -137,7 +137,8 @@ h4{font-size:1.06rem;font-weight:600;line-height:1.3}
 
 /* the scan's own scale, set in type */
 .scale{border-top:2px solid var(--on-night)}
-.scale h2{font-size:1.18rem;font-weight:600;font-stretch:100%;letter-spacing:0;line-height:1.3;padding:16px 0 4px;color:var(--on-night-3)}
+.scale{margin:0}
+.scale figcaption{font-size:1.18rem;font-weight:600;line-height:1.3;padding:16px 0 4px;color:var(--on-night-3)}
 .scale dl>div{display:grid;grid-template-columns:10ch minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1px solid var(--veil-soft)}
 .scale dt{grid-column:1;grid-row:span 2;font-weight:800;font-stretch:112%;font-size:1.08rem;color:var(--gold)}
 .scale .band{font-weight:600;font-size:1.12rem}
@@ -285,15 +286,15 @@ footer a{color:var(--on-night-3);text-decoration:none}footer a:hover{text-decora
     <div class="wrap">
       <div class="copy">
         <h1>Every text your shop sends is evidence. Make sure it clears you.</h1>
-        <p class="lede">Your reminders, your intake bot, your AI phone agent: every message they send in your name either holds up or it doesn’t. The scan tells you which, in three minutes, and never asks for your code.</p>
+        <p class="lede">Every message your reminders, your intake bot and your AI phone agent send either holds up or it doesn’t. The scan tells you which, in three minutes.</p>
         <div class="acts">
           <a class="btn btn-gold" href="/scan">Get my free score</a>
           <a class="btn btn-line" href="#checks">See what we check</a>
         </div>
         <p class="ai">Grandeza is compliance engineering, not a law firm, and nothing here is legal advice.</p>
       </div>
-      <div class="scale">
-        <h2>One number, and the name it earns</h2>
+      <figure class="scale">
+        <figcaption>One number, and the name it earns</figcaption>
         <dl>
           <div><dt class="tnum">0 to 25</dt><dd class="band">Critical</dd><dd>Actively exposed on more than one heavy control.</dd></div>
           <div><dt class="tnum">26 to 50</dt><dd class="band">Exposed</dd><dd>Real liability is live on the messages going out now.</dd></div>
@@ -301,7 +302,7 @@ footer a{color:var(--on-night-3);text-decoration:none}footer a:hover{text-decora
           <div><dt class="tnum">76 to 90</dt><dd class="band">Defensible</dd><dd>You would survive scrutiny with only minor fixes.</dd></div>
           <div><dt class="tnum">91 to 100</dt><dd class="band">Protected</dd><dd>The full evidence layer is in place.</dd></div>
         </dl>
-      </div>
+      </figure>
     </div>
   </div>
 
@@ -313,9 +314,9 @@ footer a{color:var(--on-night-3);text-decoration:none}footer a:hover{text-decora
         <p class="src">Statutory damages under the TCPA, counted per message, with no ceiling on the total.</p>
       </div>
       <ul>
-        <li><b>Intent is not a defence.</b> The statute counts the messages, not what you meant by them, so an appointment reminder sent to a number that never agreed is as countable as a sales blast.</li>
-        <li><b>You do not get a warning.</b> The first notice most shops get is a demand letter, and by then the only evidence that helps is evidence you already had.</li>
-        <li><b>An AI agent raises the stakes.</b> Under the TCPA a voice agent is an artificial voice. Without the right consent and disclosure, every call it places counts.</li>
+        <li><b>Intent is not a defence.</b> The statute counts messages, so a reminder sent to a number that never agreed counts like a sales blast.</li>
+        <li><b>You do not get a warning.</b> The first notice is usually a demand letter, and by then the only evidence that helps is the evidence you already had.</li>
+        <li><b>An AI agent raises the stakes.</b> Under the TCPA a voice agent is an artificial voice, and every call it places counts.</li>
       </ul>
     </div>
   </section>
@@ -323,27 +324,27 @@ footer a{color:var(--on-night-3);text-decoration:none}footer a:hover{text-decora
   <section class="checks" id="checks">
     <div class="wrap">
       <h2>What the scan actually checks</h2>
-      <p class="lead">Eighteen controls, drawn from the TCPA, the FCC rules and the class actions being filed now. They sort into five groups, and a miss in any one of them rides on every message your systems send.</p>
+      <p class="lead">Eighteen controls, in the five groups the scan sorts them into. A miss in any one rides on every message your systems send.</p>
       <ol class="table">
         <li>
           <p class="no">Controls 01 and 09</p>
-          <div><h3>Disclosure</h3><p>Does your AI say it is an AI the moment a conversation starts, and does every recorded call carry the disclosure your state asks for before you hit record? The customer has to know who, or what, they are talking to.</p></div>
+          <div><h3>Disclosure</h3><p>Your AI says it is an AI as the conversation opens, and every recorded call carries the disclosure your state asks for.</p></div>
         </li>
         <li>
           <p class="no">Controls 02, 04 to 06</p>
-          <div><h3>Privacy</h3><p>What you collect, how long you keep it, who else sees it, and how easily someone gets out: consent language under Nevada’s data privacy statute, data minimisation, third-party sharing, and an opt-out path that works.</p></div>
+          <div><h3>Privacy</h3><p>Consent language under Nevada’s statute, what you collect, how long you keep it, who else sees it, and an opt-out that works.</p></div>
         </li>
         <li>
           <p class="no">Controls 03, 17 and 18</p>
-          <div><h3>Outbound</h3><p>The controls that decide whether a text or a call is legal to send at all: compliant outbound practice, a real scrub against the federal registry and your own do-not-contact list, and a send window set by the customer’s clock rather than yours.</p></div>
+          <div><h3>Outbound</h3><p>Compliant outbound practice, a real scrub against the federal registry and your own list, and a send window set by the customer’s clock.</p></div>
         </li>
         <li>
           <p class="no">Controls 07, 10 and 13</p>
-          <div><h3>Guardrails</h3><p>Can a person step in when the AI gets it wrong? Does it stay inside the scope you gave it, and has anyone checked its answers for bias? Three controls that keep it answerable to a human, not only to a policy.</p></div>
+          <div><h3>Guardrails</h3><p>A person can step in, the AI stays inside the scope you gave it, and someone has checked its answers for bias.</p></div>
         </li>
         <li>
           <p class="no">Controls 08, 11, 12, 14 to 16</p>
-          <div><h3>Governance</h3><p>The paperwork that proves the rest is real: a written policy for staff use of AI, signed agreements with every vendor, an incident response plan, a complete audit trail, an annual review, and insurance that covers an AI claim.</p></div>
+          <div><h3>Governance</h3><p>A written policy for staff use of AI, signed vendor agreements, an incident plan, the audit trail, an annual review, and insurance that covers an AI claim.</p></div>
         </li>
       </ol>
       <div class="acts"><a class="btn btn-ink" href="/scan">Score my intake</a></div>
@@ -355,7 +356,7 @@ footer a{color:var(--on-night-3);text-decoration:none}footer a:hover{text-decora
       <div>
         <h2>The old way was voicemail, missed calls, and calling people back tomorrow.</h2>
         <p class="lede">The new way is a front desk that never sleeps.</p>
-        <p class="say">Maya is Grandeza’s AI front desk. She answers on your website day and night, in English and Spanish, books the openings you really have, and brings you only what needs you. She says she is an AI, because the first control on the scan says she has to.</p>
+        <p class="say">Maya is Grandeza’s AI front desk: she answers day and night, in English and Spanish, books the openings you have, and brings you only what needs you. She says she is an AI, because control 01 says she has to.</p>
         <p class="price">$49.99 a month</p>
         <div class="acts"><button class="btn btn-gold" type="button" data-maya-open="I run an HVAC and plumbing shop. What would you do for me?">Talk to Maya</button></div>
         <img src="/img/maya-760.webp" width="760" height="760" alt="Maya, the AI front desk, at her desk at night" decoding="async">
@@ -387,9 +388,9 @@ footer a{color:var(--on-night-3);text-decoration:none}footer a:hover{text-decora
       </div>
       <div>
         <ol class="steps">
-          <li><p class="n tnum">1</p><h3>Scan and score</h3><p>A guided walkthrough grades all 18 controls pass, partial or fail, and returns one number from 0 to 100 with your top three exposures ranked by what they would cost.</p></li>
+          <li><p class="n tnum">1</p><h3>Scan and score</h3><p>A guided walkthrough grades all 18 controls pass, partial or fail, and returns one number with your top three exposures.</p></li>
           <li><p class="n tnum">2</p><h3>Harden the gaps</h3><p>We put signed consent, an audit trail nobody can quietly edit, rate limits and do-not-call screening onto the stack you already run.</p></li>
-          <li><p class="n tnum">3</p><h3>Prove it</h3><p>You get a printable compliance binder: the document your carrier and your attorney ask for, and the one you cannot assemble after a letter arrives.</p></li>
+          <li><p class="n tnum">3</p><h3>Prove it</h3><p>A printable compliance binder: the document your carrier and your attorney ask for, and the one you cannot assemble after a letter arrives.</p></li>
           <li><p class="n tnum">4</p><h3>Stay protected</h3><p>Guardian watches every send and flags a breach before it becomes a claim, from $149 a month.</p></li>
         </ol>
         <div class="promise">
@@ -429,11 +430,11 @@ footer a{color:var(--on-night-3);text-decoration:none}footer a:hover{text-decora
         <p class="lead">The ones that come up on the phone, answered the way we answer them there.</p>
       </div>
       <div class="qs">
-        <details open><summary>Do you replace my chatbot or phone system?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">No. Hardening works with what you already run: Twilio, your CRM, your existing intake bot. We put the compliance layer around it. If you would rather hand the whole intake over, Protected Intake is the turnkey option, but most shops start by hardening.</div></details>
-        <details><summary>How much of my team’s time does this take?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">The scan is one short sitting with whoever knows your workflow. The hardening needs a few brief check-ins after that; we do the engineering. No code freeze, and no downtime for your dispatchers.</div></details>
-        <details><summary>Is Grandeza a law firm?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">No. Grandeza is compliance engineering. We build the controls, the audit trail and the documentation that show you did the work. We don’t give legal advice, and nothing here is a substitute for your attorney. Plenty of clients hand our binder straight to theirs.</div></details>
-        <details><summary>What does it actually cost?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">The scan costs nothing. Hardening is a one-time fixed scope, plus Guardian monitoring from $149 a month. Shops that want us to run intake end to end take Protected Intake, which includes the agent and the monitoring. Your scan comes with the quote, so there are no hourly surprises.</div></details>
-        <details><summary>We’ve never had a complaint. Why now?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">TCPA claims come from professional plaintiffs who look for automated messaging, and they don’t call first. The whole point of the binder is that it exists before the demand letter does. Documenting compliance afterwards is worth a great deal less than documenting it in advance.</div></details>
+        <details open><summary>Do you replace my chatbot or phone system?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">No. We put the compliance layer around what you already run: Twilio, your CRM, your intake bot. If you would rather hand the whole intake over, Protected Intake does that instead.</div></details>
+        <details><summary>How much of my team’s time does this take?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">One short sitting with whoever knows your workflow, then a few brief check-ins while we do the engineering. No code freeze, no downtime.</div></details>
+        <details><summary>Is Grandeza a law firm?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">No. We build the controls, the audit trail and the documentation that show you did the work. We don’t give legal advice, and nothing here replaces your attorney.</div></details>
+        <details><summary>What does it actually cost?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">The scan costs nothing. Hardening is a one-time fixed scope, plus Guardian from $149 a month, and your scan comes with the quote. Shops that want us to run intake end to end take Protected Intake.</div></details>
+        <details><summary>We’ve never had a complaint. Why now?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">TCPA claims come from professional plaintiffs who look for automated messaging, and they don’t call first. The point of the binder is that it exists before the demand letter does.</div></details>
         <details><summary>What if my score doesn’t improve?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="a">Then we keep going. If a hardening engagement doesn’t move every control to pass, we work at no extra cost until it does. You reach Protected, or you don’t pay the balance.</div></details>
       </div>
     </div>

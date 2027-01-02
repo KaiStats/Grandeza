@@ -12,10 +12,10 @@
  * Not Grandeza. This is a fictional law firm's own website, and Maya is the assistant running
  * on it, so the skin stays the firm's: navy masthead, brass rule, a serif over the headings.
  * The Grandeza floor (tokens, focus, spacing, states) is underneath it. */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: R, the first screen carried a headline,
- * a paragraph, two buttons and four practice areas; dropped the four card boxes to a ruled list so
- * the right column reads as one object and the brass is spent on the rule alone */
-/* Hallmark · dismissed 77 · counted them: hero, intake inbox, footer. A fictional firm demonstrating one thing, intake, has three things to say, and the sections a landing strip would add would be padding around Maya's chat */
+/* Hallmark · pre-emit critique: P4 H4 E5 S5 R5 V4 · weakest: S, an intake demo can read like any
+ * firm's template; the first screen is now the headline at full size, one sentence and the two
+ * actions, and the four practice areas stand below it on the firm's own ledger, each a way into Maya */
+/* Hallmark · dismissed 77 · counted them: hero, practice areas, intake inbox, footer. A fictional firm demonstrating one thing, intake, has four things to say, and the sections a landing strip would add would be padding around Maya's chat */
 /* Hallmark · answered F23 · the description, the canonical and the title are fixed for this demo route and may not be touched; the page is noindex, nofollow, so no link preview reads it */
 /* the @import below resolves over the server; the file tier reads /assets off disk, where an
  * absolute path has no root, so it reports the fonts and stylesheets as not loaded. The --url
@@ -86,30 +86,34 @@ a{color:var(--accent)}
 .tel{color:var(--on-navy-2);text-decoration:none;font-weight:600;white-space:nowrap}
 .tel:hover{color:var(--on-navy);text-decoration:underline}
 
-/* hero: the firm's promise on the left, the four ways in on the right */
+/* hero: one headline at full size, one sentence, the two actions. Nothing else stands on the
+   first screen: it is filled by the display, not by copy (58 · layout.md § 6). */
 .hero{background:var(--navy);color:var(--on-navy)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--col-gap);
-  align-items:center;min-height:calc(100svh - 124px);padding-block:clamp(40px,5vw,64px)}
-.hero h1{font-size:clamp(2.3rem,1.5rem + 2.6vw,3.6rem);line-height:1.1;max-width:16ch}
-.hero .say{margin-top:var(--space-lg,24px);font-size:var(--text-lead,1.25rem);line-height:1.5;color:var(--on-navy-2);max-width:42ch}
-.acts{display:flex;flex-wrap:wrap;gap:var(--space-sm,12px);margin-top:32px}
-.hero .ai{margin-top:var(--space-lg,24px);font-size:.95rem;color:var(--on-navy-3);max-width:46ch}
+.hero .wrap{display:grid;align-content:center;min-height:calc(100svh - 124px);
+  padding-block:clamp(40px,5vw,64px)}
+.hero h1{font-size:clamp(2.6rem,1.2rem + 4.4vw,4.6rem);line-height:1.06;max-width:14ch}
+.hero .say{margin-top:32px;font-size:clamp(1.2rem,1rem + .5vw,1.5rem);line-height:1.45;
+  color:var(--on-navy-2);max-width:40ch}
+.acts{display:flex;flex-wrap:wrap;gap:var(--space-sm,12px);margin-top:40px}
 
-.areas h2{font-size:1.45rem;color:var(--on-navy);max-width:none;padding-bottom:var(--space-sm,12px);border-bottom:2px solid var(--brass)}
-.areas li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-xs,8px) var(--space-lg,24px);
-  padding:var(--space-md,16px) 0;border-bottom:1px solid color-mix(in oklab,var(--on-navy) 16%,transparent)}
-.areas h3{font-size:1.18rem;color:var(--on-navy);max-width:none}
-.areas p{grid-column:1;font-size:.96rem;color:var(--on-navy-3);max-width:46ch}
+/* practice areas: the four ways into Maya, on the firm's own ledger */
+.areas{background:var(--well);padding-block:clamp(80px,9vw,128px)}
+.areas h2{font-size:var(--text-section,clamp(2rem,2.5vw + 1rem,3.5rem));max-width:18ch}
+.areas ul{margin-top:48px;border-top:2px solid var(--ink)}
+.areas li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-xs,8px) var(--col-gap);
+  padding:var(--space-lg,24px) 0;border-bottom:1px solid var(--line)}
+.areas h3{font-size:1.45rem;max-width:none}
+.areas p{grid-column:1;color:var(--ink-soft);max-width:54ch}
 .areas button{grid-column:2;grid-row:1 / span 2;min-height:48px;padding:0 var(--space-md,16px);border-radius:6px;
-  border:1.5px solid color-mix(in oklab,var(--on-navy) 38%,transparent);background:none;color:var(--on-navy);
+  border:1.5px solid var(--line-strong);background:none;color:var(--ink);
   font:600 .96rem/1.2 var(--font-body);white-space:nowrap;cursor:pointer;
   transition:background-color var(--dur-short,220ms) var(--ease-out,cubic-bezier(.16,1,.3,1)),border-color var(--dur-short,220ms) var(--ease-out,cubic-bezier(.16,1,.3,1))}
-.areas button:hover{background:color-mix(in oklab,var(--on-navy) 12%,transparent);border-color:var(--on-navy)}
+.areas button:hover{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
 .areas button:active{transform:translateY(1px)}
 .areas button:disabled{opacity:.55;cursor:not-allowed}
 
 /* the staff side of the same page */
-.inbox{padding-block:clamp(80px,9vw,128px)}
+.inbox{padding-block:clamp(96px,11vw,152px)}
 .inbox h2{font-size:var(--text-section,clamp(2rem,2.5vw + 1rem,3.5rem));max-width:18ch}
 .inbox .say{margin-top:var(--space-md,16px);font-size:var(--text-lead,1.25rem);line-height:1.5;color:var(--ink-soft);max-width:60ch}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--col-gap);font-variant-numeric:tabular-nums;
@@ -144,10 +148,11 @@ a{color:var(--accent)}
 footer{background:var(--navy);color:var(--on-navy-3);border-top:2px solid var(--brass);padding:72px 0 120px}
 footer .sign{font-family:var(--font-display);font-size:1.35rem;color:var(--on-navy);max-width:none}
 footer p{margin-top:var(--space-md,16px);max-width:66ch}
+footer .ai{color:var(--on-navy-2)}
 footer a{color:var(--on-navy-2)}
 
 @media (max-width:62rem){
-  .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;gap:48px}
+  .hero .wrap{min-height:0}
   .stats{grid-template-columns:minmax(0,1fr);gap:var(--space-lg,24px)}
   .stats>div{border-top:1px solid var(--line);padding-top:var(--space-sm,12px)}
   .stats>div:first-child{border-top:0}
@@ -171,40 +176,39 @@ footer a{color:var(--on-navy-2)}
 <main>
   <section class="hero">
     <div class="wrap">
-      <div class="copy">
-        <h1>Las Vegas attorneys who answer when you need them.</h1>
-        <p class="say">Personal injury, family law, criminal defense and estate planning. Free 30-minute consultations, in English or Spanish, in person or by video.</p>
-        <div class="acts">
-          <button class="btn btn-brass" data-maya-open>Start a free case review</button>
-          <a class="btn btn-line" href="tel:+17025550142">Call the office</a>
-        </div>
-        <p class="ai">Maya is the firm’s assistant and says so. She takes your details and passes them to an attorney; she gives no legal advice and answers no phone calls.</p>
+      <h1>Las Vegas attorneys who answer when you need them.</h1>
+      <p class="say">Free 30-minute consultations, in English or Spanish, in person or by video.</p>
+      <div class="acts">
+        <button class="btn btn-brass" data-maya-open>Start a free case review</button>
+        <a class="btn btn-line" href="tel:+17025550142">Call the office</a>
       </div>
-      <div class="areas">
-        <h2>Tell her what happened</h2>
-        <ul>
-          <li>
-            <h3>Personal injury</h3>
-            <p>Car, truck and motorcycle accidents, slip-and-falls, dog bites. No fee unless we recover.</p>
-            <button data-maya-open="I was hurt in an accident and want to know my options.">Tell Maya about it</button>
-          </li>
-          <li>
-            <h3>Family law</h3>
-            <p>Divorce, custody and child support, handled with discretion.</p>
-            <button data-maya-open="I need help with a divorce and custody.">Tell Maya about it</button>
-          </li>
-          <li>
-            <h3>Criminal defense</h3>
-            <p>DUI, misdemeanors and felonies. Arrested? Start here, day or night.</p>
-            <button data-maya-open="My brother was just arrested last night.">Tell Maya about it</button>
-          </li>
-          <li>
-            <h3>Estate planning</h3>
-            <p>Wills, trusts and powers of attorney for Nevada families.</p>
-            <button data-maya-open="I want to set up a will and a trust.">Tell Maya about it</button>
-          </li>
-        </ul>
-      </div>
+    </div>
+  </section>
+  <section class="areas">
+    <div class="wrap">
+      <h2>Practice areas</h2>
+      <ul>
+        <li>
+          <h3>Personal injury</h3>
+          <p>Car, truck and motorcycle accidents, slip-and-falls, dog bites. No fee unless we recover.</p>
+          <button data-maya-open="I was hurt in an accident and want to know my options.">Tell Maya about it</button>
+        </li>
+        <li>
+          <h3>Family law</h3>
+          <p>Divorce, custody and child support, handled with discretion.</p>
+          <button data-maya-open="I need help with a divorce and custody.">Tell Maya about it</button>
+        </li>
+        <li>
+          <h3>Criminal defense</h3>
+          <p>DUI, misdemeanors and felonies. Arrested? Start here, day or night.</p>
+          <button data-maya-open="My brother was just arrested last night.">Tell Maya about it</button>
+        </li>
+        <li>
+          <h3>Estate planning</h3>
+          <p>Wills, trusts and powers of attorney for Nevada families.</p>
+          <button data-maya-open="I want to set up a will and a trust.">Tell Maya about it</button>
+        </li>
+      </ul>
     </div>
   </section>
   <section class="inbox">
@@ -224,6 +228,7 @@ footer a{color:var(--on-navy-2)}
   <div class="wrap">
     <p class="sign">Silver Mesa Law Group</p>
     <p>Attorney advertising. Contacting us through this site does not create an attorney-client relationship. Demonstration only: the firm is fictional and nothing on this page is legal advice.</p>
+    <p class="ai">Maya is the firm’s assistant and says so. She takes your details and passes them to an attorney; she gives no legal advice and answers no phone calls.</p>
   </div>
 </footer>
 <script>
