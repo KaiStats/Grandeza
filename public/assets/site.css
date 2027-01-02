@@ -2,6 +2,7 @@
  * paper: oklch(17.8% 0.030 238) · accent: oklch(78.1% 0.121 69) · display: Archivo · body: Archivo · hero: Banner · nav: masthead · footer: letter close · signature: Maya's live chat
  * axes: dark/grotesk-heavy/warm · posture: Banner · contrast: pass · fold: pass · draw: b859df · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H3 E4 S4 R4 V4 · weakest: H, fifteen pages shared one stylesheet and five type weights; cut to three and gave the night surfaces their own inks so they hold in both schemes */
+/* answered 49b · a few related-guide links wrap at 320px: they are the guides' own titles, and a title shortened to fit a phone stops naming the thing it links to */
 /* waive 79 · 59 wants 120px or more between two sections and 79 wants under ~180px of quiet after a hero; a hero's bottom padding and the next section's top padding are the same band, so the two cannot both be satisfied. It is set at 59's floor plus the smallest section padding that keeps the page's rhythm */
 /* answered 58 · the guides, the legal pages and the product pages are documents: a buyer reading about the 18 controls or the terms came for the words. The marketing screens (the hero and every band with an action) hold well under 80 */
 /* waive 78 · the guides and the legal pages set h2 at --step-2: inside a long document an h2 is a subsection head, not a section head, and a 52px head every few paragraphs reads as a shout */
@@ -211,6 +212,17 @@ summary::-webkit-details-marker{display:none}
 summary .chev{flex-shrink:0;transition:transform .25s var(--ease);color:var(--accent)}
 details[open] summary .chev{transform:rotate(180deg)}
 details .a{padding:.2rem 1.3rem 1.3rem;color:var(--ink-soft);font-size:.96rem;line-height:1.6}
+
+/* ---------- Hairline figure (decorative; /assets/hairline.js) ---------- */
+/* An empty box that a drawing mounts into. It keeps its size with scripting off,
+   so nothing shifts, and it carries nothing the page needs. */
+.hl{width:min(300px,76vw);aspect-ratio:1;margin-inline:auto;
+  /* the drawing reads from the page's own palette, so it follows both schemes */
+  --hairline-plate:transparent;--hairline-hi:var(--accent);--hairline-edge:var(--ink-faint);
+  --hairline-mid:var(--line-strong);--hairline-lo:var(--line)}
+.hl-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(1.6rem,4vw,3.2rem);align-items:center}
+.hl-head .sec-head{margin-bottom:0}
+@media (max-width:820px){.hl-head{grid-template-columns:minmax(0,1fr)}.hl{width:min(240px,62vw);margin-top:.5rem}}
 
 /* ---------- Feature list ---------- */
 .feature{display:flex;gap:.9rem;align-items:flex-start}

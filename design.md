@@ -93,9 +93,17 @@ figure set at display size · 120px or more between sections.
       --genre atmospheric --render --url http://127.0.0.1:8789/<route>
     rm -rf public/**/.hallmark          # it must never be written inside public/
 
-The `--url` tier is authoritative. The file tier reports gate 76 and a font fallback on every
-page, because it reads `/img` and `/assets` off disk where an absolute path has no root; answer
-those two in the stamp rather than changing the paths. Render-tier findings (44c, 39b, 59) are
+**The `--url` tier is authoritative.** sloplint lints each file on its own and does not follow a
+`<link rel=stylesheet>`, so read the file tier knowing what it cannot see:
+
+- On any page, it reports gate 76 ("an image that does not load") and a font fallback, because
+  it reads `/img` and `/assets` off disk where an absolute path has no root. Answer both in the
+  stamp; never change the paths to suit a linter.
+- On the fifteen pages whose CSS is entirely `/assets/site.css`, the file tier sees **no CSS at
+  all**, so it also reports 26a (no focus ring), 34 (no `overflow-x: clip`), 44b and 44d (an
+  unstyled h1 crossing the fold and text at the edge) and 26b. Every one of those is satisfied
+  in `site.css`, which lints on its own at 0 FAIL. Lint `site.css` separately and trust the
+  `--url` tier for those pages; do not paste duplicate CSS into fifteen files to quiet a linter. Render-tier findings (44c, 39b, 59) are
 measured from screenshots and cannot be waived by a source comment: waive them in the stamp
 anyway, on the record.
 
