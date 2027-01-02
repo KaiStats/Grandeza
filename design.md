@@ -85,7 +85,14 @@ it is an app screen and takes a panel.
   shareable artifact, where an absolute `@import` arrives as a 404 and an unstyled page.
   The consequence is real: that page does not follow a change to `tokens.css`, so any
   token edit has to be mirrored there by hand.
-- Analytics is consent-gated on every page, without exception. `/scan` and `/scan/start`
+- Analytics is consent-gated on every page that loads it, and **nineteen of the twenty-one
+  pages load it**. The two demo routes, `/demo/law-intake` and `/demo/one-pager`, reference
+  `consent.js` in a comment but never load it, so they show no consent bar and are not
+  counted at all. That is safe — nothing tracks there — but it means Cloudflare's pageview
+  figures exclude the law-firm demo, which is the page most likely to be shown to a
+  prospect. `maya.js` guards its two `gzTrack` calls with `if (window.gzTrack)`, so the
+  absence throws nothing. Whether the demos should carry a consent bar is Kai's call.
+  `/scan` and `/scan/start`
   carried their own ungated `gtag('config', ...)` in the head and fired a Google page_view
   before any consent; they now load `/assets/consent.js` like the other seventeen pages.
   `consent.js` defines `window.gtag` as a safe dataLayer shim and `window.gzTrack`, which
