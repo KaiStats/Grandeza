@@ -29,8 +29,11 @@
    cast manifest under the markup), and an @import would arrive there
    as a 404 and an unstyled page. Names and values are kept identical,
    so the import is a drop-in the day the artifact build inlines CSS.
-   The Archivo face is the one external request and it degrades: with
-   font-display:swap a 404 simply leaves the system face standing.
+   Two things here are loaded, not inlined, and both fail safe in the
+   artifact: the Archivo face (font-display:swap leaves the system face
+   standing on a 404) and /assets/consent.js, which gates analytics and
+   simply never arrives, so nothing is tracked and no notice is needed.
+   A token edit in tokens.css does NOT reach this page — mirror it here.
    ============================================================ */
 @font-face{font-family:"Archivo";src:url("/assets/fonts/archivo-latin.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 

@@ -100,8 +100,8 @@ a{color:var(--accent)}
 .areas{background:var(--well);padding-block:clamp(80px,9vw,128px)}
 .areas h2{font-size:var(--text-section,clamp(2rem,2.5vw + 1rem,3.5rem));max-width:18ch}
 .areas ul{margin-top:48px;border-top:2px solid var(--ink)}
-.areas li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-xs,8px) var(--col-gap);
-  padding:var(--space-lg,24px) 0;border-bottom:1px solid var(--line)}
+.areas li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-sm,12px) var(--col-gap);
+  padding:40px 0;border-bottom:1px solid var(--line)}
 .areas h3{font-size:1.45rem;max-width:none}
 .areas p{grid-column:1;color:var(--ink-soft);max-width:54ch}
 .areas button{grid-column:2;grid-row:1 / span 2;min-height:48px;padding:0 var(--space-md,16px);border-radius:6px;
@@ -145,8 +145,11 @@ a{color:var(--accent)}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.lead{animation:none}}
 
-footer{background:var(--navy);color:var(--on-navy-3);border-top:2px solid var(--brass);padding:72px 0 120px}
+footer{background:var(--navy);color:var(--on-navy-3);border-top:2px solid var(--brass);padding:120px 0 144px}
 footer .sign{font-family:var(--font-display);font-size:1.35rem;color:var(--on-navy);max-width:none}
+footer .call{margin-top:var(--space-xs,8px);font-size:1.15rem;font-weight:600}
+footer .call a{color:var(--on-navy);text-decoration:none;white-space:nowrap}
+footer .call a:hover{text-decoration:underline}
 footer p{margin-top:var(--space-md,16px);max-width:66ch}
 footer .ai{color:var(--on-navy-2)}
 footer a{color:var(--on-navy-2)}
@@ -227,6 +230,7 @@ footer a{color:var(--on-navy-2)}
 <footer>
   <div class="wrap">
     <p class="sign">Silver Mesa Law Group</p>
+    <p class="call"><a href="tel:+17025550142">(702) 555-0142</a></p>
     <p>Attorney advertising. Contacting us through this site does not create an attorney-client relationship. Demonstration only: the firm is fictional and nothing on this page is legal advice.</p>
     <p class="ai">Maya is the firm’s assistant and says so. She takes your details and passes them to an attorney; she gives no legal advice and answers no phone calls.</p>
   </div>

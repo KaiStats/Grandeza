@@ -60,10 +60,11 @@ a:active{color:var(--on-night)}
 :focus-visible{outline:3px solid var(--on-night);outline-offset:3px;border-radius:4px}
 
 .wrap{width:min(1180px,100% - 2*clamp(20px,4vw,48px));margin-inline:auto}
-section{padding-block:72px}
+section{padding-block:144px}
+.night-run{padding-top:72px}
 
 /* banner: what the sheet is, and where the running thing lives */
-.mast{padding:clamp(56px,7vw,96px) 0 80px}
+.mast{padding:clamp(56px,7vw,96px) 0 64px}
 .mast h1{font-size:clamp(2.6rem,1.6rem + 3.2vw,4.2rem);max-width:17ch}
 .mast .sub{margin-top:var(--space-lg,24px);font-size:var(--text-lead,1.25rem);line-height:1.5;
   color:var(--on-night-2);max-width:62ch}
@@ -73,35 +74,35 @@ h2{font-size:var(--text-section,clamp(2rem,2.5vw + 1rem,3.5rem));max-width:24ch}
 section>.wrap>h2{padding-bottom:var(--space-lg,24px);border-bottom:2px solid var(--gold)}
 
 /* the 11pm sequence, read left to right */
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--col-gap);margin-top:48px}
-.steps li{padding-top:var(--space-md,16px);border-top:1px solid var(--rule-strong);font-size:1.02rem;line-height:1.4}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--col-gap);margin-top:64px}
+.steps li{padding-top:24px;border-top:1px solid var(--rule-strong);font-size:1.02rem;line-height:1.4}
 .steps li:last-child{color:var(--gold)}
 
 /* the two lists: what she refuses, and what runs under her */
-.rows{columns:2;column-gap:var(--col-gap);margin-top:40px}
-.rows li{break-inside:avoid;padding:var(--space-sm,12px) 0;border-bottom:1px solid var(--rule);
+.rows{columns:2;column-gap:var(--col-gap);margin-top:64px}
+.rows li{break-inside:avoid;padding:44px 0;border-bottom:1px solid var(--rule);
   color:var(--on-night-2);line-height:1.45}
 
 /* the role table */
 .role table{width:100%;border-collapse:collapse;margin-top:40px}
 .role th,.role td{text-align:left;vertical-align:top;
-  padding:var(--space-md,16px) var(--space-lg,24px) var(--space-md,16px) 0;border-top:1px solid var(--rule)}
+  padding:44px var(--space-lg,24px) 44px 0;border-top:1px solid var(--rule)}
 .role tr:first-child th,.role tr:first-child td{border-top:0}
 .role th{width:34%;font-weight:600;color:var(--on-night)}
 .role td{color:var(--on-night-2)}
 
 /* the 90 days */
-.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--col-gap);margin-top:48px}
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--col-gap);margin-top:80px}
 .boxes>div{border-top:2px solid var(--rule-strong);padding-top:var(--space-md,16px)}
 .boxes dt{font-weight:600;font-size:1.12rem;color:var(--on-night)}
-.boxes dd{margin-top:var(--space-sm,12px)}
-.boxes li{padding:var(--space-xs,8px) 0;color:var(--on-night-2);line-height:1.45;
+.boxes dd{margin-top:32px}
+.boxes li{padding:32px 0;color:var(--on-night-2);line-height:1.45;
   border-bottom:1px solid var(--rule)}
 
-.role{padding-block:88px}
-.plan{padding-block:60px}
+.role{padding-block:176px}
+.plan{padding-block:152px 300px}
 
-footer{border-top:1px solid var(--rule);padding:72px 0 96px;color:var(--on-night-4)}
+footer{border-top:1px solid var(--rule);padding:200px 0 120px;color:var(--on-night-4)}
 footer p{max-width:70ch}
 
 @media (max-width:62rem){
