@@ -46,9 +46,9 @@
   --step-hero:clamp(2.4rem,1.8rem + 2.6vw,4rem);
   --step-display:clamp(2.6rem,1.15rem + 4.9vw,4.6rem);
   --step-figure:clamp(3.4rem,1.2rem + 8vw,7.5rem);
-  --maxw:1180px;--maxw-wide:1420px;--maxw-prose:68ch;
+  --maxw:1180px;--maxw-prose:68ch;
   --radius:12px;--radius-sm:8px;--ease:cubic-bezier(.22,.61,.36,1);
-  --gut:clamp(1.1rem,4vw,2.4rem);
+  --gut:clamp(1.1rem,4vw,2.4rem);--col-gap:clamp(1.8rem,4vw,3.4rem);
   --sec-y:clamp(3.2rem,5.4vw,4.8rem);
   --brass-bright:#eaa95c;--fail:#b73a2c;--warn:#b8701c;--pass:#2a7f52;--panel-dark:#04131d;
   /* Ink for the surfaces that are night in BOTH schemes (.page-hero, .cta-band,
@@ -110,7 +110,6 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .page-hero :focus-visible,.maya-plan :focus-visible,.cta-band :focus-visible,.band-night :focus-visible{outline-color:var(--on-night)}
 img,svg{max-width:100%;display:block}
 .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
-.wrap-wide{max-width:var(--maxw-wide);margin-inline:auto;padding-inline:var(--gut)}
 /* Floor 9 allows no eyebrow. The class stays so old markup does not break
    layout; it now sets the same type as the body, a step down, in the page's
    own ink. */
@@ -209,7 +208,7 @@ section{padding-block:var(--sec-y)}
 .grid:has(> .card){row-gap:0}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.grid.g2,.grid.g3{column-gap:clamp(1.8rem,4vw,3.4rem)}
+.grid.g2,.grid.g3{column-gap:var(--col-gap)}
 @media (max-width:820px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
 
 .card{background:transparent;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;
@@ -234,7 +233,7 @@ section{padding-block:var(--sec-y)}
 .ledger{border-top:1px solid var(--line);counter-reset:rec;padding-left:0;margin:0}
 .band-night .ledger{border-top-color:var(--veil-soft)}
 .ledger > li,.ledger > .row{list-style:none;counter-increment:rec;border-bottom:1px solid var(--line);
-  padding-block:clamp(1.6rem,3.4vw,2.6rem);display:grid;gap:.6rem clamp(1.6rem,4vw,3.2rem);
+  padding-block:clamp(1.6rem,3.4vw,2.6rem);display:grid;gap:.6rem var(--col-gap);
   grid-template-columns:3.4rem minmax(0,5fr) minmax(0,7fr);align-items:start}
 .band-night .ledger > li,.band-night .ledger > .row{border-bottom-color:var(--veil-soft)}
 .ledger > li::before,.ledger > .row::before{content:counter(rec,decimal-leading-zero) / "";
@@ -269,7 +268,7 @@ section{padding-block:var(--sec-y)}
 .page-hero{background:var(--panel-dark);color:var(--on-night-2);position:relative;overflow:clip;
   background-image:linear-gradient(172deg,var(--night-1) 0%,var(--night-2) 55%,var(--night-3) 100%);
   padding-block:clamp(3.4rem,6.4vw,5.4rem) clamp(2.6rem,4.4vw,3.6rem);border-bottom:1px solid var(--veil-soft)}
-.page-hero .wrap{display:grid;gap:clamp(1.6rem,4vw,3.6rem);align-items:end;
+.page-hero .wrap{display:grid;gap:var(--col-gap);align-items:end;
   grid-template-columns:minmax(0,1fr)}
 .page-hero.split .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 @media (max-width:900px){.page-hero.split .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -326,7 +325,7 @@ section{padding-block:var(--sec-y)}
 /* ---------- Pricing / plan panels -----------------------------------------
    Two identical bordered boxes side by side is the template default. These
    are columns on a shared rule instead, with the name large. */
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.8rem,4vw,3.6rem);
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--col-gap);
   border-top:1px solid var(--line-strong)}
 @media (max-width:820px){.plans{grid-template-columns:minmax(0,1fr)}}
 .plan{border:0;border-radius:0;background:transparent;padding:clamp(1.8rem,3.4vw,2.6rem) 0 0;
@@ -394,7 +393,7 @@ details .a{padding:0 .2rem 1.5rem;color:var(--ink-soft);font-size:.99rem;line-he
   /* the drawing reads from the page's own palette, so it follows both schemes */
   --hairline-plate:transparent;--hairline-hi:var(--accent);--hairline-edge:var(--ink-faint);
   --hairline-mid:var(--line-strong);--hairline-lo:var(--line)}
-.hl-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(1.6rem,4vw,3.2rem);align-items:center}
+.hl-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:var(--col-gap);align-items:center}
 .hl-head .sec-head{margin-bottom:0}
 @media (max-width:820px){.hl-head{grid-template-columns:minmax(0,1fr)}.hl{width:min(240px,62vw);margin-top:.5rem}}
 
@@ -427,15 +426,15 @@ details .a{padding:0 .2rem 1.5rem;color:var(--ink-soft);font-size:.99rem;line-he
 .cta-pad{padding:clamp(3.4rem,7vw,5.6rem) 0}
 /* Older markup wraps the close in .wrap > .cta-band.cta-pad. Let it break out
    to the full width of the viewport so the close is a band, not a box. */
-.wrap > .cta-band,.wrap-wide > .cta-band{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50% + var(--gut))}
+.wrap > .cta-band{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50% + var(--gut))}
 /* The close is a band, so the section that holds it contributes no air of its
    own: otherwise a strip of paper appears above and below the night. */
-section:has(> .wrap > .cta-band),section:has(> .wrap-wide > .cta-band),section:has(> .cta-band){padding-block:0}
+section:has(> .wrap > .cta-band),section:has(> .cta-band){padding-block:0}
 .cta-band.center,.cta-band .center{text-align:left}
 
 /* ---------- Footer ---------- */
 .site-footer{background:var(--bg-tint);color:var(--ink);border-top:1px solid var(--line);padding-block:clamp(3rem,5vw,4.2rem) 1.8rem}
-.foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:2.2rem clamp(1rem,3vw,2rem)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:2.2rem var(--col-gap)}
 @media (max-width:760px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .foot-brand p{color:var(--ink-soft);font-size:.92rem;max-width:32ch;margin-top:.9rem}
 .foot-col h3{font-size:.94rem;color:var(--ink-faint);margin:0 0 1rem;font-weight:500;font-stretch:100%;letter-spacing:0}
