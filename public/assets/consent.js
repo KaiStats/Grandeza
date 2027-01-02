@@ -7,19 +7,23 @@
 (function () {
   "use strict";
 
-  /* ===== CONFIG — set your analytics, then it loads only after consent =====
-     ┌────────────────────────────────────────────────────────────────────┐
-     │  TO TURN ON GOOGLE ANALYTICS: paste your GA4 Measurement ID below. │
-     │  Find it at analytics.google.com → Admin → Data streams → your     │
-     │  web stream. It looks like  G-ABC1234XYZ                           │
-     │  That is the ONLY edit required. Everything else is already wired. │
-     └────────────────────────────────────────────────────────────────────┘ */
+  /* ===== CONFIG — analytics, loaded only after the visitor consents =====
+     Cloudflare Web Analytics is what this site measures with. It is cookieless
+     and does not follow anyone between sites, and the beacon token below is
+     public by design: it ships in the HTML of every page that uses it, the
+     same way on every site, and it reads nothing back. It is an identifier,
+     not a credential, and changing it only changes which dashboard the
+     pageviews land in.
+
+     Google Analytics is gone for good (Kai, January 2027). ga4Id stays here,
+     empty, because gzTrack and the consent defaults below are written in
+     Google's Consent Mode vocabulary and a later decision may want it back.
+     Empty means nothing of Google's ever loads. */
   var ANALYTICS = {
     // GA4 Measurement ID, e.g. "G-ABC1234XYZ". Empty = Google Analytics off.
     ga4Id: "",
-    // Cloudflare Web Analytics (cookieless, no consent needed in most regions).
-    // Token from dash → Analytics → Web Analytics. Empty = disabled.
-    cloudflareToken: ""
+    // Cloudflare Web Analytics. Token from dash → Analytics → Web Analytics.
+    cloudflareToken: "7eebed04f0b44346bea9bed69c5e6370"
   };
 
   var KEY = "gz-consent";
@@ -70,7 +74,14 @@
   /* --- gzTrack: fire a conversion event from anywhere --------------------
      Usage:  window.gzTrack("scan_complete", { grade: "C" });
      Safe to call at any time — before consent, before gtag.js loads, or with
-     analytics switched off entirely. Never throws, never blocks the UI. */
+     analytics switched off entirely. Never throws, never blocks the UI.
+
+     NOTHING IS MEASURING THESE RIGHT NOW. Cloudflare Web Analytics counts
+     pageviews; it has no custom-event endpoint this beacon can post to, and
+     Google is gone. So every call queues (25 at most) and goes nowhere. The
+     callers stay because they mark the real conversion points and cost
+     nothing, but wiring them up needs an events destination, not an edit
+     here. */
   window.gzTrack = function (name, params) {
     try {
       if (!name) return;

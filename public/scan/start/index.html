@@ -3,11 +3,11 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Survive the Audit — The Grandeza Scan</title>
 <!-- Analytics is consent-gated here, as on every other page, and is currently
-     switched off: Google is gone for good and consent.js is waiting on a
-     Cloudflare Web Analytics token, so nothing loads and nothing is measured
-     either way. consent.js defines window.gtag up front, so this page's own
-     event calls never throw while analytics is off. -->
-<script src="/assets/consent.js?v=20270103" defer></script>
+     live: Google is gone for good, and consent.js loads the Cloudflare
+     Web Analytics beacon once the visitor accepts. Cloudflare counts
+     pageviews only, so this page's gzTrack calls still measure nothing;
+     consent.js defines window.gtag up front so they never throw. -->
+<script src="/assets/consent.js?v=20270105" defer></script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="description" content="The 18-control Grandeza Scan as a 3-minute survival game. Eighteen threats. One question each. Can your AI intake stay Defensible?" />
@@ -21,7 +21,7 @@
 /* Hallmark · dismissed F24 · the card keeps its hairline and its shadow blurs 20px, under the 24px the check looks for; the edge is the console rule, the shadow only lifts the card off the field */
 /* Hallmark · the file tier reports a fallback face and cannot resolve /assets/fonts/archivo-latin.woff2: it reads the page off disk, where an absolute path has no root. Over the server the face answers 200 and the shots are Archivo; the --url tier is the one that counts. */
 /* Hallmark · 19 fires on the <title>, "Survive the Audit — The Grandeza Scan". The title, the description and the URL are frozen by the brief and by design.md § 6, so the dash stands and the gate stays open until Kai retitles the page. */
-/* Hallmark · dropped https://www.googletagmanager.com/gtag/js · Google Analytics is gone for good by Kai's decision; analytics is consent-gated through /assets/consent.js, which is waiting on a Cloudflare Web Analytics token. */
+/* Hallmark · dropped https://www.googletagmanager.com/gtag/js · Google Analytics is gone for good by Kai's decision; analytics is consent-gated through /assets/consent.js, which loads the Cloudflare Web Analytics beacon once the visitor accepts. */
 /* Hallmark · answered F7 · the meter, the pillar tracks and the score ring are figures, not controls, and now take the 4px rule radius; the pill radius is left to the chips and the buttons */
 /* Hallmark · answered F16 · ::selection, caret-color and scrollbar-color are set on the brass, in both schemes */
 

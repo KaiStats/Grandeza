@@ -93,10 +93,18 @@ it is an app screen and takes a panel.
   never throw while analytics is off. **Nothing that tracks may load before the visitor
   accepts.** `ANALYTICS.ga4Id` in `consent.js` stays empty: on 1 January 2027 Kai chose
   **Cloudflare Web Analytics** over Google Analytics. It is cookieless, and `consent.js`
-  already supports it through `ANALYTICS.cloudflareToken` — waiting only on the token from
-  the Cloudflare dashboard. It loads from `loadAnalytics()`, so it stays behind consent like
-  everything else: stricter than most regions require of a cookieless beacon, and the right
-  posture for a company that sells compliance.
+  supports it through `ANALYTICS.cloudflareToken`, which Kai supplied on 1 January 2027 and
+  which is live. The beacon token is public by design — it ships in the HTML of every page
+  that uses it and reads nothing back — so it lives in the file, not in a secret. It loads
+  from `loadAnalytics()`, so it stays behind consent like everything else: stricter than most
+  regions require of a cookieless beacon, and the right posture for a company that sells
+  compliance.
+
+  **`gzTrack` currently measures nothing, and that is expected.** Cloudflare Web Analytics
+  counts pageviews; it has no custom-event endpoint the beacon can post to, and Google is
+  gone. Every `gzTrack` call queues (25 at most) and is dropped. The call sites stay because
+  they mark the real conversion points and cost nothing, but counting conversions needs an
+  events destination, not an edit to `consent.js`.
 
 ## Standing waivers
 

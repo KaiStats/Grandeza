@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <!-- Analytics is consent-gated here, as on every other page, and is currently
-     switched off: Google is gone for good and consent.js is waiting on a
-     Cloudflare Web Analytics token, so nothing loads and nothing is measured
-     either way. consent.js defines window.gtag up front, so this page's own
-     event calls never throw while analytics is off. -->
-<script src="/assets/consent.js?v=20270103" defer></script>
+     live: Google is gone for good, and consent.js loads the Cloudflare
+     Web Analytics beacon once the visitor accepts. Cloudflare counts
+     pageviews only, so this page's gzTrack calls still measure nothing;
+     consent.js defines window.gtag up front so they never throw. -->
+<script src="/assets/consent.js?v=20270105" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free TCPA Compliance Check for HVAC &amp; Plumbing | Grandeza</title>
 <meta name="description" content="Free TCPA compliance check for contractors. A 3-minute scan grades your AI phone, SMS &amp; voice intake against 18 controls. Get your 0-100 risk score now.">
@@ -138,7 +138,7 @@
  * paper: oklch(17.8% 0.030 238) · accent: oklch(78.1% 0.121 69) · display: Archivo · body: Archivo · hero: Counter · nav: masthead · footer: letter close · job: run the free scan · signature: the scorecard the scan hands back, standing on the counter
  * axes: dark/grotesk-heavy/warm · posture: Counter · contrast: pass · fold: pass · draw: b859df · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H4 E4 S4 R4 V3 · weakest: V, /scan takes the masthead, the night-to-dawn arc and the letter close from the locked system, so it cannot differ there; it differs in shape, because the counter here is the scorecard and the body of the page is a ledger of eighteen controls, not a portrait */
-/* Hallmark · dropped https://www.googletagmanager.com/gtag/js · Google Analytics is gone for good by Kai's decision; analytics is consent-gated through /assets/consent.js, which is waiting on a Cloudflare Web Analytics token. */
+/* Hallmark · dropped https://www.googletagmanager.com/gtag/js · Google Analytics is gone for good by Kai's decision; analytics is consent-gated through /assets/consent.js, which loads the Cloudflare Web Analytics beacon once the visitor accepts. */
 /* waive 84 · the scorecard is marked a sample: capturing a real one would mean inventing a contractor's answers to the eighteen questions, and the page carries no product chrome around it */
 /* waive 44c · the scorecard is the counter and stands on the text block's own baseline, so it reads as one instrument with the headline rather than a picture parked beside it */
 /* answered 76 · kai.jpg loads over the server (see the --url tier); the file tier reads /scan/kai.jpg off disk, where an absolute path has no web root */
