@@ -3,6 +3,11 @@
 Locked 1 January 2027, after Kai approved the homepage hero. Hallmark reads this file before
 every page; it outranks Hallmark's own direction and is outranked only by `CLAUDE.md`.
 
+**The homepage has moved on.** Kai turned down the locked hero on 1 January 2027: it did not read as a
+premium site, and Maya has to walk and talk. The homepage now lives in `public/assets/home.css`, `home.js`
+and `public/assets/maya/` (her footage). The other pages still follow the rules below until Kai says to
+bring them over. Where this file points at the `:root` block in `index.html`, use the one in `home.css`.
+
 ## Direction
 
 - **Shape** Marquee Hero · **genre** atmospheric · **draw** b859df
