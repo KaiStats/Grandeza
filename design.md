@@ -106,6 +106,27 @@ it is an app screen and takes a panel.
   they mark the real conversion points and cost nothing, but counting conversions needs an
   events destination, not an edit to `consent.js`.
 
+## Maya's focus ring, and the light band on /demo/law-intake
+
+Maya's launcher is drawn by `maya.js`, not by any page's stylesheet, so no page rule can
+reach it. It used to be `outline:2px solid #c6a15b` — brass, which measures about 2.2:1 on
+light paper and passed gate 26a on every page only because each one happened to end its tab
+order on a dark band. That is not a design, it is a coincidence, and it broke the moment a
+button moved below the fold.
+
+It now draws a two-tone ring: a dark outline with a light halo, so one of the two always
+contrasts. Measured 16.98:1 on paper, 16.97:1 on night, 16.71:1 against the pill itself.
+**Do not reintroduce a single-colour focus ring here.** Brass has now failed as a focus ring
+three times in this redesign. `var(--color-focus, #c6a15b)` would not help: the fallback is
+the same brass, and the custom property cannot reach a shadow-free fixed element painted
+from script.
+
+The consequence for `/demo/law-intake`: its practice-areas band is the **light** paper well
+and should stay that way. Painting it navy was tried as a gate-26a fix and does not work —
+by the time focus reaches the launcher the page has scrolled past that band — and the firm's
+ledger reads better on paper than on navy. The navy footer's phone link still ends the tab
+walk on a dark surface, but the ring no longer depends on it.
+
 ## Claims this site does not make
 
 CLAUDE.md says never invent a customer, quote, star rating, number, logo or date.
