@@ -1,27 +1,26 @@
 # /public/img — site images
 
-**Current state:** the live site loads its photos directly from the Higgsfield CDN
-(the `cloudfront.net` URLs in the page CSS + `og:image`). The site is **image-complete with no
-upload needed** — and if a CDN URL ever expires, the affected section falls back to a clean
-brand gradient (never a broken image).
+**Every image the site references is in this folder.** Nothing loads from an external
+CDN any more. As of 1 January 2027 the last three Higgsfield `cloudfront.net` URLs were
+downloaded, resized to 1200×630 and brought here; they were the only remaining outside
+dependency, and an `og:image` has no fallback, so a CDN that went away would have broken
+social previews and Google's article images silently.
 
-**Durable follow-up (recommended, not urgent):** self-host the 8 images here so you don't
-depend on an external CDN.
-
-1. Download the 8 originals (base `https://d8j0ntlcm91z4.cloudfront.net/user_3F5ssCqR5J7p1iLhp9GPzJjUxk5/` + filename):
-
-| Source `hf_…png` | Save as | Used by |
+| File | Size | Used by |
 |---|---|---|
-| `…154736_22a16854-….png` | `hero-hvac.webp` | landing hero |
-| `…154737_468934e6-….png` | `plumber.webp` | landing split |
-| `…155705_7b6c3688-….png` | `dispatcher.webp` | landing proof band |
-| `…155707_83e897cd-….png` | `homeowner.webp` | landing social proof |
-| `…160436_71bdfc3d-….png` | `portrait.webp` | index editorial band |
-| `…160439_d64b858d-….png` | `binder.webp` | index binder feature |
-| `…160441_f23932d3-….png` | `seal-macro.webp` | index hero texture + schema logo |
-| `…155710_faa99bc3-….png` | `og-default.jpg` (1200×630) | og:image (all pages) |
+| `og-default.jpg` | 1200×630 | `og:image` and `twitter:image` on every page but `/` and `/scan`; the `Article` schema `image` on the five guides |
+| `og-maya.jpg` | 1200×630 | `og:image` on `/` |
+| `og-scan.jpg` | 1200×630 | `og:image` and `twitter:image` on `/scan` |
+| `logo-publisher.jpg` | 1200×630 | `publisher.logo.url` in the `Article` schema on `/tcpa-compliance-hvac-plumbing` |
+| `maya-1200.webp`, `maya-760.webp`, `maya-face-128.webp` | — | Maya's portrait, on `/` and in her chat |
 
-2. Optimize at [squoosh.app](https://squoosh.app) → WebP q80 (JPEG for the OG one); drop them here.
-3. Swap the `cloudfront.net/...png` URLs in `public/index.html`, `public/landing.html`, and the
-   `og:image` meta across pages back to local paths (e.g. `/img/hero-hvac.webp`,
-   `https://grandeza.io/img/og-default.jpg`). Commit.
+`/img/*` is cached a year, so **replacing a file means bumping `?v=` on every page that
+loads it**, or the change will not reach anyone who has already visited.
+
+## One thing worth fixing
+
+`logo-publisher.jpg` is a heraldic crest, not the Grandeza seal the site actually uses.
+Google reads `publisher.logo` as the organisation's logo, so the mark it has on file for
+Grandeza is currently a different mark from the one in the header, the favicon and
+everywhere else. Replacing it with the real seal on a light plate is Kai's call, not a
+bug to fix quietly.
