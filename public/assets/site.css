@@ -473,3 +473,13 @@ section:has(> .wrap > .cta-band),section:has(> .cta-band){padding-block:0}
 .disclaimer,.cta-micro{font-size:.95rem}
 .sec-head .lede{font-weight:400;font-stretch:100%;letter-spacing:0;font-size:var(--step-1);line-height:1.5;max-width:60ch}
 @media (max-width:360px){.nav{gap:8px}.nav-right{gap:6px}.brand{font-size:1.05rem;gap:6px}.seal{width:24px;height:24px}.nav .btn{padding-inline:10px;font-size:.9rem}}
+
+/* ---------- Contact form (assets/contact.js) ---------- */
+.contact-mail{font-size:var(--step-1)}
+.contact{display:grid;gap:1.3rem;max-width:40rem;margin-top:2.4rem}.contact[hidden]{display:none}
+.contact label{font-weight:600}
+.contact :is(input:not([type=checkbox]),textarea){display:block;width:100%;margin-top:.4rem;padding:.8rem 1rem;border:1px solid var(--ink-faint);border-radius:6px;background:var(--surface-2);color:var(--ink);font:inherit}
+.agree{display:flex;gap:.8rem;align-items:flex-start}.agree label{font-weight:400}
+.agree a{text-decoration:underline}
+.agree input{flex:none;width:24px;height:24px;margin:.1rem 0 0;accent-color:#8a5212}
+.contact .btn{justify-self:start}.said{min-height:1.6em}
