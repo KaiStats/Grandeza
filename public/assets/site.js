@@ -3,7 +3,6 @@
 (function () {
   "use strict";
   var root = document.documentElement;
-  root.classList.add("js");   // the mobile drawer hides only once a script can open it
 
   // Theme toggle (session-scoped)
   var t = document.getElementById("theme");
@@ -30,6 +29,19 @@
   if (hdr) {
     var upd = function () { hdr.classList.toggle("scrolled", window.scrollY > 8); ticking = false; };
     upd(); addEventListener("scroll", function () { if (!ticking) { requestAnimationFrame(upd); ticking = true; } }, { passive: true });
+  }
+
+  // Long documents: list the headings beside the text
+  var doc = document.querySelector("section > .prose"), heads = doc ? doc.querySelectorAll("h2") : [];
+  if (heads.length > 3) {
+    var toc = document.createElement("nav"), label = document.createElement("p");
+    toc.className = "toc"; toc.setAttribute("aria-label", "On this page");
+    label.textContent = "On this page"; toc.appendChild(label);
+    heads.forEach(function (h, i) {
+      if (!h.id) h.id = "s" + (i + 1);
+      var a = document.createElement("a"); a.href = "#" + h.id; a.textContent = h.textContent; toc.appendChild(a);
+    });
+    doc.parentNode.appendChild(toc);
   }
 
   // Footer year

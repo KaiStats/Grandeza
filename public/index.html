@@ -6,217 +6,35 @@
 <title>Maya, the AI front desk for your business | Grandeza</title>
 <link rel="canonical" href="https://grandeza.io/">
 <meta name="description" content="Maya answers your customers, books them in, and brings you only what needs you. Day and night, in English and Spanish. $49.99 a month, from Grandeza.">
-<meta name="theme-color" content="#04131d">
+<meta name="theme-color" content="#0a1b2b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Grandeza">
 <meta property="og:title" content="Maya runs the front desk. You run the business.">
 <meta property="og:description" content="Maya answers your customers, books them in, and brings you only what needs you. Day and night, in English and Spanish. $49.99 a month, from Grandeza.">
 <meta property="og:url" content="https://grandeza.io/">
-<meta property="og:image" content="https://grandeza.io/img/og-maya.jpg">
+<meta property="og:image" content="https://grandeza.io/img/og-maya.jpg?v=20270102">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Maya, Grandeza's AI front desk">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Maya runs the front desk. You run the business.">
 <meta name="twitter:description" content="Maya answers your customers, books them in, and brings you only what needs you. Day and night, in English and Spanish. $49.99 a month, from Grandeza.">
-<meta name="twitter:image" content="https://grandeza.io/img/og-maya.jpg">
+<meta name="twitter:image" content="https://grandeza.io/img/og-maya.jpg?v=20270102">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/img/maya-1200.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/home.css?v=20270103">
 <script type="speculationrules">
 {"prefetch":[{"source":"list","urls":["/scan","/pricing"]}]}
 </script>
-<style>
-/* Hallmark · shape: Marquee Hero · genre: atmospheric · theme: brand · redesign: full
- * paper: oklch(17.8% 0.030 238) · accent: oklch(78.1% 0.121 69) · display: Archivo · body: Archivo · hero: Stage · nav: masthead · footer: letter close · signature: Maya's live chat, standing on her stage
- * axes: dark/grotesk-heavy/warm · posture: Stage · contrast: pass · fold: pass · draw: b859df · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V4 · weakest: R, the first screen carries a portrait, a live panel, two actions and a disclosure; cut the second filled button to an outline and dropped the two-sided mask so the portrait reads as one subject */
-/* waive 44c · the portrait bleeds off the right edge by design: she is centred in her own square, so any crop that keeps her inside the container puts her face behind Maya's chat. The mask fades her out where the panel meets her */
-/* waive 39b · Maya's suggestion chips stand 36px with a 44px hit target: they are app UI inside her panel, not controls on the page, and a 48px chip turns her chat into a form */
-/* answered 58 · 762 words: 23 of them are the #can list, the only complete statement of what she does and the thing a buyer came to read; the hero itself holds 41 */
-/* answered 58 · h1 runs 9 words: "Maya runs the front desk. You run the business." is the offer and the trade in one line, and losing either half loses the argument */
-/* answered 76 · the portraits load over the server (see the --url tier); the file tier reads /img from disk, where an absolute path has no root */
-/* waive at:light-sections · the night-to-dawn arc is the page's own argument (the shop is closed, then it is morning), not a light section that wandered into a dark build */
-@import url("/assets/tokens.css");
-@import url("/assets/base.css");
-/* Every colour comes from Maya's portrait: the night behind her, her blazer, her gold sweater.
-   The page starts at night, when the shop is closed, and moves to the morning after. */
-@font-face{font-family:"Archivo";src:url("/assets/fonts/archivo-latin.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{
-  /* The brand's own names, now aliases of the Hallmark tokens in /assets/tokens.css (Floor 1). */
-  --night:#04131d;--blazer:#22305a;--gold:#eaa95c;--gold-lit:#f6bd78;--dawn:#e8eff6;--paper:#fbfcfe;--ink:#0d1c2b;--soft:#46586a;
-  --rule:#c3d0dc;--link:#22305a;
-  /* Ink that sits on the night and on the blazer. These never swap with the light
-     scheme: the dark sections stay dark in both. The single easiest mistake on this
-     site is reaching for --color-ink here and watching the headline go out. */
-  --on-night:#eef4f9;--on-night-2:#d5dfe9;--on-night-3:#cfdae5;--on-night-4:#a9bac9;
-  --on-blazer-2:#d3dbec;--on-blazer-3:#c2cce2;--on-gold:#1c1003;--on-gold-2:#3b2408;
-  --star-now:#d9872b;--star-next:#8496a7;
-  --veil:rgba(238,244,249,.22);--veil-soft:rgba(238,244,249,.14);
-  --mask-ink:#000;--screen:#fcfdff;--shadow-night:rgba(4,19,29,.6);
-  /* one column gap for every multi-column section on the page (F15) */
-  --col-gap:clamp(36px,5vw,72px);
-  /* read by the chat (assets/maya.js) and the cookie notice */
-  --font-body:"Archivo",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-display:var(--font-body);
-  --bg:var(--dawn);--surface:#f4f8fb;--surface-2:#fff;--ink-soft:var(--soft);--ink-faint:#566778;
-  --line:#d5dfe8;--line-strong:#7d8d9a;--accent:#8a5212;
-  color-scheme:light;
-}
-html,body{overflow-x:clip}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--dawn);color:var(--ink);font:400 1.0625rem/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
-ul,ol{list-style:none}
-img,svg{display:block;max-width:100%}img{height:auto}
-a{color:var(--link);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
-.top :focus-visible,.hero :focus-visible,.night :focus-visible,.safe :focus-visible,.close :focus-visible,footer :focus-visible{outline-color:var(--on-night)}
-.wrap{width:min(1240px,100% - 2*clamp(20px,4vw,48px));margin-inline:auto}
-h1,h2{font-weight:800;font-stretch:112%;letter-spacing:-.022em;line-height:1.04;text-wrap:balance}
-h1{font-size:clamp(2.55rem,1.55rem + 3.3vw,4.15rem)}
-h2{font-size:clamp(1.95rem,1.4rem + 2vw,3.05rem)}
-h3{font-size:1.25rem;font-weight:600;line-height:1.25}
-.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.skip:focus{width:auto;height:auto;clip-path:none;left:16px;top:12px;z-index:99;background:var(--night);color:var(--on-night);padding:12px 16px;border-radius:8px}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:8px;border:2px solid transparent;
-  font:600 1.02rem/1.2 var(--font-body);text-decoration:none;cursor:pointer;text-align:center}
-.btn-gold{background:var(--gold);color:var(--on-gold)}.btn-gold:hover{background:var(--gold-lit)}
-.btn-line{background:none;color:var(--on-night);border-color:color-mix(in oklab,var(--on-night) 42%,transparent)}.btn-line:hover{border-color:var(--on-night)}
-.btn-ink{background:var(--ink);color:var(--paper)}.btn-ink:hover{background:var(--blazer)}
-.btn:active,.biz button:active{transform:translateY(1px)}
-.btn:disabled,.btn[aria-disabled="true"],.biz button:disabled{opacity:.55;cursor:not-allowed}
-
-/* top bar */
-.top{position:sticky;top:0;z-index:50;background:var(--night);color:var(--on-night);border-bottom:1px solid color-mix(in oklab,var(--on-night) 10%,transparent)}
-.top .wrap{display:flex;align-items:center;gap:32px;height:68px}
-.brand{display:flex;align-items:center;gap:8px;color:var(--on-night);text-decoration:none;font-weight:800;font-stretch:112%;font-size:1.28rem;letter-spacing:-.01em}
-.seal{width:32px;height:32px;flex:none}
-.top nav{display:flex;gap:24px;margin-left:auto}
-.top nav a{color:var(--on-night-3);text-decoration:none;font-size:1rem}.top nav a:hover{color:var(--on-night);text-decoration:underline}
-.top .btn{min-height:44px;padding:0 16px;font-size:.96rem}
-
-/* night: Maya at the desk, with the real chat beside her */
-/* Hero · Stage (layout.md § 6): the copy on five columns, Maya's stage on seven.
-   She bleeds off the right edge and her chat stands on her, so the first screen is
-   one subject and one panel, not three things competing down the middle. */
-.hero{position:relative;background:var(--night);color:var(--on-night);overflow:clip;isolation:isolate}
-/* the one bloom atmospheric allows: fixed, 26% of the canvas, never animated (29 at) */
-.hero::before{content:"";position:absolute;z-index:0;top:-6%;right:6%;width:26%;aspect-ratio:1;pointer-events:none;
-  background:radial-gradient(circle,color-mix(in oklab,var(--gold) 30%,transparent),transparent 70%)}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
-  gap:var(--col-gap);align-items:center;min-height:min(820px,calc(100svh - 68px));padding-block:clamp(40px,5vw,64px)}
-.hero .copy{position:relative;z-index:2;max-width:34rem}
-.hero h1{max-width:15ch}
-.hero .lede{margin-top:24px;font-size:var(--text-lead);line-height:1.5;color:var(--on-night-2);max-width:34ch}
-.hero .ai{margin-top:20px;font-size:.95rem;color:var(--on-night-4);max-width:44ch}
-.hero .stage{position:relative;min-height:min(660px,68svh);display:grid;align-items:end;justify-items:start}
-.hero .face{position:absolute;z-index:0;bottom:0;right:clamp(-180px,-11vw,-80px);height:116%;width:auto;max-width:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,var(--mask-ink) 44%),linear-gradient(var(--mask-ink) 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,var(--mask-ink) 44%),linear-gradient(var(--mask-ink) 86%,transparent 100%);mask-composite:intersect}
-.chat{position:relative;z-index:2;width:min(392px,100%);height:min(560px,calc(100svh - 168px));min-height:470px;
-  border-radius:14px;background:var(--screen);color:var(--ink);box-shadow:0 30px 70px -20px var(--shadow-night);overflow:hidden}
-.chat noscript{display:block;padding:24px}
-/* On a phone the first screen holds the headline, one sentence, one action and Maya.
-   The price keeps its own button at /pricing and in the price band below (Kai, 1 Jan 2027). */
-@media (max-width:40rem){.hero .acts .btn-line{display:none}}
-
-section{padding-block:clamp(72px,9vw,124px)}
-.lead{margin-top:20px;max-width:38rem;font-size:1.15rem;color:var(--soft)}
-.fine{margin-top:24px;max-width:46rem;font-size:1rem;color:var(--ink-faint)}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-
-/* what she does: the star from her necklace, solid when it's ready and an outline when it's next */
-.st{width:22px;height:22px;flex:none}
-.now .st{fill:var(--star-now);stroke:var(--star-now);stroke-width:1.6;stroke-linejoin:round}
-.next .st{fill:none;stroke:var(--star-next);stroke-width:1.8;stroke-linejoin:round}
-.key{display:flex;gap:28px;margin-top:20px;font-weight:600}
-.key span{display:flex;align-items:center;gap:8px}
-.can{columns:3;column-gap:var(--col-gap);margin-top:clamp(32px,4vw,56px)}
-.grp{break-inside:avoid;padding-bottom:48px}
-.grp h3{font-size:1.5rem;font-weight:800;font-stretch:112%;letter-spacing:-.012em;padding-bottom:16px;border-bottom:2px solid var(--ink)}
-.grp li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);line-height:1.42}
-.grp .st{margin-top:1px}.grp .next{color:var(--soft)}
-
-/* one night, four businesses */
-.night{background:var(--blazer);color:var(--on-night)}
-.night h2{max-width:20ch}
-.night .lead{color:var(--on-blazer-2);max-width:48ch}
-.night-log{margin-top:clamp(32px,4vw,56px);border-top:2px solid var(--on-night)}
-.night-log li{display:grid;grid-template-columns:170px minmax(0,1.1fr) minmax(0,1fr) 130px;gap:8px var(--col-gap);padding:24px 0;border-bottom:1px solid var(--veil);align-items:start}
-.night-log time{display:block;font-weight:800;font-stretch:112%;font-size:1.15rem}
-.night-log li>div span{color:var(--on-blazer-3)}
-.night-log q{font-size:1.32rem;line-height:1.34;font-weight:600;quotes:"\201C" "\201D"}
-.night-log p{color:var(--on-blazer-2)}
-.night-log .to{font-weight:600;color:var(--on-blazer-3)}.night-log .need{color:var(--gold)}
-.night .fine{color:var(--on-blazer-3)}.night a{color:var(--on-night)}
-
-/* what she leaves to you */
-.yours{background:var(--paper)}
-.yours .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px var(--col-gap)}
-.yours dl>div{padding:20px 0;border-top:1px solid var(--rule)}
-.yours dl>div:first-child{border-top:0;padding-top:4px}
-.yours dt{font-weight:600;font-size:1.25rem}
-.yours dd{color:var(--soft);margin-top:4px}
-
-/* who she's for: each name starts a chat about that business */
-.biz{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
-.biz button{font:600 1.1rem/1.2 var(--font-body);color:var(--ink);background:var(--paper);border:1.5px solid var(--rule);border-radius:8px;min-height:48px;padding:12px 16px;white-space:nowrap;cursor:pointer}
-.biz button:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-
-/* price, and the seal as her reference */
-.price-band{background:var(--gold);color:var(--on-gold)}
-.price-band .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px var(--col-gap);align-items:center}
-.price-band h2{font-size:clamp(2.6rem,1.5rem + 4.6vw,5.2rem);font-variant-numeric:tabular-nums}
-.price-band .lead{color:var(--on-gold-2);font-size:1.25rem}
-.price-band .btn{background:var(--on-gold);color:var(--paper)}.price-band .btn:hover{background:var(--blazer)}
-.safe{background:var(--night);color:var(--on-night-2);border-radius:14px;padding:clamp(24px,3vw,40px)}
-.safe .seal{width:52px;height:52px;margin-bottom:16px}
-.safe h3{color:var(--on-night)}.safe p{margin-top:12px}.safe a{color:var(--gold)}
-
-/* close */
-.close{position:relative;background:var(--night);color:var(--on-night);overflow:hidden;padding-block:0}
-.close .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;align-items:end;gap:var(--col-gap)}
-.close .txt{padding-block:clamp(72px,9vw,120px)}
-.close .lead{color:var(--on-night-2)}
-.close img{width:380px;-webkit-mask-image:radial-gradient(circle at 50% 46%,var(--mask-ink) 46%,transparent 70%);mask-image:radial-gradient(circle at 50% 46%,var(--mask-ink) 46%,transparent 70%)}
-footer{background:var(--night);color:var(--on-night-4);border-top:1px solid var(--veil-soft);padding:120px 0 96px;font-size:1rem}
-footer a{color:var(--on-night-3);text-decoration:none}footer a:hover{text-decoration:underline}
-.foot{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:var(--col-gap)}
-.foot h3{color:var(--on-night);font-size:1rem;margin-bottom:12px}.foot li{padding:4px 0}
-.foot p{margin-top:16px;max-width:26rem}
-.legal{margin-top:40px;font-size:.92rem;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
-
-@media (max-width:1300px){.hero .wrap{grid-template-columns:minmax(0,1fr) 360px}.hero .face{left:calc(50% - 370px)}h1{font-size:clamp(2.4rem,1.2rem + 3vw,3.3rem)}.hero .copy{max-width:25rem}}
-@media (max-width:1120px){
-  .hero .wrap{display:block;min-height:0;padding-block:clamp(28px,5vw,48px) 48px}
-  .hero .face{position:relative;left:50%;transform:translateX(-50%);height:auto;width:min(560px,112vw);margin-bottom:-132px;
-    -webkit-mask-image:linear-gradient(transparent 0,var(--mask-ink) 14%,var(--mask-ink) 58%,transparent 92%);-webkit-mask-composite:source-over;mask-image:linear-gradient(transparent 0,var(--mask-ink) 14%,var(--mask-ink) 58%,transparent 92%);mask-composite:add}
-  .hero .copy{max-width:36rem;margin-inline:auto}
-  .chat{height:540px;min-height:0;max-width:36rem;margin:32px auto 0}
-  .top nav{display:none}.top .btn{margin-left:auto}
-  .night-log li{grid-template-columns:150px 1fr;gap:8px 20px}
-  .night-log li>:nth-child(n+3){grid-column:2}
-  .yours .wrap,.price-band .wrap{grid-template-columns:minmax(0,1fr)}
-  .can{columns:2}
-  .close .wrap{grid-template-columns:minmax(0,1fr)}.close .txt{padding-bottom:0}.close img{margin-inline:auto;width:min(340px,86vw)}
-  .foot{grid-template-columns:repeat(2,minmax(0,1fr))}.foot>:first-child{grid-column:1/-1}
-}
-@media (max-width:620px){
-  .can{columns:1}
-  .night-log li{grid-template-columns:1fr}.night-log li>:nth-child(n+3){grid-column:1}
-  .top .btn{padding:0 12px;font-size:.92rem;white-space:nowrap}.brand{font-size:1.14rem;gap:8px}.seal{width:28px;height:28px}
-  .acts .btn{width:100%}
-  .hero .face{margin-bottom:-112px}
-}
-</style>
+<script>/* Maya only moves when the browser can draw her and the visitor hasn't asked for less motion or less data. */
+try{if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&!(navigator.connection&&navigator.connection.saveData)&&window.IntersectionObserver&&document.createElement("canvas").getContext("webgl"))document.documentElement.classList.add("live")}catch(e){}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
-<body>
+<body class="at-door">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap">
+<header class="top dark">
+  <div class="in">
     <a class="brand" href="/" aria-label="Grandeza home"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><path fill="#e0b667" d="M20 1.5l4.6 3.3 5.6-.5 2.1 5.2 4.6 3.3-1.6 5.4 1.6 5.4-4.6 3.3-2.1 5.2-5.6-.5L20 38.5l-4.6-3.3-5.6.5-2.1-5.2-4.6-3.3L4.7 21.7 3.1 16.3l4.6-3.3 2.1-5.2 5.6.5z"/><path fill="none" stroke="#04131d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M13.5 20.2l4.4 4.3 8.6-9"/></svg> Grandeza</a>
     <nav aria-label="Main">
       <a href="#can">What she does</a>
@@ -229,53 +47,97 @@ footer a{color:var(--on-night-3);text-decoration:none}footer a:hover{text-decora
 </header>
 
 <main id="main">
-  <div class="hero">
-    <div class="wrap">
-      <div class="copy">
-        <h1>Maya runs the front desk. <br>You run the business.</h1>
-        <p class="lede">She answers your customers, books them in, and brings you only what needs you. Day and night, in English and Spanish.</p>
-        <div class="acts">
-          <button class="btn btn-gold" type="button" data-maya-open="I’d like you for my business. What do you need from me?">Get Maya</button>
-          <a class="btn btn-line" href="#pricing">$49.99 a month</a>
+  <div class="room dark" data-step="0">
+    <div class="pin">
+      <picture>
+        <source media="(prefers-reduced-motion:reduce) and (max-aspect-ratio:7/10)" srcset="/assets/maya/idle-s.webp?v=20270102">
+        <source media="(prefers-reduced-motion:reduce)" srcset="/assets/maya/idle.webp?v=20270102">
+        <source media="(max-aspect-ratio:7/10)" srcset="/assets/maya/walk-s.webp?v=20270102">
+        <img class="film" src="/assets/maya/walk.webp?v=20270102" width="1280" height="720" alt="Maya, the AI front desk, walking across a bright office toward you" fetchpriority="high">
+      </picture>
+      <canvas class="film" aria-hidden="true"></canvas>
+      <div class="shade"></div>
+      <p class="clock" aria-hidden="true"></p>
+      <canvas class="film cut" aria-hidden="true"></canvas>
+      <button class="still" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14M17 5v14"/></svg><span>Pause Maya</span></button>
+
+      <div class="hello">
+        <h1><span>Maya runs the front desk. </span><span>You run the business.</span></h1>
+        <p class="lead">She answers your customers, books them in, and brings you only what needs you. Day and night, in English and Spanish.</p>
+        <div class="do">
+          <div class="acts">
+            <button class="btn btn-gold" type="button" data-maya-open="I’d like you for my business. What do you need from me?">Get Maya</button>
+            <a class="btn btn-line price-link" href="#pricing">$49.99 a month</a>
+            <button class="btn btn-line tourbtn" type="button"><img src="/img/maya-face-128.webp?v=20270102" width="38" height="38" alt="">Let Maya show you around</button>
+          </div>
+          <form class="ask">
+            <label class="vh" for="q">Ask Maya a question</label>
+            <input id="q" name="q" type="text" autocomplete="off" maxlength="500" placeholder="Ask Maya anything">
+            <button type="submit" aria-label="Send your question"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+          </form>
+          <button class="ask-go" type="button" data-maya-open="" hidden></button>
+          <p class="ai">Maya is an AI, and she says so. Ask her something and she answers you herself.</p>
         </div>
-        <p class="ai">Maya is an AI, and she says so. This chat is really her, so try her.</p>
       </div>
-      <div class="stage">
-        <img class="face" src="/img/maya-1200.webp" width="1200" height="1200" alt="Maya, the AI front desk, smiling at her desk at night" fetchpriority="high">
-        <div class="chat" data-maya-inline><noscript>Maya’s chat needs JavaScript. You can email <a href="mailto:Kai@grandeza.io">Kai@grandeza.io</a> instead.</noscript></div>
-      </div>
+
+      <section class="shift" id="how" aria-labelledby="how-h">
+        <div class="open">
+          <h2 id="how-h">Four businesses were closed last night. Maya wasn’t.</h2>
+          <p class="lead">The old way is voicemail, a missed call, and ringing someone back tomorrow. This is the other way: a front desk that never sleeps.</p>
+        </div>
+        <ol>
+          <li><header><time datetime="21:12">9:12 pm</time> <span class="biz">Plumbing company</span></header><q>Water heater’s leaking. Can someone come tomorrow?</q><p class="did">Booked the 8 am visit and took down the address.</p><p class="to">Done</p></li>
+          <li><header><time datetime="22:40">10:40 pm</time> <span class="biz">Hair salon</span></header><q lang="es">¿Tienen cita el sábado?</q><p class="did">Answered in Spanish and booked Saturday at 10.</p><p class="to">Done</p></li>
+          <li><header><time datetime="23:47">11:47 pm</time> <span class="biz">Heating company</span></header><q>I smell gas by the furnace.</q><p class="did">Told them to get out and call 911 before anything else.</p><p class="to need">Needs you</p></li>
+          <li><header><time datetime="06:30">6:30 am</time> <span class="biz">Tutoring business</span></header><q>You charged me twice. I want my money back.</q><p class="did">Took the details. She didn’t argue, and she didn’t promise a refund.</p><p class="to need">Needs you</p></li>
+        </ol>
+        <p class="fine">Examples, not real customers. See a whole conversation at our <a href="/demo/law-intake">made-up law firm</a>.</p>
+      </section>
     </div>
   </div>
 
-  <section id="can">
-    <div class="wrap">
-      <h2>Everything she can take off your plate</h2>
-      <p class="key"><span class="now"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg> Ready now</span><span class="next"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg> Coming next</span></p>
-      <div class="can"><div class="grp"><h3>Answers your customers</h3><ul><li class="now"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Chats on your website, day and night<span class="vh">, ready now</span></span></li><li class="now"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Speaks English and Spanish<span class="vh">, ready now</span></span></li><li class="now"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Answers from what you’ve approved, and nothing else<span class="vh">, ready now</span></span></li><li class="now"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Spots an emergency and says who to call first<span class="vh">, ready now</span></span></li><li class="next"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Texts back every call you miss<span class="vh">, coming next</span></span></li></ul></div><div class="grp"><h3>Fills your calendar</h3><ul><li class="now"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Books real openings while you’re busy<span class="vh">, ready now</span></span></li><li class="now"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Lets customers move or cancel their own visits<span class="vh">, ready now</span></span></li><li class="next"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Sends reminders so people show up<span class="vh">, coming next</span></span></li><li class="next"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Offers a cancelled spot to your waitlist<span class="vh">, coming next</span></span></li><li class="next"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Works with Google and Outlook calendars<span class="vh">, coming next</span></span></li></ul></div><div class="grp"><h3>Gets you paid</h3><ul><li class="next"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Takes deposits when people book<span class="vh">, coming next</span></span></li><li class="next"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Sends invoices with a link to pay<span class="vh">, coming next</span></span></li><li class="next"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Follows up on overdue bills<span class="vh">, coming next</span></span></li><li class="next"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Reads your receipts and files them in QuickBooks<span class="vh">, coming next</span></span></li></ul></div><div class="grp"><h3>Brings people back</h3><ul><li class="next"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Follows up on quotes that went quiet<span class="vh">, coming next</span></span></li><li class="next"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Asks happy customers for a review<span class="vh">, coming next</span></span></li><li class="next"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Drafts replies to your Google reviews<span class="vh">, coming next</span></span></li><li class="next"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Finds customers you haven’t seen in months<span class="vh">, coming next</span></span></li></ul></div><div class="grp"><h3>Keeps you in charge</h3><ul><li class="now"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>One dashboard: what needs you, what’s booked<span class="vh">, ready now</span></span></li><li class="now"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Waits for your yes on money and refunds<span class="vh">, ready now</span></span></li><li class="now"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Passes new customers to your CRM through Zapier<span class="vh">, ready now</span></span></li><li class="next"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Takes orders by text, like “closed Friday”<span class="vh">, coming next</span></span></li><li class="next"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><span>Sends you a morning brief<span class="vh">, coming next</span></span></li></ul></div></div>
+  <section id="can" class="can">
+    <h2>Everything she can take off your plate</h2>
+    <div class="now">
+      <h3><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg> Ready now</h3>
+      <ul>
+        <li>Chats on your website, day and night</li><li>Speaks English and Spanish</li><li>Answers from what you’ve approved, and nothing else</li><li>Spots an emergency and says who to call first</li><li>Books real openings while you’re busy</li><li>Lets customers move or cancel their own visits</li><li>One dashboard: what needs you, what’s booked</li><li>Waits for your yes on money and refunds</li><li>Passes new customers to your CRM through Zapier</li>
+      </ul>
+    </div>
+    <div class="next">
+      <h3><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg> Coming next</h3>
+      <ul>
+        <li>Texts back every call you miss</li><li>Sends reminders so people show up</li><li>Offers a cancelled spot to your waitlist</li><li>Works with Google and Outlook calendars</li><li>Takes deposits when people book</li><li>Sends invoices with a link to pay</li><li>Follows up on overdue bills</li><li>Reads your receipts and files them in QuickBooks</li><li>Follows up on quotes that went quiet</li><li>Asks every customer for a review</li><li>Drafts replies to your Google reviews</li><li>Finds customers you haven’t seen in months</li><li>Takes orders by text, like “closed Friday”</li><li>Sends you a morning brief</li>
+      </ul>
       <p class="fine">Texting needs the phone carriers to approve each business first, and payments need your own Stripe account. Answering phone calls comes later. We’ll say so here when she can.</p>
     </div>
   </section>
 
-  <section id="how" class="night">
-    <div class="wrap">
-      <h2>Four businesses were closed last night. Maya wasn’t.</h2>
-      <p class="lead">The old way is voicemail, a missed call, and ringing someone back tomorrow. This is the other way: a front desk that never sleeps.</p>
-      <ol class="night-log">
-        <li><div><time datetime="21:12">9:12 pm</time><span>Plumbing company</span></div><q>Water heater’s leaking. Can someone come tomorrow?</q><p>Booked the 8 am visit and took down the address.</p><p class="to">Done</p></li>
-        <li><div><time datetime="22:40">10:40 pm</time><span>Hair salon</span></div><q lang="es">¿Tienen cita el sábado?</q><p>Answered in Spanish and booked Saturday at 10.</p><p class="to">Done</p></li>
-        <li><div><time datetime="23:47">11:47 pm</time><span>Heating company</span></div><q>I smell gas by the furnace.</q><p>Told them to get out and call 911 before anything else.</p><p class="to need">Needs you</p></li>
-        <li><div><time datetime="06:30">6:30 am</time><span>Tutoring business</span></div><q>You charged me twice. I want my money back.</q><p>Took the details. She didn’t argue, and she didn’t promise a refund.</p><p class="to need">Needs you</p></li>
-      </ol>
-      <p class="fine">Examples, not real customers. To see a whole conversation from hello to hand-off, try her at our <a href="/demo/law-intake">made-up law firm</a>.</p>
+  <section class="desk dark">
+    <video class="film" poster="/assets/maya/desk.webp?v=20270102" width="1280" height="720" muted playsinline preload="none" aria-label="Maya at her desk, talking about the calendar"></video>
+    <div class="shade"></div>
+    <div class="txt">
+      <h2>She books the job while you’re on one.</h2>
+      <p class="lead">Only real openings. Customers can move or cancel their own visit, and your dashboard shows what’s booked.</p>
+      <div class="day">
+        <h3>Tomorrow, as an example</h3>
+        <ul>
+          <li class="slot"><span>8:00</span><b>Water heater, new customer</b></li>
+          <li><span>9:30</span><span>Already booked</span></li>
+          <li><span>11:00</span><b>Open</b></li>
+          <li><span>1:00</span><span>Already booked</span></li>
+        </ul>
+      </div>
+      <button class="hear" type="button" data-hear="desk"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#eaa95c"/><path d="M17.5 14l13 8-13 8z" fill="#1c1003"/></svg><span>Hear it from Maya</span></button>
     </div>
   </section>
 
-  <section class="yours">
-    <div class="wrap">
-      <div>
-        <h2>She answers. You decide.</h2>
-        <p class="lead">You tell Maya what she may say about your business. When something is your call, she stops and brings it to you.</p>
-      </div>
+  <section class="decide">
+    <div class="who-stand"><img src="/assets/maya/decide.webp?v=20270102" width="640" height="720" alt="Maya, smiling, hands together" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+    <div class="txt">
+      <h2>She answers. You decide.</h2>
+      <p class="lead">You tell Maya what she may say about your business. When something is your call, she stops and brings it to you.</p>
+      <button class="hear" type="button" data-hear="decide"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#eaa95c"/><path d="M17.5 14l13 8-13 8z" fill="#1c1003"/></svg><span>Hear it from Maya</span></button>
       <dl>
         <div><dt>Refunds and discounts</dt><dd>She never agrees to one. You get the details and the customer’s own words.</dd></div>
         <div><dt>Complaints</dt><dd>She stays polite, doesn’t argue, and puts it at the top of your list.</dd></div>
@@ -285,55 +147,61 @@ footer a{color:var(--on-night-3);text-decoration:none}footer a:hover{text-decora
     </div>
   </section>
 
-  <section id="who">
-    <div class="wrap">
-      <h2>She already knows your kind of business.</h2>
-      <p class="lead">Each one comes with its own urgent words, its own rules, and things she must never say. Pick yours and ask her.</p>
-      <div class="biz"><button type="button" data-maya-open="I run a plumbing company. What would you do for me?">Plumbing</button><button type="button" data-maya-open="I run a heating and air company. What would you do for me?">Heating and air</button><button type="button" data-maya-open="I run an electrical company. What would you do for me?">Electrical</button><button type="button" data-maya-open="I run a roofing company. What would you do for me?">Roofing</button><button type="button" data-maya-open="I run a landscaping company. What would you do for me?">Landscaping</button><button type="button" data-maya-open="I run a cleaning company. What would you do for me?">Cleaning</button><button type="button" data-maya-open="I run a pest control company. What would you do for me?">Pest control</button><button type="button" data-maya-open="I run a moving company. What would you do for me?">Moving</button><button type="button" data-maya-open="I run an auto repair shop. What would you do for me?">Auto repair</button><button type="button" data-maya-open="I run a salon. What would you do for me?">Salons and barbers</button><button type="button" data-maya-open="I run a gym. What would you do for me?">Fitness</button><button type="button" data-maya-open="I run a tutoring business. What would you do for me?">Tutoring</button><button type="button" data-maya-open="I run a kids’ activity business. What would you do for me?">Camps and kids’ activities</button><button type="button" data-maya-open="I run a pet grooming shop. What would you do for me?">Pet grooming</button><button type="button" data-maya-open="I run a restaurant. What would you do for me?">Restaurants and catering</button><button type="button" data-maya-open="I run an events business. What would you do for me?">Events and photography</button><button type="button" data-maya-open="I run a chauffeur service. What would you do for me?">Chauffeured rides</button><button type="button" data-maya-open="I run a boutique. What would you do for me?">Boutiques</button><button type="button" data-maya-open="I run a real estate business. What would you do for me?">Real estate</button><button type="button" data-maya-open="I run a property management company. What would you do for me?">Property management</button><button type="button" data-maya-open="I run an insurance agency. What would you do for me?">Insurance</button><button type="button" data-maya-open="I run an accounting firm. What would you do for me?">Accounting</button><button type="button" data-maya-open="I run a law firm. What would you do for me?">Law firms</button></div>
-      <p class="fine">Don’t see yours? Ask her anyway. Medical and dental offices need a privacy agreement first, so <a href="mailto:Kai@grandeza.io">write to us</a>.</p>
-    </div>
+  <section id="who" class="trades dark">
+    <h2>She already knows your kind of business.</h2>
+    <p class="lead">Each one comes with its own urgent words, its own rules, and things she must never say. Pick yours and ask her.</p>
+    <ul>
+      <li><button type="button" data-maya-open="I run a plumbing company. What would you do for me?">Plumbing</button></li><li><button type="button" data-maya-open="I run a heating and air company. What would you do for me?">Heating and air</button></li><li><button type="button" data-maya-open="I run an electrical company. What would you do for me?">Electrical</button></li><li><button type="button" data-maya-open="I run a roofing company. What would you do for me?">Roofing</button></li><li><button type="button" data-maya-open="I run a landscaping company. What would you do for me?">Landscaping</button></li><li><button type="button" data-maya-open="I run a cleaning company. What would you do for me?">Cleaning</button></li><li><button type="button" data-maya-open="I run a pest control company. What would you do for me?">Pest control</button></li><li><button type="button" data-maya-open="I run a moving company. What would you do for me?">Moving</button></li><li><button type="button" data-maya-open="I run an auto repair shop. What would you do for me?">Auto repair</button></li><li><button type="button" data-maya-open="I run a salon. What would you do for me?">Salons and barbers</button></li><li><button type="button" data-maya-open="I run a gym. What would you do for me?">Fitness</button></li><li><button type="button" data-maya-open="I run a tutoring business. What would you do for me?">Tutoring</button></li><li><button type="button" data-maya-open="I run a kids’ activity business. What would you do for me?">Camps and kids’ activities</button></li><li><button type="button" data-maya-open="I run a pet grooming shop. What would you do for me?">Pet grooming</button></li><li><button type="button" data-maya-open="I run a restaurant. What would you do for me?">Restaurants and catering</button></li><li><button type="button" data-maya-open="I run an events business. What would you do for me?">Events and photography</button></li><li><button type="button" data-maya-open="I run a chauffeur service. What would you do for me?">Chauffeured rides</button></li><li><button type="button" data-maya-open="I run a boutique. What would you do for me?">Boutiques</button></li><li><button type="button" data-maya-open="I run a real estate business. What would you do for me?">Real estate</button></li><li><button type="button" data-maya-open="I run a property management company. What would you do for me?">Property management</button></li><li><button type="button" data-maya-open="I run an insurance agency. What would you do for me?">Insurance</button></li><li><button type="button" data-maya-open="I run an accounting firm. What would you do for me?">Accounting</button></li><li><button type="button" data-maya-open="I run a law firm. What would you do for me?">Law firms</button></li>
+    </ul>
+    <p class="fine">Don’t see yours? Ask her anyway. Medical and dental offices need a privacy agreement first, so <a href="mailto:Kai@grandeza.io">write to us</a>.</p>
   </section>
 
-  <section class="price-band" id="pricing">
-    <div class="wrap">
-      <div>
-        <h2>$49.99 a month</h2>
-        <p class="lead">She starts with everything marked ready now.</p>
-        <div class="acts"><button class="btn btn-gold" type="button" data-maya-open="I’d like you for my business. What do you need from me?">Get Maya</button></div>
-      </div>
-      <div class="safe">
-        <svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><path fill="#e0b667" d="M20 1.5l4.6 3.3 5.6-.5 2.1 5.2 4.6 3.3-1.6 5.4 1.6 5.4-4.6 3.3-2.1 5.2-5.6-.5L20 38.5l-4.6-3.3-5.6.5-2.1-5.2-4.6-3.3L4.7 21.7 3.1 16.3l4.6-3.3 2.1-5.2 5.6.5z"/><path fill="none" stroke="#04131d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M13.5 20.2l4.4 4.3 8.6-9"/></svg>
-        <h3>Built by a compliance company</h3>
-        <p>Grandeza made Maya, and following the rules is where we started. Before she starts a text with anyone, she checks that they agreed to it, that they haven’t said stop, that it’s a decent hour where they live, and that they haven’t heard from you too often.</p>
-        <p>Already using a bot? <a href="/scan">See if it’s legal, free, in three minutes.</a></p>
-      </div>
+  <section class="price" id="pricing">
+    <div class="txt">
+      <h2>$49.99 <small>a month</small></h2>
+      <p class="lead">She starts with everything marked ready now.</p>
+      <div class="acts"><button class="btn btn-ink" type="button" data-maya-open="I’d like you for my business. What do you need from me?">Get Maya</button></div>
+      <button class="hear" type="button" data-hear="hire"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#1c1003"/><path d="M17.5 14l13 8-13 8z" fill="#eaa95c"/></svg><span>Hear it from Maya</span></button>
     </div>
+    <div class="who-stand"><img src="/assets/maya/hire.webp?v=20270102" width="480" height="720" alt="Maya standing, ready to start" loading="lazy"><canvas aria-hidden="true"></canvas></div>
   </section>
 
-  <section class="close">
-    <div class="wrap">
-      <div class="txt">
-        <h2>Someone may be on your website tonight.</h2>
-        <p class="lead">Maya can be there when you aren’t.</p>
-        <div class="acts"><button class="btn btn-gold" type="button" data-maya-open="I’d like you for my business. What do you need from me?">Get Maya</button></div>
-      </div>
-      <img src="/img/maya-760.webp" width="760" height="760" alt="" loading="lazy">
+  <section class="safe dark">
+    <h2>Built by a compliance company</h2>
+    <div><p>Grandeza made Maya, and following the rules is where we started. Before she starts a text with anyone, she checks that they agreed to it, that they haven’t said stop, that it’s a decent hour where they live, and that they haven’t heard from you too often.</p>
+        <p>Already using a bot? <a href="/scan">See if it’s legal, free, in three minutes.</a></p></div>
+  </section>
+
+  <section class="close dark">
+    <img class="film" src="/assets/maya/night.webp?v=20270102" width="1280" height="720" alt="" loading="lazy">
+    <div class="shade"></div>
+    <div class="txt">
+      <h2>Someone may be on your website tonight.</h2>
+      <p class="lead">Maya can be there when you aren’t.</p>
+      <div class="acts"><button class="btn btn-gold" type="button" data-maya-open="I’d like you for my business. What do you need from me?">Get Maya</button></div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
+<footer class="dark">
+  <div>
     <div class="foot">
       <div><a class="brand" href="/"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><path fill="#e0b667" d="M20 1.5l4.6 3.3 5.6-.5 2.1 5.2 4.6 3.3-1.6 5.4 1.6 5.4-4.6 3.3-2.1 5.2-5.6-.5L20 38.5l-4.6-3.3-5.6.5-2.1-5.2-4.6-3.3L4.7 21.7 3.1 16.3l4.6-3.3 2.1-5.2 5.6.5z"/><path fill="none" stroke="#04131d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M13.5 20.2l4.4 4.3 8.6-9"/></svg> Grandeza</a><p>Maya, the AI front desk for your business, made by Grandeza.</p></div>
       <div><h3>Maya</h3><ul><li><a href="#can">What she does</a></li><li><a href="#who">Who she’s for</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/demo/law-intake">See a demo</a></li></ul></div>
       <div><h3>Compliance</h3><ul><li><a href="/scan">Free scan</a></li><li><a href="/product/hardening">Hardening</a></li><li><a href="/product/guardian">Guardian</a></li><li><a href="/tcpa-compliance-hvac-plumbing">TCPA guide</a></li></ul></div>
-      <div><h3>Company</h3><ul><li><a href="/about">About</a></li><li><a href="mailto:Kai@grandeza.io">Contact</a></li><li><a href="/security">Security</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/security">Security</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2027 Grandeza. Compliance engineering, not legal advice.</span><a href="#" data-gz-cookie-settings>Cookie settings</a></div>
   </div>
 </footer>
+
+<div class="tour" role="region" aria-label="Maya’s tour" hidden>
+  <img src="/img/maya-face-128.webp?v=20270102" width="52" height="52" alt="">
+  <p aria-live="polite"></p>
+  <div><button type="button" data-t="pause">Pause</button><button type="button" data-t="next">Next</button><button type="button" data-t="end">End tour</button></div>
+</div>
 <script src="/assets/consent.js?v=20270105" defer></script>
-<script src="/assets/maya.js?v=20270104" defer></script>
+<script src="/assets/maya.js?v=20270106" defer></script>
+<script src="/assets/home.js?v=20270102" defer></script>
 </body>
 </html>

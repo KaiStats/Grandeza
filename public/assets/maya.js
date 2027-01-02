@@ -98,7 +98,7 @@
     ".gz-maya-fab:focus-visible{outline:3px solid #0c1618;outline-offset:3px;box-shadow:0 0 0 3px #eef4f9,0 2px 8px rgba(0,0,0,.24),0 18px 40px -18px rgba(0,0,0,.55)}",
     ".gz-maya-fab[hidden]{display:none}",
     ".gz-maya-av{width:30px;height:30px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;",
-      "background:#22305a url(/img/maya-face-128.webp) center/cover}",
+      "background:#22305a url(/img/maya-face-128.webp?v=20270102) center/cover}",
     ".gz-maya-head .gz-maya-av{width:40px;height:40px}",
     ".gz-maya-panel.gz-maya-inline{position:static;width:100%;height:100%;border-radius:inherit;animation:none}",
     ".gz-maya-sent{align-self:flex-start;font-size:.82rem;line-height:1.45;color:var(--ink-soft,#42544f);padding:0 .2rem}",

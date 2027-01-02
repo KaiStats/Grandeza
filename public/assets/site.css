@@ -42,17 +42,16 @@
   --step-0:clamp(1rem,.97rem + .2vw,1.09rem);
   --step-1:clamp(1.18rem,1.1rem + .4vw,1.4rem);
   --step-2:clamp(1.5rem,1.35rem + .7vw,2rem);
-  --step-3:clamp(1.9rem,1.6rem + 1.3vw,2.8rem);
+  --step-3:clamp(2rem,1.3rem + 2.5vw,3.8rem);
   --step-hero:clamp(2.4rem,1.8rem + 2.6vw,4rem);
-  --step-display:clamp(2.6rem,1.15rem + 4.9vw,4.6rem);
+  --step-display:clamp(2.5rem,1.1rem + 4.6vw,5.2rem);
   --step-figure:clamp(3.4rem,1.2rem + 8vw,7.5rem);
-  --maxw:1180px;--maxw-prose:68ch;
+  --maxw:1920px;--maxw-prose:68ch;
   --radius:12px;--radius-sm:8px;--ease:cubic-bezier(.22,.61,.36,1);
-  --gut:clamp(1.1rem,4vw,2.4rem);--col-gap:clamp(1.8rem,4vw,3.4rem);
+  --gut:clamp(20px,4.4vw,72px);--col-gap:clamp(1.8rem,4vw,3.4rem);
   --sec-y:clamp(3.2rem,5.4vw,4.8rem);
   --brass-bright:#eaa95c;--fail:#b73a2c;--warn:#b8701c;--pass:#2a7f52;--panel-dark:#04131d;
-  /* Ink for the surfaces that are night in BOTH schemes (.page-hero, .cta-band,
-     .maya-plan). These never swap. Using --ink on one of them puts dark text on
+  /* Ink for the surfaces that are night in BOTH schemes (.page-hero, .cta-band,). These never swap. Using --ink on one of them puts dark text on
      dark ground: the single easiest mistake to make on this site. */
   --on-night:#eef4f9;--on-night-2:#d5dfe9;--on-night-3:#b3c4d2;--on-gold:#1c1003;
   --on-seal:#20180a;--cream:#fbf7ef;--cream-2:#f4efe6;
@@ -107,7 +106,7 @@ a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:5px}
 /* The night surfaces keep their own ring: --ink on night is dark on dark. */
-.page-hero :focus-visible,.maya-plan :focus-visible,.cta-band :focus-visible,.band-night :focus-visible{outline-color:var(--on-night)}
+.page-hero :focus-visible,.cta-band :focus-visible,.band-night :focus-visible{outline-color:var(--on-night)}
 img,svg{max-width:100%;display:block}
 .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
 /* Floor 9 allows no eyebrow. The class stays so old markup does not break
@@ -140,9 +139,9 @@ img,svg{max-width:100%;display:block}
   background:transparent;color:var(--ink-soft);cursor:pointer;transition:border-color .2s,color .2s;flex-shrink:0}
 .icon-btn:hover{border-color:var(--line-strong);color:var(--ink)}
 .menu-toggle{display:none}
-@media (max-width:800px){
-  .nav-links{position:fixed;inset:64px 0 auto 0;flex-direction:column;gap:0;background:var(--bg);
-    border-bottom:1px solid var(--line);padding:.5rem 1rem 1rem;margin:0}
+@media (max-width:960px){
+  .nav-links{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:var(--bg);
+    border-bottom:1px solid var(--line);padding:.5rem var(--gut) 1rem;margin:0}
   .nav-links a{padding:.9rem .4rem;border-bottom:1px solid var(--line);font-size:1.05rem}
   .js .nav-links{transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .25s var(--ease),opacity .25s var(--ease),visibility .25s}
   .js .nav-links.open{transform:none;opacity:1;visibility:visible}
@@ -187,12 +186,12 @@ section{padding-block:var(--sec-y)}
 /* ---------- Section heads -------------------------------------------------
    A head is a rule, its index, and one line of type. Never a centred block
    of three stacked paragraphs. */
-.sec-head{max-width:44ch;margin-bottom:clamp(2.2rem,4.5vw,3.4rem);padding-top:1.1rem;border-top:1px solid var(--line)}
+.sec-head{max-width:none;margin-bottom:clamp(2.2rem,4.5vw,3.4rem);padding-top:1.1rem;border-top:1px solid var(--line)}
 .band-night .sec-head{border-top-color:var(--veil-soft)}
 /* .center is kept so old markup does not break, but a head is left:
    a centred heading stack is the template default this redesign is undoing. */
 .sec-head.center{margin-inline:0;text-align:left}
-.sec-head h2{font-size:var(--step-3);margin-top:.7rem}
+.sec-head h2{font-size:var(--step-3);margin-top:.7rem;max-width:22ch}
 .sec-head p{color:var(--ink-soft);font-size:var(--step-1);margin-top:1rem;max-width:46ch}
 .sec-head.center p{margin-inline:0}
 .band-night .sec-head p{color:var(--on-night-2)}
@@ -353,23 +352,9 @@ section{padding-block:var(--sec-y)}
 .ribbon{position:static;display:inline-block;font-size:var(--step--1);background:transparent;
   color:var(--accent);padding:0;border-radius:0;font-weight:600;box-shadow:none}
 
-/* Maya's panel. She is the only photograph these pages have, so she is given
-   the width she is worth instead of a 220px thumbnail. */
-.maya-plan{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--panel-dark);
-  background-image:linear-gradient(170deg,var(--night-1) 0%,var(--night-2) 100%);
-  color:var(--on-night-2);border-radius:var(--radius);overflow:hidden;align-items:stretch}
-.maya-plan img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;min-height:clamp(320px,38vw,520px)}
-.maya-plan>div{padding:clamp(1.8rem,4vw,3.4rem);display:flex;flex-direction:column;justify-content:center}
-.maya-plan h2{color:var(--on-night);font-size:var(--step-3)}
-.maya-plan p{margin-top:1rem;max-width:52ch;color:var(--on-night-2)}
-.maya-plan a:not(.btn){color:var(--on-night)}
-.maya-plan .amt{margin-top:.5rem;font-size:clamp(2rem,4.4vw,2.9rem);font-weight:800;font-stretch:110%;
-  letter-spacing:-.032em;line-height:1;color:var(--brass-bright);font-variant-numeric:tabular-nums}
-.maya-plan .btn{margin-top:1.8rem;border:0;font:inherit;font-weight:600;cursor:pointer;align-self:start}
 .more{margin:clamp(3.4rem,6vw,5rem) 0 1.8rem;font-size:var(--step-2)}
 .guardian-row{margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1.4rem}
 .guardian-row p{margin-top:.5rem;color:var(--ink-soft);max-width:60ch}
-@media (max-width:760px){.maya-plan{grid-template-columns:minmax(0,1fr)}.maya-plan img{height:clamp(280px,64vw,380px);min-height:0}}
 
 /* ---------- FAQ -----------------------------------------------------------
    Rules, not a stack of bordered boxes. */
@@ -426,7 +411,7 @@ details .a{padding:0 .2rem 1.5rem;color:var(--ink-soft);font-size:.99rem;line-he
 .cta-pad{padding:clamp(3.4rem,7vw,5.6rem) 0}
 /* Older markup wraps the close in .wrap > .cta-band.cta-pad. Let it break out
    to the full width of the viewport so the close is a band, not a box. */
-.wrap > .cta-band{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50% + var(--gut))}
+.wrap > .cta-band{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%)}
 /* The close is a band, so the section that holds it contributes no air of its
    own: otherwise a strip of paper appears above and below the night. */
 section:has(> .wrap > .cta-band),section:has(> .cta-band){padding-block:0}
@@ -447,3 +432,54 @@ section:has(> .wrap > .cta-band),section:has(> .cta-band){padding-block:0}
 .disclaimer{color:var(--ink-faint);font-size:.8rem;max-width:70ch;margin-top:1.2rem;line-height:1.6;
   border-top:1px solid var(--line);padding-top:1rem}
 .band-night .disclaimer{color:var(--on-night-3);border-top-color:var(--veil-soft)}
+
+/* ---------- The homepage's look, on every other page ----------------------
+   The top bar and the footer are night in both schemes, as they are on /. */
+.site-header,.site-header.scrolled,.site-footer{--bg:#04131d;--ink:#eef4f9;--ink-soft:#d5dfe9;--ink-faint:#b3c4d2;--line:rgba(238,244,249,.14);--line-strong:rgba(238,244,249,.5);background:#04131d}
+.site-footer :focus-visible,.site-header :focus-visible{outline-color:var(--on-night)}
+.nav{height:72px}.brand{font-weight:800;font-stretch:118%;letter-spacing:-.01em}
+.nav-links{margin-left:auto;gap:28px}.nav-links a{font-size:1rem}.nav-right{margin-left:0}
+.btn{border-radius:6px}.icon-btn{border-radius:6px;width:44px;height:44px}
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{width:auto;height:auto;clip-path:none;left:16px;top:12px;z-index:9999;background:#04131d;color:var(--on-night);padding:12px 16px;border-radius:8px}
+.foot-col h3{color:var(--ink);font-weight:700;font-size:1rem}.foot-col a,.foot-brand p{font-size:1rem}.foot-bottom{font-size:1rem}.foot-bottom a{color:var(--ink-soft)}
+.site-footer{padding-bottom:110px}
+@media (max-width:960px){.nav-right{margin-left:auto}}
+@media (max-width:480px){#theme{display:none}.nav .btn{padding-inline:14px}}
+
+/* A hero with Maya in it: words left, her portrait fading out of the night. */
+.page-hero.photo{display:grid;align-items:center;min-height:min(calc(100svh - 72px),58vw);padding-block:0;background:#071a2b}
+.photo .wrap{display:block;width:100%;position:relative;z-index:1;padding-block:clamp(3rem,6vw,6rem)}
+.photo .wrap>*{max-width:min(50%,54ch)}.photo .wrap>h1{max-width:54%}
+.photo h1{font-size:clamp(2.6rem,5.2vw,6rem);font-stretch:118%;letter-spacing:-.03em;line-height:.98;margin-top:.4rem}
+.photo strong{color:var(--on-night)}
+.portrait{position:absolute;right:0;top:0;height:100%;width:auto;aspect-ratio:1;object-fit:cover;object-position:50% 20%;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 38%);mask:linear-gradient(90deg,transparent,#000 38%)}
+@media (max-width:900px){
+  .page-hero.photo{display:block;min-height:0}.photo .wrap{padding-block:2.4rem 0}.photo .wrap>*,.photo .wrap>h1{max-width:54ch}
+  .portrait{position:static;width:100%;height:auto;margin-top:-1rem;-webkit-mask:linear-gradient(180deg,transparent,#000 24%);mask:linear-gradient(180deg,transparent,#000 24%)}
+}
+
+/* Long documents: the headings, kept in view beside the text (assets/site.js). */
+.toc{display:none}
+@media (min-width:1000px){
+  section:has(> .toc){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24rem);gap:var(--col-gap)}
+  .toc{display:block;position:sticky;top:110px;align-self:start;padding:1.4rem var(--gut) 0 0}
+  .toc p{font-weight:700;margin-bottom:.6rem}.toc a{display:block;padding:.5rem 0;border-top:1px solid var(--line);color:var(--ink-soft);line-height:1.35}
+}
+
+/* Reading size: nothing a visitor needs to read sits below the body size. */
+.feature p,.plan .pfor,.plan li,.plan .psub,details .a{font-size:var(--step-0)}
+.disclaimer,.cta-micro{font-size:.95rem}
+.sec-head .lede{font-weight:400;font-stretch:100%;letter-spacing:0;font-size:var(--step-1);line-height:1.5;max-width:60ch}
+@media (max-width:360px){.nav{gap:8px}.nav-right{gap:6px}.brand{font-size:1.05rem;gap:6px}.seal{width:24px;height:24px}.nav .btn{padding-inline:10px;font-size:.9rem}}
+
+/* ---------- Contact form (assets/contact.js) ---------- */
+.contact-mail{font-size:var(--step-1)}
+.contact{display:grid;gap:1.3rem;max-width:40rem;margin-top:2.4rem}.contact[hidden]{display:none}
+.contact label{font-weight:600}
+.contact :is(input:not([type=checkbox]),textarea){display:block;width:100%;margin-top:.4rem;padding:.8rem 1rem;border:1px solid var(--ink-faint);border-radius:6px;background:var(--surface-2);color:var(--ink);font:inherit}
+.agree{display:flex;gap:.8rem;align-items:flex-start}.agree label{font-weight:400}
+.agree a{text-decoration:underline}
+.agree input{flex:none;width:24px;height:24px;margin:.1rem 0 0;accent-color:#8a5212}
+.contact .btn{justify-self:start}.said{min-height:1.6em}
