@@ -99,6 +99,16 @@ it is an app screen and takes a panel.
   puts about 23 words on the first screen, taking law-intake from 82 to 105 and the
   one-pager from 82 to 103 against an 80-word budget. Both stay NOTEs under
   `redesign: full`, but law-intake goes from two words over to twenty-five.
+
+  **In site context that is still the lightest first screen here.** Counted the same way
+  across pages, in the first 900px at 1440 wide, the eight pages sampled that already carry
+  the bar run 109 to 171 words: `/product/guardian` 109, `/security` 117, `/pricing` 118,
+  `/scan` 138, `/tcpa-penalties` 143, `/about` 142, `/` 162, `/landing` 171. `/demo/law-intake`
+  without the bar is 87, the emptiest screen on the site. So the demos were never two words
+  over a budget the rest of the site meets; they were under a budget that excluded a cost
+  every other page already pays. Adding the bar would put law-intake on the same footing as
+  everything else and still leave it the lightest of them. (Those figures come from a
+  uniform DOM walk, not from sloplint's counter, so compare them only with each other.)
   `/scan` and `/scan/start`
   carried their own ungated `gtag('config', ...)` in the head and fired a Google page_view
   before any consent; they now load `/assets/consent.js` like the other seventeen pages.
