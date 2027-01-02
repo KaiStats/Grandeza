@@ -6,3 +6,9 @@ node_modules/
 
 # wrangler local cache
 .wrangler/
+
+# Hallmark never writes into the published folder
+public/**/.hallmark/
+public/.hallmark/
+.claude-flow/
+.omc/

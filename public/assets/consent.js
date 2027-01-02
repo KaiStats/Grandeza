@@ -111,12 +111,13 @@
     'display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center}' +
     '.gz-consent p{margin:0;font-size:.88rem;line-height:1.5;color:#c9d6d1;flex:1;min-width:220px}' +
     '.gz-consent-btns{display:flex;gap:.5rem;align-items:center}' +
-    '.gz-consent button{font:inherit;font-weight:600;font-size:.85rem;padding:.55em 1em;border-radius:9px;cursor:pointer;' +
+    '.gz-consent button{font:inherit;font-weight:600;font-size:.85rem;min-height:44px;padding:.55em 1em;border-radius:9px;cursor:pointer;white-space:nowrap;' +
     'border:1px solid rgba(198,161,91,.4);background:transparent;color:#e9efec}' +
     '.gz-consent button:hover{border-color:#c6a15b}' +
     '.gz-consent button.primary{background:linear-gradient(180deg,#e0c079,#b78f3f);color:#20180a;border-color:transparent}' +
     '.gz-consent a{color:#c6a15b;font-size:.82rem;text-decoration:none}' +
     '.gz-consent a:hover{text-decoration:underline}' +
+    '.gz-consent :focus-visible{outline:3px solid #e9efec;outline-offset:3px;border-radius:6px}' +
     '@media (prefers-reduced-motion:no-preference){.gz-consent{animation:gzc .3s ease}}' +
     '@keyframes gzc{from{opacity:0;transform:translateY(12px)}}';
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
